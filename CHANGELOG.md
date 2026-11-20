@@ -9,6 +9,14 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+### Added
+- **Container layouts for `b13/container`.** Five CTypes in the "KERN" wizard group:
+  two columns (1:1, 2:1, 1:2), three and four columns. They render on KERN's own
+  12-column grid through the new `k:organism.containerGrid` component; below the `lg`
+  breakpoint the columns stack. `b13/container` stays optional: without it nothing is
+  registered and nothing changes. The container columns use `colPos` 101 to 104, clear of
+  the four page columns.
+
 ## [1.0.0-beta.4] - 2026-11-12
 
 The same code as 1.0.0-beta.3. The repository history was rewritten to correct its author

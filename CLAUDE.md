@@ -143,7 +143,7 @@ worst — no error, different output everywhere); the `Group/Name/Name.html` pat
 (integrator overrides via `EXTCONF.kern_ux.componentRootPaths` resolve by path);
 `lib.kernUx.*` and `lib.contentElement`; **`colPos` 0=main, 1=hero, 2=aside, 3=teaser**;
 backend layout names; the 25 `kernUx.*` setting keys; `tx_kernux_*` columns; the
-`kern-ux/<name>` CTypes; the 58 `kernt3-*` classes (they look private, but projects
+`kern-ux/<name>` CTypes; the `kernux_container_*` CTypes and their `colPos` 101 to 104; the 58 `kernt3-*` classes (they look private, but projects
 override them); XLIFF trans-unit ids; the `data-kernt3-*` JS hooks; the
 `kernUxPrefix` / `kernUxSuffix` form-element properties (they live in the integrator's
 form definition); and the `kux:` ViewHelper names, `kux:tableData` included.
