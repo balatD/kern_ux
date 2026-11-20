@@ -142,6 +142,13 @@ English source XLIFF plus a German `de.*.xlf` counterpart, both halves always â€
 `<source>` made an English page on TYPO3 13 render German: TYPO3 treats `en` as the
 default key and reads `<source>` directly.
 
+## Styling rule
+
+Stylesheets in `Resources/Public/Css/` use `var(--kern-*)` without a fallback and no hex or
+px literals; `KernFidelityTest` enforces it. The one exception is `rte-editor.css`, because
+kern.css is not loaded into the CKEditor editing view. Never add a `kernt3-*` class for
+something a `kern-*` class already does: grep the dist `kern.css` first.
+
 ## Breaking changes
 
 Renaming any of these breaks integrators silently, because the value lives in their
