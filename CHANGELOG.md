@@ -9,6 +9,32 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+Upgrade to KERN 2.9.0.
+
+### Changed
+- **KERN 2.9.0 instead of 2.7.2.** `kern-ux:assets:install` now fetches 2.9.0. Nothing
+  was removed between the two: every `--kern-*` token and `.kern-*` class of 2.7.2 is
+  still defined, and the file layout the installer copies from is unchanged. 2.9.0 adds
+  the `kern-details` component and `kern-details-group`, the `kern-btn--small|large|x-large`
+  sizes, input width modifiers `--width-5|10|20|30`, `kern-label--subtle`, the
+  `kern-reading-width` utilities, and fixes for forced-colors mode.
+- **An alert without a body renders its title as a paragraph, never as a heading.**
+  KERN 2.9.0 reserves the heading for a title that introduces following content
+  (criterion 9.1.3.1a); a heading over nothing put an empty section into the outline.
+  `k:molecule.alert` and the alert content block now ignore `titleAsHeading="{true}"`
+  and `level` in that case. The look is unchanged because `kern-title` carries it. An
+  alert with a body is unaffected. A project that overrides `Alert.html` should apply the
+  same rule.
+
+### Added
+- **`KernTokenContractTest`.** Fails when a `--kern-*` custom property that this extension
+  reads is not declared by the fetched KERN stylesheet. KERN renames tokens between
+  minors, and a missing token does not error: the declaration is dropped, or its literal
+  fallback silently wins. Runs in the `coverage` CI job, the only one with the
+  distribution; skipped elsewhere.
+- **Button sizes `small`, `large` and `x-large`** are documented on `k:atom.button` and
+  pinned by a test. The `size` argument already passed any value through.
+
 ## [1.0.0-beta.4] - 2026-11-12
 
 The same code as 1.0.0-beta.3. The repository history was rewritten to correct its author

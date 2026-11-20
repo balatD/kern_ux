@@ -18,7 +18,7 @@ eingecheckt.
 
 ### KERN UX-Standard (`@kern-ux/native`)
 
-- Festgepinnte Version: **2.7.2** (siehe `KernAssetInstaller::PINNED_VERSION`)
+- Festgepinnte Version: **2.9.0** (siehe `KernAssetInstaller::PINNED_VERSION`)
 - Lizenz: **EUPL-1.2**
 - Quelle: <https://gitlab.opencode.de/kern-ux/kern-ux-plain>, npm `@kern-ux/native`
 - Download wird gegen den Integritätswert der Registry geprüft. Der Algorithmus wird
@@ -46,7 +46,7 @@ Von KERN mitgeliefert und in dessen `fonts/`-Verzeichnis enthalten:
 | Noto Sans | SIL Open Font License 1.1 |
 
 Die OFL-1.1 verlangt, dass Copyright-Hinweis und Lizenztext der Weiterverbreitung
-beiliegen. `@kern-ux/native` 2.7.2 legt sie nicht bei. Wer die Fonts selbst
+beiliegen. `@kern-ux/native` 2.9.0 legt sie nicht bei. Wer die Fonts selbst
 weiterverbreitet — etwa in einem Deployment-Artefakt — muss sie ergänzen. Die
 Lizenztexte stehen bei den Upstream-Projekten
 ([Fira Sans](https://github.com/mozilla/Fira),

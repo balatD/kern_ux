@@ -69,6 +69,31 @@ final class AlertTest extends AbstractComponentTestCase
     }
 
     #[Test]
+    public function rendersTheTitleOfABodylessAlertAsAParagraphEvenWhenAHeadingIsRequested(): void
+    {
+        // KERN 2.9.0 (criterion 9.1.3.1a): a heading introduces following content. Over an
+        // empty alert it would put an empty section into the outline, so the default
+        // titleAsHeading=true must not win here.
+        $rendered = $this->renderSource(
+            '<k:molecule.alert variant="success" title="Erfolg" titleAsHeading="{true}" level="3" />',
+        );
+
+        self::assertStringContainsString('<p class="kern-title">Erfolg</p>', $rendered);
+        self::assertStringNotContainsString('<h3', $rendered);
+    }
+
+    #[Test]
+    public function keepsTheHeadingLevelWhenTheTitleIntroducesABody(): void
+    {
+        $rendered = $this->renderSource(
+            '<k:molecule.alert title="Hinweis" level="3">Das Büro ist geschlossen.</k:molecule.alert>',
+        );
+
+        self::assertStringContainsString('Hinweis</h3>', $rendered);
+        self::assertStringNotContainsString('<p class="kern-title">', $rendered);
+    }
+
+    #[Test]
     public function keepsTheTitleOutOfTheOutlineWhenAskedTo(): void
     {
         // "New registrations cost 30 euros" is a statement, not a section heading.
