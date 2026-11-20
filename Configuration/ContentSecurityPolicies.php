@@ -35,7 +35,7 @@ return Map::fromEntries([
     new MutationCollection(
         // navigation.js and dialog.js.
         new Mutation(MutationMode::Extend, Directive::ScriptSrcElem, SourceKeyword::self),
-        // kern.min.css, kernt3.css, rte.css and the font stylesheets.
+        // kern.min.css, kernt3.css, rte.css, the generated theme file and the font stylesheets.
         new Mutation(MutationMode::Extend, Directive::StyleSrcElem, SourceKeyword::self),
         // Fira Sans and Noto Sans, self-hosted as woff2.
         new Mutation(MutationMode::Extend, Directive::FontSrc, SourceKeyword::self),

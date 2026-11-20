@@ -19,6 +19,9 @@ categories:
   kernUx.styleguide:
     label: 'Styleguide'
     parent: kernUx
+  kernUx.tokens:
+    label: 'Design tokens'
+    parent: kernUx
 
 settings:
   kernUx.assets.basePath:
@@ -199,3 +202,24 @@ settings:
     category: kernUx.styleguide
     type: string
     default: '/kern-ux-styleguide'
+
+  kernUx.tokens.shared:
+    label: 'Token overrides for both colour schemes'
+    description: 'One entry per line, "--kern-typography-font-family-default: ''Open Sans'', sans-serif". For tokens that do not change with the scheme: typeface, border radius, spacing. Only --kern-color-*, --kern-typography-* and --kern-metric-* are accepted.'
+    category: kernUx.tokens
+    type: stringlist
+    default: []
+
+  kernUx.tokens.light:
+    label: 'Colour token overrides, light scheme'
+    description: 'One entry per line, "--kern-color-action-default: #005a9c". Applies to the light scheme, whether chosen by the visitor''s system or by the "Colour scheme" setting. A pair that falls below WCAG contrast is logged as a warning.'
+    category: kernUx.tokens
+    type: stringlist
+    default: []
+
+  kernUx.tokens.dark:
+    label: 'Colour token overrides, dark scheme'
+    description: 'The same for the dark scheme. A brand colour that works on white usually needs a lighter value on dark; without an entry here KERN''s own dark value stays.'
+    category: kernUx.tokens
+    type: stringlist
+    default: []

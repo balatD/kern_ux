@@ -22,6 +22,9 @@ Zeile TypoScript nötig.
 |---|---|---|
 | `kernUx.theme` | `auto`, `light` oder `dark`. `auto` folgt `prefers-color-scheme` | `auto` |
 
+Eigene Farben, Schrift und Rundung stellt man über `kernUx.tokens.*` ein, siehe
+[Theming](Theming.md).
+
 Die Farben sind KERNs eigene Tokens, keine zweite Palette. Wie das dunkle Thema
 aussieht, zeigen die [Screenshots](Screenshots.md#dunkles-thema).
 
