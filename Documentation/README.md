@@ -14,14 +14,14 @@ Haupt-README. Hier steht das Detail.
 | [Entwicklung](Development.md) | DDEV-Harness für beide Majors, Tests, Sprachen |
 | [Screenshots](Screenshots.md) | Der Demo-Seitenbaum in Bildern |
 
-Alles gegen KERN **2.7.2** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
+Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
 [THIRD-PARTY.md](../THIRD-PARTY.md).
 
 ## Was die Extension mitbringt
 
-- **42 Fluid Components** — 15 Atome, 18 Moleküle, 9 Organismen: Header mit
+- **44 Fluid Components** — 15 Atome, 19 Moleküle, 10 Organismen: Header mit
   Flyout-Navigation, Footer, Kopfzeile, Bühne, Dialog, Galerie, Kartengitter,
-  Aufgabenliste, Akkordeon, Breadcrumb, Medienplayer, Zusammenfassung.
+  Aufgabenliste, Akkordeon, Details, Breadcrumb, Medienplayer, Zusammenfassung.
 - **24 Content Blocks** für Redakteure, jeder mit Backend-Vorschau.
 - **`ext:form`-Theme** — 30 Element-Partials, Fehlerübersicht mit Sprungmarken,
   Fortschrittsanzeige für mehrseitige Formulare, `KernDate` (Datum als drei Felder

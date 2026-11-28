@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\Test;
 
 /**
  * The task list is one of the few components KERN ships whole, so the markup here is
- * not an integration decision - it is KERN's own reference from the 2.7.2 docs, and
+ * not an integration decision - it is KERN's own reference from the 2.9.0 docs, and
  * these tests hold it to that. Each one names the rule it pins, because several of the
  * classes look decorative and are not.
  */

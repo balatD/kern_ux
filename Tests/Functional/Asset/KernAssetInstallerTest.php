@@ -24,7 +24,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class KernAssetInstallerTest extends FunctionalTestCase
 {
-    private const VERSION = '2.7.2';
+    private const VERSION = '2.9.0';
     protected array $coreExtensionsToLoad = ['form'];
 
     protected array $testExtensionsToLoad = [
@@ -160,7 +160,7 @@ final class KernAssetInstallerTest extends FunctionalTestCase
     {
         return [
             'path traversal' => ['../../etc/passwd'],
-            'query string' => ['2.7.2?x=1'],
+            'query string' => ['2.9.0?x=1'],
             'empty-ish' => ['latest'],
             'url' => ['https://example.com/'],
         ];
@@ -262,7 +262,7 @@ final class KernAssetInstallerTest extends FunctionalTestCase
 
     private function installer(
         string $archive,
-        string $tarballUrl = 'https://registry.npmjs.org/@kern-ux/native/-/native-2.7.2.tgz',
+        string $tarballUrl = 'https://registry.npmjs.org/@kern-ux/native/-/native-2.9.0.tgz',
         string $algorithm = 'sha512',
         ?string $integrity = null,
     ): KernAssetInstaller {
