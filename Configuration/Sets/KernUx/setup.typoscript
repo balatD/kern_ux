@@ -334,3 +334,8 @@ plugin.tx_news.view {
     partialRootPaths.20 = EXT:kern_ux/Resources/Private/Partials/News/
     layoutRootPaths.20 = EXT:kern_ux/Resources/Private/Layouts/News/
 }
+
+# Enable overwriteDemand so the category and year/month filters actually reach the
+# controller. News defaults this to 1 (ignored), which would make every filter link a
+# no-op with no error to notice it by.
+plugin.tx_news.settings.disableOverrideDemand = 0

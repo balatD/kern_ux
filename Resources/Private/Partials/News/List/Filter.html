@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:k="http://typo3.org/ns/BalatD/KernUx/Components"
+      xmlns:kux="http://typo3.org/ns/BalatD/KernUx/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:variable name="categories" value="{kux:news.categories(settings: settings)}" />
+<f:variable name="years" value="{kux:news.years(settings: settings)}" />
+<f:if condition="{categories} || {years}">
+    <nav aria-label="{f:translate(key:'filter.label', extensionName:'kern_ux')}">
+        <f:if condition="{categories}">
+            <k:atom.list variant="horizontal">
+                <li>
+                    <f:variable name="allCategoriesLink"><f:uri.page additionalParams="{tx_news_pi1:{overwriteDemand:{categories:'', year:overwriteDemand.year, month:overwriteDemand.month}}}" /></f:variable>
+                    <f:if condition="{overwriteDemand.categories}">
+                        <f:then><k:atom.link href="{allCategoriesLink}" noVisitedState="1"><f:translate key="filter.all" extensionName="kern_ux" /></k:atom.link></f:then>
+                        <f:else><span class="kern-link kern-link--no-visited-state" aria-current="page"><f:translate key="filter.all" extensionName="kern_ux" /></span></f:else>
+                    </f:if>
+                </li>
+                <f:for each="{categories}" as="category">
+                    <li>
+                        <f:variable name="categoryLink"><f:uri.page additionalParams="{tx_news_pi1:{overwriteDemand:{categories:category.uid, year:overwriteDemand.year, month:overwriteDemand.month}}}" /></f:variable>
+                        <f:if condition="{overwriteDemand.categories} == {category.uid}">
+                            <f:then><span class="kern-link kern-link--no-visited-state" aria-current="page">{category.title}</span></f:then>
+                            <f:else><k:atom.link href="{categoryLink}" noVisitedState="1">{category.title}</k:atom.link></f:else>
+                        </f:if>
+                    </li>
+                </f:for>
+            </k:atom.list>
+        </f:if>
+        <f:if condition="{years}">
+            <k:atom.list variant="horizontal">
+                <li>
+                    <f:variable name="allYearsLink"><f:uri.page additionalParams="{tx_news_pi1:{overwriteDemand:{categories:overwriteDemand.categories, year:'', month:''}}}" /></f:variable>
+                    <f:if condition="{overwriteDemand.year}">
+                        <f:then><k:atom.link href="{allYearsLink}" noVisitedState="1"><f:translate key="filter.allYears" extensionName="kern_ux" /></k:atom.link></f:then>
+                        <f:else><span class="kern-link kern-link--no-visited-state" aria-current="page"><f:translate key="filter.allYears" extensionName="kern_ux" /></span></f:else>
+                    </f:if>
+                </li>
+                <f:for each="{years}" as="year">
+                    <li>
+                        <f:variable name="yearLink"><f:uri.page additionalParams="{tx_news_pi1:{overwriteDemand:{categories:overwriteDemand.categories, year:year.year, month:''}}}" /></f:variable>
+                        <f:if condition="{overwriteDemand.year} == {year.year}">
+                            <f:then><span class="kern-link kern-link--no-visited-state" aria-current="page">{year.year}</span></f:then>
+                            <f:else><k:atom.link href="{yearLink}" noVisitedState="1">{year.year}</k:atom.link></f:else>
+                        </f:if>
+                        <f:if condition="{overwriteDemand.year} == {year.year}">
+                            <k:atom.list variant="horizontal">
+                                <f:for each="{year.months}" as="monthCount" key="month">
+                                    <li>
+                                        <f:variable name="monthLink"><f:uri.page additionalParams="{tx_news_pi1:{overwriteDemand:{categories:overwriteDemand.categories, year:year.year, month:month}}}" /></f:variable>
+                                        <f:if condition="{overwriteDemand.month} == {month}">
+                                            <f:then><span class="kern-link kern-link--no-visited-state" aria-current="page">{month}</span></f:then>
+                                            <f:else><k:atom.link href="{monthLink}" noVisitedState="1">{month}</k:atom.link></f:else>
+                                        </f:if>
+                                    </li>
+                                </f:for>
+                            </k:atom.list>
+                        </f:if>
+                    </li>
+                </f:for>
+            </k:atom.list>
+        </f:if>
+    </nav>
+</f:if>
+</html>

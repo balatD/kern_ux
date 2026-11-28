@@ -141,6 +141,15 @@
             <trans-unit id="date.label">
                 <source>Date</source>
             </trans-unit>
+            <trans-unit id="filter.label">
+                <source>Filter news</source>
+            </trans-unit>
+            <trans-unit id="filter.all">
+                <source>All</source>
+            </trans-unit>
+            <trans-unit id="filter.allYears">
+                <source>All years</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

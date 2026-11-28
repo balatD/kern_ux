@@ -35,6 +35,7 @@ final class NewsTemplateTest extends UnitTestCase
             'detail' => ['Resources/Private/Templates/News/News/Detail.html'],
             'category' => ['Resources/Private/Templates/News/Category/List.html'],
             'list item partial' => ['Resources/Private/Partials/News/List/Item.html'],
+            'list filter partial' => ['Resources/Private/Partials/News/List/Filter.html'],
             'pagination partial' => ['Resources/Private/Partials/News/List/Pagination.html'],
             'general layout' => ['Resources/Private/Layouts/News/General.html'],
             'detail layout' => ['Resources/Private/Layouts/News/Detail.html'],

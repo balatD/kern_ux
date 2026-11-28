@@ -5,6 +5,7 @@
 <f:section name="content">
     <f:if condition="{news}">
         <f:then>
+            <f:render partial="List/Filter" arguments="{settings: settings, overwriteDemand: overwriteDemand}" />
             <f:if condition="{settings.hidePagination}">
                 <f:then>
                     <k:organism.cardGrid columns="3">

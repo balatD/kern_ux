@@ -2,7 +2,11 @@
       xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
       data-namespace-typo3-fluid="true">
 <f:variable name="detailLink"><n:link newsItem="{newsItem}" settings="{settings}" uriOnly="1" /></f:variable>
-<f:variable name="date"><f:format.date format="{f:translate(key:'dateFormat')}">{newsItem.datetime}</f:format.date></f:variable>
+<f:comment>
+    kern_ux targets German public-sector sites, so the public date format is hardcoded
+    to DD.MM.YYYY. The machine-readable datetime attribute stays on the <time> element.
+</f:comment>
+<f:variable name="date"><f:format.date format="%d.%m.%Y">{newsItem.datetime}</f:format.date></f:variable>
 <f:variable name="preline"><f:if condition="{newsItem.firstCategory}">{newsItem.firstCategory.title} · </f:if>{date}</f:variable>
 <f:variable name="teaserText">
     <f:if condition="{newsItem.teaser}">

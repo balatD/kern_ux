@@ -15,9 +15,11 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 ### Added
 - **`molecule.details` and `organism.detailsGroup` components** for KERN 2.9.0
   disclosures.
-- **KERN templates for `georgringer/news`.** List, detail and category views, plus an
-  accessible pagination rendered as a KERN navigation list. `georgringer/news` is an
-  optional dependency and a set dependency; without it nothing changes.
+- **KERN templates for `georgringer/news`.** List, detail and category views with
+  German DD.MM.YYYY dates, an accessible pagination rendered as a KERN navigation
+  list, and a filter bar for categories and year/month. Two `kux:` ViewHelpers fetch
+  the category tree and distinct years from news's own repositories. `georgringer/news`
+  is an optional dependency and a set dependency; without it nothing changes.
 
 ## [1.0.0-beta.4] - 2026-11-12
 

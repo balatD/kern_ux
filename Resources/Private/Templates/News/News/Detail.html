@@ -1,5 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      xmlns:k="http://typo3.org/ns/BalatD/KernUx/Components"
       data-namespace-typo3-fluid="true">
 <f:layout name="Detail" />
 <f:section name="content">
@@ -7,9 +8,33 @@
         <f:then>
             <n:excludeDisplayedNews newsItem="{newsItem}" />
             <article>
+                <f:comment>
+                    The news template has no page rootline, so a KERN breadcrumb is omitted
+                    rather than built from incomplete data. The page title is already
+                    available through the browser chrome and the back link below.
+                </f:comment>
+
                 <header>
+                    <f:if condition="{newsItem.categories}">
+                        <p>
+                            <f:for each="{newsItem.categories}" as="category" iteration="iterator">
+                                <k:atom.badge variant="info" small="1">{category.title}</k:atom.badge><f:if condition="!{iterator.isLast}"> </f:if>
+                            </f:for>
+                        </p>
+                    </f:if>
                     <k:atom.heading level="1" appearance="title">{newsItem.title}</k:atom.heading>
+                    <p class="kern-subline">
+                        <f:comment>
+                            German public-sector sites use DD.MM.YYYY; the machine-readable
+                            datetime attribute stays ISO-8601 for accessibility tools.
+                        </f:comment>
+                        <time datetime="{f:format.date(date:newsItem.datetime, format:'c')}"><f:format.date format="%d.%m.%Y">{newsItem.datetime}</f:format.date></time>
+                    </p>
                 </header>
+
+                <f:if condition="{newsItem.teaser}">
+                    <k:atom.body variant="bold">{newsItem.teaser -> f:format.html()}</k:atom.body>
+                </f:if>
 
                 <f:variable name="heroMedia" value="" />
                 <f:if condition="{newsItem.mediaNonPreviews.0.originalResource.type} == 2">
@@ -19,50 +44,60 @@
                     <k:molecule.figure image="{heroMedia}" sizes="(min-width: 62rem) 66vw, 100vw" />
                 </f:if>
 
-                <f:variable name="date"><f:format.date format="{f:translate(key:'dateFormat')}">{newsItem.datetime}</f:format.date></f:variable>
-                <dl class="kern-description-list">
-                    <div class="kern-description-list-item">
-                        <dt class="kern-description-list-item__key"><f:translate key="date.label" extensionName="kern_ux" /></dt>
-                        <dd class="kern-description-list-item__value">{date}</dd>
-                    </div>
-                    <f:if condition="{newsItem.categories}">
-                        <div class="kern-description-list-item">
-                            <dt class="kern-description-list-item__key"><f:translate key="categories" /></dt>
-                            <dd class="kern-description-list-item__value">
-                                <f:for each="{newsItem.categories}" as="category" iteration="iterator">
-                                    {category.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
-                                </f:for>
-                            </dd>
-                        </div>
-                    </f:if>
-                    <f:if condition="{newsItem.tags}">
-                        <div class="kern-description-list-item">
-                            <dt class="kern-description-list-item__key"><f:translate key="tags" /></dt>
-                            <dd class="kern-description-list-item__value">
-                                <f:for each="{newsItem.tags}" as="tag" iteration="iterator">
-                                    {tag.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
-                                </f:for>
-                            </dd>
-                        </div>
-                    </f:if>
-                    <f:if condition="{newsItem.author}">
-                        <div class="kern-description-list-item">
-                            <dt class="kern-description-list-item__key"><f:translate key="author_simple" /></dt>
-                            <dd class="kern-description-list-item__value">{newsItem.author}</dd>
-                        </div>
-                    </f:if>
-                </dl>
-
-                <f:if condition="{newsItem.teaser}">
-                    <div class="kernt3-rte"><f:format.html parseFuncTSPath="lib.kernUx.rte">{newsItem.teaser}</f:format.html></div>
-                </f:if>
-
                 <f:if condition="{newsItem.contentElements}">
                     <f:cObject typoscriptObjectPath="lib.tx_news.contentElementRendering">{newsItem.contentElementIdList}</f:cObject>
                 </f:if>
 
                 <f:if condition="{newsItem.bodytext}">
                     <div class="kernt3-rte"><f:format.html parseFuncTSPath="lib.kernUx.rte">{newsItem.bodytext}</f:format.html></div>
+                </f:if>
+
+                <footer>
+                    <dl class="kern-description-list">
+                        <f:if condition="{newsItem.categories}">
+                            <div class="kern-description-list-item">
+                                <dt class="kern-description-list-item__key"><f:translate key="categories" /></dt>
+                                <dd class="kern-description-list-item__value">
+                                    <f:for each="{newsItem.categories}" as="category" iteration="iterator">
+                                        {category.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
+                                    </f:for>
+                                </dd>
+                            </div>
+                        </f:if>
+                        <f:if condition="{newsItem.tags}">
+                            <div class="kern-description-list-item">
+                                <dt class="kern-description-list-item__key"><f:translate key="tags" /></dt>
+                                <dd class="kern-description-list-item__value">
+                                    <f:for each="{newsItem.tags}" as="tag" iteration="iterator">
+                                        {tag.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
+                                    </f:for>
+                                </dd>
+                            </div>
+                        </f:if>
+                        <f:if condition="{newsItem.author}">
+                            <div class="kern-description-list-item">
+                                <dt class="kern-description-list-item__key"><f:translate key="author_simple" /></dt>
+                                <dd class="kern-description-list-item__value">{newsItem.author}</dd>
+                            </div>
+                        </f:if>
+                    </dl>
+                </footer>
+
+                <f:if condition="{newsItem.allRelatedSorted}">
+                    <k:molecule.section>
+                        <k:atom.heading level="2" appearance="section"><f:translate key="related-news" /></k:atom.heading>
+                        <k:organism.cardGrid columns="3">
+                            <f:for each="{newsItem.allRelatedSorted}" as="related">
+                                <f:variable name="relatedLink"><n:link newsItem="{related}" settings="{settings}" uriOnly="1" /></f:variable>
+                                <k:molecule.card
+                                    title="{related.title}"
+                                    level="4"
+                                    link="{relatedLink -> f:format.trim()}"
+                                    text="{related.teaser -> f:format.stripTags() -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"
+                                />
+                            </f:for>
+                        </k:organism.cardGrid>
+                    </k:molecule.section>
                 </f:if>
 
                 <f:if condition="{settings.backPid}">
