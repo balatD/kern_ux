@@ -9,6 +9,13 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+### Changed
+- **Bump KERN UX assets to 2.9.0.**
+
+### Added
+- **`molecule.details` and `organism.detailsGroup` components** for KERN 2.9.0
+  disclosures.
+
 ## [1.0.0-beta.4] - 2026-11-12
 
 The same code as 1.0.0-beta.3. The repository history was rewritten to correct its author

@@ -168,6 +168,18 @@ components:
     - label: Bereits geöffnet
       source: '<k:molecule.accordionItem title="Standardmäßig offen" open="{true}"><k:atom.body>Sparsam einsetzen.</k:atom.body></k:molecule.accordionItem>'
 
+  molecule.details:
+    - label: Ausklappbare Details
+      source: '<k:molecule.details title="Welche Unterlagen brauche ich?"><k:atom.body>Personalausweis und ein biometrisches Passbild.</k:atom.body></k:molecule.details><k:molecule.details title="Was kostet der Antrag?"><k:atom.body>37,00 Euro.</k:atom.body></k:molecule.details>'
+      note: 'KERN 2.9.0 führte kern-details neben kern-accordion ein: keine Rahmen, Icon vor dem Titel. Auch hier kommt das Aufklappverhalten vom nativen details/summary.'
+    - label: Bereits geöffnet
+      source: '<k:molecule.details title="Standardmäßig offen" open="{true}"><k:atom.body>Sparsam einsetzen.</k:atom.body></k:molecule.details>'
+
+  organism.detailsGroup:
+    - label: Gruppe von Details
+      source: '<k:organism.detailsGroup><k:molecule.details title="Erste Frage"><k:atom.body>Erste Antwort.</k:atom.body></k:molecule.details><k:molecule.details title="Zweite Frage"><k:atom.body>Zweite Antwort.</k:atom.body></k:molecule.details></k:organism.detailsGroup>'
+      note: 'KERN 2.9.0 gruppiert mehrere kern-details-Elemente mit einem kern-details-group-Wrapper, der den Abstand liefert.'
+
   molecule.card:
     - label: Karte mit Stretched Link
       source: '<k:molecule.card title="Personalausweis beantragen" level="4" preline="Dienstleistung" link="#" text="Antrag online oder vor Ort." />'
