@@ -6,6 +6,7 @@ namespace BalatD\KernUx\ViewHelpers\News;
 
 use GeorgRinger\News\Domain\Repository\NewsRepository;
 use GeorgRinger\News\Service\NewsDemandFactory;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -14,8 +15,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  *
  * The list controller does not assign years, so this queries news's own
  * NewsRepository.countByDate() through a demand object built from the plugin
- * settings. The result is a simple array of years, each with a count and its
- * months, ready for the template to render.
+ * settings. News services are private, so they are fetched from the DI container.
  */
 final class YearsViewHelper extends AbstractViewHelper
 {
@@ -34,8 +34,16 @@ final class YearsViewHelper extends AbstractViewHelper
             return [];
         }
 
-        $demand = GeneralUtility::makeInstance(NewsDemandFactory::class)->create($settings);
-        $counts = (array)GeneralUtility::makeInstance(NewsRepository::class)->countByDate($demand);
+        $container = GeneralUtility::getContainer();
+        // NewsDemandFactory is a private service that gets inlined in the compiled
+        // container, so it is instantiated directly with its constructor argument.
+        $demand = GeneralUtility::makeInstance(
+            NewsDemandFactory::class,
+            GeneralUtility::getContainer()->get(EventDispatcherInterface::class),
+        )->create($settings);
+        /** @var NewsRepository $newsRepository */
+        $newsRepository = $container->get(NewsRepository::class);
+        $counts = (array)$newsRepository->countByDate($demand);
         $single = $this->toArray($counts['single'] ?? []);
 
         $years = [];

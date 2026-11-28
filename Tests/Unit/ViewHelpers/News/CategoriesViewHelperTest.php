@@ -8,6 +8,8 @@ use BalatD\KernUx\ViewHelpers\News\CategoriesViewHelper;
 use GeorgRinger\News\Domain\Model\Category;
 use GeorgRinger\News\Domain\Repository\CategoryRepository;
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Container\ContainerInterface;
+use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
@@ -15,12 +17,39 @@ final class CategoriesViewHelperTest extends UnitTestCase
 {
     protected bool $resetSingletonInstances = true;
 
-    #[Test]
-    public function returnsEmptyArrayWhenNoCategoriesAreConfigured(): void
+    private ?ContainerInterface $originalContainer = null;
+
+    protected function setUp(): void
     {
-        $repository = $this->createMock(CategoryRepository::class);
-        $repository->expects($this->never())->method('findTree');
-        GeneralUtility::setSingletonInstance(CategoryRepository::class, $repository);
+        parent::setUp();
+        try {
+            $this->originalContainer = GeneralUtility::getContainer();
+        } catch (\LogicException) {
+            $this->originalContainer = null;
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->originalContainer !== null) {
+            GeneralUtility::setContainer($this->originalContainer);
+        } else {
+            GeneralUtility::setContainer(new CategoriesRejectingContainer());
+        }
+        parent::tearDown();
+    }
+
+    #[Test]
+    public function returnsEmptyArrayWhenNoStoragePagesAreConfigured(): void
+    {
+        $pageRepository = $this->createMock(PageRepository::class);
+        $pageRepository->expects($this->once())->method('getPageIdsRecursive')->with([], 0)->willReturn([]);
+        GeneralUtility::addInstance(PageRepository::class, $pageRepository);
+
+        $categoryRepository = $this->createMock(CategoryRepository::class);
+        $categoryRepository->expects($this->never())->method('findParentCategoriesByPid');
+
+        $this->setContainer([CategoryRepository::class => $categoryRepository]);
 
         $subject = new CategoriesViewHelper();
         $subject->setArguments(['settings' => []]);
@@ -29,48 +58,76 @@ final class CategoriesViewHelperTest extends UnitTestCase
     }
 
     #[Test]
-    public function returnsEmptyArrayWhenCategoryListIsEmpty(): void
+    public function returnsCategoriesFromResolvedStoragePages(): void
     {
-        $repository = $this->createMock(CategoryRepository::class);
-        $repository->expects($this->never())->method('findTree');
-        GeneralUtility::setSingletonInstance(CategoryRepository::class, $repository);
+        $parent = $this->category(1, 'Bürgerservice');
+        $child = $this->category(2, 'Bürgerbeteiligung');
+
+        $pageRepository = $this->createMock(PageRepository::class);
+        $pageRepository->expects($this->once())->method('getPageIdsRecursive')->with([10], 1)->willReturn([10, 11]);
+        GeneralUtility::addInstance(PageRepository::class, $pageRepository);
+
+        $categoryRepository = $this->createMock(CategoryRepository::class);
+        $categoryRepository->expects($this->exactly(2))
+            ->method('findParentCategoriesByPid')
+            ->willReturnCallback(static fn(int $pid): array => $pid === 10 ? [$parent] : []);
+        $categoryRepository->expects($this->exactly(2))
+            ->method('findChildren')
+            ->willReturnCallback(static fn(int $parent): array => $parent === 1 ? [$child] : []);
+
+        $this->setContainer([CategoryRepository::class => $categoryRepository]);
 
         $subject = new CategoriesViewHelper();
-        $subject->setArguments(['settings' => ['categories' => '']]);
-
-        self::assertSame([], $subject->render());
-    }
-
-    #[Test]
-    public function returnsFlatListFromCategoryTree(): void
-    {
-        $parent = $this->category(1, 'Politics');
-        $child = $this->category(2, 'Local politics');
-
-        $repository = $this->createMock(CategoryRepository::class);
-        $repository->expects($this->once())
-            ->method('findTree')
-            ->with([5], '10')
-            ->willReturn([
-                1 => [
-                    'item' => $parent,
-                    'children' => [
-                        2 => ['item' => $child],
-                    ],
-                ],
-            ]);
-        GeneralUtility::setSingletonInstance(CategoryRepository::class, $repository);
-
-        $subject = new CategoriesViewHelper();
-        $subject->setArguments(['settings' => ['categories' => '5', 'startingpoint' => '10']]);
+        $subject->setArguments(['settings' => ['startingpoint' => '10', 'recursive' => '1']]);
 
         self::assertSame(
             [
-                ['uid' => 1, 'title' => 'Politics'],
-                ['uid' => 2, 'title' => 'Local politics'],
+                ['uid' => 1, 'title' => 'Bürgerservice'],
+                ['uid' => 2, 'title' => 'Bürgerbeteiligung'],
             ],
             $subject->render(),
         );
+    }
+
+    #[Test]
+    public function deduplicatesCategoriesAppearingUnderMultiplePages(): void
+    {
+        $category = $this->category(5, 'Politik');
+
+        $pageRepository = $this->createMock(PageRepository::class);
+        $pageRepository->expects($this->once())->method('getPageIdsRecursive')->willReturn([10, 11]);
+        GeneralUtility::addInstance(PageRepository::class, $pageRepository);
+
+        $categoryRepository = $this->createMock(CategoryRepository::class);
+        $categoryRepository->expects($this->exactly(2))
+            ->method('findParentCategoriesByPid')
+            ->willReturn([$category]);
+        $categoryRepository->expects($this->once())->method('findChildren')->with(5)->willReturn([]);
+
+        $this->setContainer([CategoryRepository::class => $categoryRepository]);
+
+        $subject = new CategoriesViewHelper();
+        $subject->setArguments(['settings' => ['startingpoint' => '10']]);
+
+        self::assertSame([['uid' => 5, 'title' => 'Politik']], $subject->render());
+    }
+
+    /**
+     * @param array<string, object> $services
+     */
+    private function setContainer(array $services): void
+    {
+        $container = self::createStub(ContainerInterface::class);
+        $container->method('get')->willReturnCallback(
+            static function (string $id) use ($services): object {
+                if (!isset($services[$id])) {
+                    throw new \RuntimeException('Unexpected service ' . $id);
+                }
+
+                return $services[$id];
+            },
+        );
+        GeneralUtility::setContainer($container);
     }
 
     private function category(int $uid, string $title): Category
@@ -80,5 +137,18 @@ final class CategoriesViewHelperTest extends UnitTestCase
         $category->_setProperty('uid', $uid);
 
         return $category;
+    }
+}
+
+final class CategoriesRejectingContainer implements ContainerInterface
+{
+    public function get(string $id): never
+    {
+        throw new \RuntimeException('Unexpected service ' . $id);
+    }
+
+    public function has(string $id): bool
+    {
+        return false;
     }
 }
