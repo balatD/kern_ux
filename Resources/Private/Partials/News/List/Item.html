@@ -4,13 +4,22 @@
 <f:variable name="detailLink"><n:link newsItem="{newsItem}" settings="{settings}" uriOnly="1" /></f:variable>
 <f:variable name="date"><f:format.date format="{f:translate(key:'dateFormat')}">{newsItem.datetime}</f:format.date></f:variable>
 <f:variable name="preline"><f:if condition="{newsItem.firstCategory}">{newsItem.firstCategory.title} · </f:if>{date}</f:variable>
-<f:variable name="teaserText"><f:format.stripTags>{newsItem.teaser}</f:format.stripTags></f:variable>
+<f:variable name="teaserText">
+    <f:if condition="{newsItem.teaser}">
+        <f:then><f:format.stripTags>{newsItem.teaser}</f:format.stripTags></f:then>
+        <f:else><f:format.stripTags>{newsItem.bodytext}</f:format.stripTags></f:else>
+    </f:if>
+</f:variable>
+<f:variable name="cardMedia" value="" />
+<f:if condition="{newsItem.mediaPreviews.0.originalResource.type} == 2">
+    <f:variable name="cardMedia" value="{newsItem.mediaPreviews.0}" />
+</f:if>
 <k:molecule.card
     title="{newsItem.title}"
     level="4"
     link="{detailLink -> f:format.trim()}"
     preline="{preline -> f:format.trim()}"
     text="{teaserText -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"
-    media="{newsItem.mediaPreviews.0}"
+    media="{cardMedia}"
 />
 </html>

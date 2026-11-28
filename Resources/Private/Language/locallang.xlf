@@ -138,6 +138,9 @@
             <trans-unit id="date.format">
                 <source>m/d/Y</source>
             </trans-unit>
+            <trans-unit id="date.label">
+                <source>Date</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

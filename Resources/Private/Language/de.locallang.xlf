@@ -183,6 +183,10 @@
                 <source>m/d/Y</source>
                 <target>d.m.Y</target>
             </trans-unit>
+            <trans-unit id="date.label">
+                <source>Date</source>
+                <target>Datum</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

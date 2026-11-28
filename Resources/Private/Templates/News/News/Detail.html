@@ -11,14 +11,18 @@
                     <k:atom.heading level="1" appearance="title">{newsItem.title}</k:atom.heading>
                 </header>
 
-                <f:if condition="{newsItem.mediaPreviews.0}">
-                    <k:molecule.figure image="{newsItem.mediaPreviews.0}" sizes="(min-width: 62rem) 66vw, 100vw" />
+                <f:variable name="heroMedia" value="" />
+                <f:if condition="{newsItem.mediaNonPreviews.0.originalResource.type} == 2">
+                    <f:variable name="heroMedia" value="{newsItem.mediaNonPreviews.0}" />
+                </f:if>
+                <f:if condition="{heroMedia}">
+                    <k:molecule.figure image="{heroMedia}" sizes="(min-width: 62rem) 66vw, 100vw" />
                 </f:if>
 
                 <f:variable name="date"><f:format.date format="{f:translate(key:'dateFormat')}">{newsItem.datetime}</f:format.date></f:variable>
                 <dl class="kern-description-list">
                     <div class="kern-description-list-item">
-                        <dt class="kern-description-list-item__key"><f:translate key="dateFormat" /></dt>
+                        <dt class="kern-description-list-item__key"><f:translate key="date.label" /></dt>
                         <dd class="kern-description-list-item__value">{date}</dd>
                     </div>
                     <f:if condition="{newsItem.categories}">
