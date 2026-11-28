@@ -1,0 +1,41 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="General" />
+<f:section name="content">
+    <f:if condition="{categories}">
+        <f:then>
+            <f:render section="categoryTree" arguments="{categories: categories, overwriteDemand: overwriteDemand}" />
+        </f:then>
+        <f:else>
+            <p class="kern-body"><f:translate key="list_nocategoriesfound" /></p>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="categoryTree">
+    <ul class="kern-list kern-list--bullet">
+        <f:for each="{categories}" as="category">
+            {n:category.count(categoryUid: category.item.uid) -> f:variable(name: 'categoryUsageCount')}
+            <li>
+                <f:variable name="isCurrent" value="{false}" />
+                <f:if condition="{category.item.uid} == {overwriteDemand.categories}">
+                    <f:variable name="isCurrent" value="{true}" />
+                </f:if>
+                <f:variable name="categoryLink"><f:uri.page pageUid="{settings.listPid}" additionalParams="{tx_news_pi1: {overwriteDemand: {categories: category.item.uid}}}" /></f:variable>
+                <f:if condition="{isCurrent}">
+                    <f:then>
+                        <span class="kern-link kern-link--no-visited-state" aria-current="page">{category.item.title}<f:if condition="{categoryUsageCount}"> ({categoryUsageCount})</f:if></span>
+                    </f:then>
+                    <f:else>
+                        <k:atom.link href="{categoryLink}" noVisitedState="1">{category.item.title}<f:if condition="{categoryUsageCount}"> ({categoryUsageCount})</f:if></k:atom.link>
+                    </f:else>
+                </f:if>
+                <f:if condition="{category.children}">
+                    <f:render section="categoryTree" arguments="{categories: category.children, overwriteDemand: overwriteDemand}" />
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</f:section>
+</html>

@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:variable name="detailLink"><n:link newsItem="{newsItem}" settings="{settings}" uriOnly="1" /></f:variable>
+<f:variable name="date"><f:format.date format="{f:translate(key:'dateFormat')}">{newsItem.datetime}</f:format.date></f:variable>
+<f:variable name="preline"><f:if condition="{newsItem.firstCategory}">{newsItem.firstCategory.title} · </f:if>{date}</f:variable>
+<f:variable name="teaserText"><f:format.stripTags>{newsItem.teaser}</f:format.stripTags></f:variable>
+<k:molecule.card
+    title="{newsItem.title}"
+    level="4"
+    link="{detailLink -> f:format.trim()}"
+    preline="{preline -> f:format.trim()}"
+    text="{teaserText -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"
+    media="{newsItem.mediaPreviews.0}"
+/>
+</html>

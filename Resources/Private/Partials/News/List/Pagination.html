@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{pagination.allPageNumbers -> f:count()} > 1">
+    <nav aria-label="{f:translate(key:'paginate_overall', arguments:{0: paginator.currentPageNumber, 1: pagination.lastPageNumber})}">
+        <k:atom.list variant="horizontal">
+            <f:if condition="{pagination.previousPageNumber} && {pagination.previousPageNumber} >= {pagination.firstPageNumber}">
+                <li>
+                    <k:atom.link href="{f:uri.action(action: actionName, arguments:{currentPage: pagination.previousPageNumber}, addQueryString:'untrusted')}" noVisitedState="1">
+                        <f:translate key="paginate_previous" />
+                    </k:atom.link>
+                </li>
+            </f:if>
+            <f:for each="{pagination.allPageNumbers}" as="page">
+                <f:if condition="{page} == {paginator.currentPageNumber}">
+                    <f:then>
+                        <li><span class="kern-link kern-link--no-visited-state" aria-current="page">{page}</span></li>
+                    </f:then>
+                    <f:else>
+                        <li>
+                            <k:atom.link href="{f:uri.action(action: actionName, arguments:{currentPage: page}, addQueryString:'untrusted')}" noVisitedState="1">{page}</k:atom.link>
+                        </li>
+                    </f:else>
+                </f:if>
+            </f:for>
+            <f:if condition="{pagination.nextPageNumber} && {pagination.nextPageNumber} <= {pagination.lastPageNumber}">
+                <li>
+                    <k:atom.link href="{f:uri.action(action: actionName, arguments:{currentPage: pagination.nextPageNumber}, addQueryString:'untrusted')}" noVisitedState="1">
+                        <f:translate key="paginate_next" />
+                    </k:atom.link>
+                </li>
+            </f:if>
+        </k:atom.list>
+    </nav>
+</f:if>
+</html>

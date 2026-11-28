@@ -39,6 +39,8 @@ Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
   nötig — und die Core-Elemente, die eine KERN-Entsprechung haben, rendert das Set
   gleich mit.
 - **KERN-Templates für `felogin`** — Anmeldung, Abmeldung und Passwort-Zurücksetzen.
+- **KERN-Templates für `georgringer/news`** — Listen-, Detail- und Kategorieansicht
+  sowie barrierefreie Pagination als KERN-Navigationsliste.
 - **Zwei Formularvorlagen** — Barriere melden und Kontakt.
 - **Component-Galerie** unter `/kern-ux-styleguide` — lebende Doku und Prüfziel für
   axe, standardmäßig aus.

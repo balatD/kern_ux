@@ -1,0 +1,74 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Detail" />
+<f:section name="content">
+    <f:if condition="{newsItem}">
+        <f:then>
+            <n:excludeDisplayedNews newsItem="{newsItem}" />
+            <article>
+                <header>
+                    <k:atom.heading level="1" appearance="title">{newsItem.title}</k:atom.heading>
+                </header>
+
+                <f:if condition="{newsItem.mediaPreviews.0}">
+                    <k:molecule.figure image="{newsItem.mediaPreviews.0}" sizes="(min-width: 62rem) 66vw, 100vw" />
+                </f:if>
+
+                <f:variable name="date"><f:format.date format="{f:translate(key:'dateFormat')}">{newsItem.datetime}</f:format.date></f:variable>
+                <dl class="kern-description-list">
+                    <div class="kern-description-list-item">
+                        <dt class="kern-description-list-item__key"><f:translate key="dateFormat" /></dt>
+                        <dd class="kern-description-list-item__value">{date}</dd>
+                    </div>
+                    <f:if condition="{newsItem.categories}">
+                        <div class="kern-description-list-item">
+                            <dt class="kern-description-list-item__key"><f:translate key="categories" /></dt>
+                            <dd class="kern-description-list-item__value">
+                                <f:for each="{newsItem.categories}" as="category" iteration="iterator">
+                                    {category.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
+                                </f:for>
+                            </dd>
+                        </div>
+                    </f:if>
+                    <f:if condition="{newsItem.tags}">
+                        <div class="kern-description-list-item">
+                            <dt class="kern-description-list-item__key"><f:translate key="tags" /></dt>
+                            <dd class="kern-description-list-item__value">
+                                <f:for each="{newsItem.tags}" as="tag" iteration="iterator">
+                                    {tag.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
+                                </f:for>
+                            </dd>
+                        </div>
+                    </f:if>
+                    <f:if condition="{newsItem.author}">
+                        <div class="kern-description-list-item">
+                            <dt class="kern-description-list-item__key"><f:translate key="author_simple" /></dt>
+                            <dd class="kern-description-list-item__value">{newsItem.author}</dd>
+                        </div>
+                    </f:if>
+                </dl>
+
+                <f:if condition="{newsItem.teaser}">
+                    <div class="kernt3-rte"><f:format.html parseFuncTSPath="lib.kernUx.rte">{newsItem.teaser}</f:format.html></div>
+                </f:if>
+
+                <f:if condition="{newsItem.contentElements}">
+                    <f:cObject typoscriptObjectPath="lib.tx_news.contentElementRendering">{newsItem.contentElementIdList}</f:cObject>
+                </f:if>
+
+                <f:if condition="{newsItem.bodytext}">
+                    <div class="kernt3-rte"><f:format.html parseFuncTSPath="lib.kernUx.rte">{newsItem.bodytext}</f:format.html></div>
+                </f:if>
+
+                <f:if condition="{settings.backPid}">
+                    <k:atom.link href="{f:uri.page(pageUid: settings.backPid)}"><f:translate key="back-link" /></k:atom.link>
+                </f:if>
+            </article>
+        </f:then>
+        <f:else>
+            <p class="kern-body"><f:translate key="list_nonewsfound" /></p>
+        </f:else>
+    </f:if>
+</f:section>
+</html>
