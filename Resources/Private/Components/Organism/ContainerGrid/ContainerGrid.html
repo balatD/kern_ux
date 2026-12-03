@@ -10,8 +10,7 @@
     holds. A layout renders only as many columns as it has; extra slots are ignored.
     Every column renders even when empty, which keeps the other columns where the
     editor put them.
-</f:comment>
-<f:switch expression="{layout}">
+</f:comment><f:spaceless><f:switch expression="{layout}">
     <f:case value="2col-66-33">
         <f:variable name="spans" value="{0: 'kern-col-12 kern-col-8-lg', 1: 'kern-col-12 kern-col-4-lg'}" />
     </f:case>
@@ -28,7 +27,6 @@
         <f:variable name="spans" value="{0: 'kern-col-12 kern-col-6-lg', 1: 'kern-col-12 kern-col-6-lg'}" />
     </f:defaultCase>
 </f:switch>
-<f:spaceless>
 <div class="kern-grid kern-gap-lg">
     <div class="{spans.0}"><f:slot name="col1" /></div>
     <div class="{spans.1}"><f:slot name="col2" /></div>
