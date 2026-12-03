@@ -192,6 +192,30 @@
             <trans-unit id="newsDetail.links">
                 <source>Further links</source>
             </trans-unit>
+            <trans-unit id="dateMenu.label">
+                <source>News archive</source>
+            </trans-unit>
+            <trans-unit id="search.label">
+                <source>Search news</source>
+            </trans-unit>
+            <trans-unit id="search.subject">
+                <source>Search term</source>
+            </trans-unit>
+            <trans-unit id="search.minimumDate">
+                <source>From</source>
+            </trans-unit>
+            <trans-unit id="search.maximumDate">
+                <source>To</source>
+            </trans-unit>
+            <trans-unit id="search.submit">
+                <source>Search</source>
+            </trans-unit>
+            <trans-unit id="search.count">
+                <source>%1$s results for “%2$s”</source>
+            </trans-unit>
+            <trans-unit id="search.noResults">
+                <source>No news match your search.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -21,6 +21,7 @@ final class ListUriViewHelper extends AbstractViewHelper
     public function initializeArguments(): void
     {
         $this->registerArgument('arguments', 'array', 'Replacement news list arguments. Omit for a reset.', false, []);
+        $this->registerArgument('action', 'string', 'The news action the arguments are for.', false, 'list');
     }
 
     public function render(): string
@@ -47,9 +48,10 @@ final class ListUriViewHelper extends AbstractViewHelper
             $builder->setTargetPageUid($routing->getPageId());
         }
         $arguments = $this->arguments['arguments'] ?? null;
+        $action = $this->arguments['action'] ?? null;
 
         return is_array($arguments) && $arguments !== []
-            ? $builder->uriFor('list', $arguments, pluginName: $plugin)
+            ? $builder->uriFor(is_string($action) ? $action : 'list', $arguments, pluginName: $plugin)
             : $builder->build();
     }
 }

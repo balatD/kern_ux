@@ -888,6 +888,14 @@ body {
     row-gap: var(--kern-metric-space-small);
 }
 
+/* KERN has no search form layout: stack the fields like a form section. */
+.kernt3-news-search {
+    display: grid;
+    justify-items: start;
+    gap: var(--kern-metric-space-large);
+    margin-block-end: var(--kern-metric-space-large);
+}
+
 /* KERN has no pagination component. Use its link focus and interaction
  * tokens for wrapping, touch-sized controls and a non-interactive current page. */
 .kernt3-news-pagination {

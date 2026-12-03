@@ -67,8 +67,89 @@ final class NewsViewsTest extends FunctionalTestCase
             plugin.tx_news.settings {
                 startingpoint = 1
                 listPid = 1
+                search.paginate.itemsPerPage = 1
             }
             TS);
+    }
+
+    #[Test]
+    #[IgnoreDeprecations]
+    public function theTagListLinksEachTagToTheFilteredListAndMarksTheCurrentOne(): void
+    {
+        $pool = $this->getConnectionPool();
+        $this->insertPlugins('news_taglist', 'news_pi1');
+        foreach ([1 => 'Bäder', 2 => 'Rathaus'] as $uid => $title) {
+            $pool->getConnectionForTable('tx_news_domain_model_tag')->insert('tx_news_domain_model_tag', ['uid' => $uid, 'pid' => 1, 'title' => $title]);
+        }
+        foreach ([[2, 1], [3, 1], [1, 2]] as [$newsUid, $tagUid]) {
+            $pool->getConnectionForTable('tx_news_domain_model_news_tag_mm')->insert('tx_news_domain_model_news_tag_mm', ['uid_local' => $newsUid, 'uid_foreign' => $tagUid]);
+            $pool->getConnectionForTable('tx_news_domain_model_news')->update('tx_news_domain_model_news', ['tags' => 1], ['uid' => $newsUid]);
+        }
+
+        $overview = $this->render('/');
+        self::assertSame(1.0, $overview->evaluate('count(//main//ul[contains(@class, "kern-list")]/li/a[normalize-space(.)="Rathaus (1)"])'));
+        $link = self::xpathString($overview, 'string(//main//ul[contains(@class, "kern-list")]/li/a[normalize-space(.)="Bäder (2)"]/@href)');
+        self::assertStringContainsString('tx_news_pi1%5BoverwriteDemand%5D%5Btags%5D=1', $link);
+
+        $filtered = $this->render($link);
+        self::assertSame(2.0, $filtered->evaluate('count(//main//article[contains(@class, "kern-card")])'));
+        self::assertSame('Bäder (2)', $filtered->evaluate('normalize-space(//main//li/*[@aria-current="page"])'));
+    }
+
+    #[Test]
+    #[IgnoreDeprecations]
+    public function theDateMenuNamesEachMonthWithItsYearAndLinksToTheFilteredList(): void
+    {
+        $this->insertPlugins('news_newsdatemenu', 'news_pi1');
+        $menu = '//main//nav[contains(@class, "kernt3-news-datemenu")]';
+
+        $page = $this->render('/');
+        self::assertSame('Meldungsarchiv', $page->evaluate('string(' . $menu . '/@aria-label)'));
+        self::assertSame(3.0, $page->evaluate('count(' . $menu . '//li/a)'));
+        $link = self::xpathString($page, 'string(' . $menu . '//a[normalize-space(.)="März 2026 (1)"]/@href)');
+        self::assertStringContainsString('tx_news_pi1%5BoverwriteDemand%5D%5Bmonth%5D=03', $link);
+
+        $filtered = $this->render($link);
+        self::assertSame('Freibad schließt', $filtered->evaluate('normalize-space(//main//article[contains(@class, "kern-card")]//h4)'));
+        self::assertSame('März 2026 (1)', $filtered->evaluate('normalize-space(' . $menu . '//li/*[@aria-current="page"])'));
+    }
+
+    #[Test]
+    #[IgnoreDeprecations]
+    public function theSearchFormIsALabelledKernSearchLandmark(): void
+    {
+        $this->insertPlugins('news_newssearchform');
+        $form = '//main//form[@role="search"]';
+
+        $page = $this->render('/');
+        self::assertSame('Meldungen durchsuchen', $page->evaluate('string(' . $form . '/@aria-label)'));
+        self::assertSame('get', $page->evaluate('string(' . $form . '/@method)'));
+        foreach (['subject' => 'Suchbegriff', 'minimumDate' => 'Von', 'maximumDate' => 'Bis'] as $property => $label) {
+            $field = $form . '//div[@class="kern-form-input"][label[@class="kern-label"]="' . $label . '"]';
+            $id = self::xpathString($page, 'string(' . $field . '/label/@for)');
+            self::assertSame('tx_news_pi1[search][' . $property . ']', $page->evaluate('string(' . $field . '/input[@id="' . $id . '"][contains(@class, "kern-form-input__input")]/@name)'));
+        }
+        self::assertSame('date', $page->evaluate('string(' . $form . '//input[contains(@name, "[minimumDate]")]/@type)'));
+        self::assertSame('Suchen', $page->evaluate('normalize-space(' . $form . '//button[@type="submit"][contains(@class, "kern-btn")])'));
+    }
+
+    #[Test]
+    #[IgnoreDeprecations]
+    public function searchResultsCountTheMatchesAndPageWithoutLosingTheQuery(): void
+    {
+        $this->insertPlugins('news_newssearchresult');
+        $pager = '//main//nav[contains(@class, "kernt3-news-pagination")]';
+
+        $first = $this->render('/?tx_news_pi1%5Bsearch%5D%5Bsubject%5D=Freibad');
+        self::assertSame('2 Treffer für „Freibad“', $first->evaluate('normalize-space(//main//div[contains(@class, "kernt3-news-list")]/p[1])'));
+        self::assertSame(1.0, $first->evaluate('count(//main//article[contains(@class, "kern-card")])'));
+        $firstTitle = $first->evaluate('normalize-space(//main//article//h4)');
+
+        $second = $this->render(self::xpathString($first, 'string(' . $pager . '//a[@rel="next"]/@href)'));
+        self::assertSame('2 Treffer für „Freibad“', $second->evaluate('normalize-space(//main//div[contains(@class, "kernt3-news-list")]/p[1])'));
+        self::assertSame(1.0, $second->evaluate('count(//main//article[contains(@class, "kern-card")])'));
+        self::assertNotSame($firstTitle, $second->evaluate('normalize-space(//main//article//h4)'));
+        self::assertStringStartsWith('Freibad', self::xpathString($second, 'normalize-space(//main//article//h4)'));
     }
 
     #[Test]
@@ -89,6 +170,20 @@ final class NewsViewsTest extends FunctionalTestCase
         $page = $this->render('/datensatz');
         self::assertSame('Öffnungszeiten', $page->evaluate('normalize-space(//main//h2)'));
         self::assertSame('Rathaus öffnet wieder', $page->evaluate('string(//main//article//h1)'));
+    }
+
+    private function insertPlugins(string ...$types): void
+    {
+        foreach ($types as $sorting => $type) {
+            $this->getConnectionPool()->getConnectionForTable('tt_content')->insert('tt_content', ['pid' => 1, 'CType' => $type, 'sorting' => $sorting]);
+        }
+    }
+
+    private static function xpathString(\DOMXPath $dom, string $query): string
+    {
+        $value = $dom->evaluate($query);
+        self::assertIsString($value);
+        return $value;
     }
 
     private function render(string $uri): \DOMXPath
