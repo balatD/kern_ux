@@ -9,6 +9,7 @@ Haupt-README. Hier steht das Detail.
 | [Konfiguration](Configuration.md) | Site-Settings, Thema, Navigation, Digitale Dachmarke, RTE |
 | [Components](Components.md) | Component-Schicht, Galerie, eigene Components schreiben |
 | [Content Blocks](ContentBlocks.md) | Die 24 Blöcke, die Core-Elemente, Seiten-Templates, Backend-Vorschauen |
+| [Theming](Theming.md) | Farben, Schrift und Rundung per Site-Settings, Kontrastprüfung |
 | [Formulare](Forms.md) | `ext:form`-Theme, Fehlerbehandlung, mitgelieferte Vorlagen, `KernDate` |
 | [Barrierefreiheit](Accessibility.md) | axe-Läufe, Prüfumfang, redaktionelle Felder, was von Hand bleibt |
 | [Entwicklung](Development.md) | DDEV-Harness für beide Majors, Tests, Sprachen |

@@ -11,6 +11,16 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 Upgrade to KERN 2.9.0.
 
+### Added
+- **Theming from the site settings.** `kernUx.tokens.shared`, `.light` and `.dark` take
+  `--kern-color-*`, `--kern-typography-*` and `--kern-metric-*` overrides, one per line.
+  They become one stylesheet, written to `typo3temp/assets/kern-ux/` under a name that
+  carries a content hash, loaded after `kernt3.css` and before the project stylesheet. A
+  file rather than inline CSS, so it needs no CSP nonce on either TYPO3 major. Nothing is
+  written or linked while the settings are empty. Entries that could break the stylesheet
+  are ignored and logged, and a text, link or button colour pair below WCAG contrast is
+  logged as a warning. New ViewHelper `kux:themeStylesheet`.
+
 ### Changed
 - **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
   `var(--kern-*, <literal>)` pairs became plain `var(--kern-*)`. The literals were a
