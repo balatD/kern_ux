@@ -18,9 +18,16 @@
 <f:if condition="{newsItem.mediaPreviews.0.originalResource.type} == 2">
     <f:variable name="cardMedia" value="{newsItem.mediaPreviews.0}" />
 </f:if>
+<f:variable name="cardSize" value="" />
+<f:variable name="cardLevel" value="4" />
+<f:if condition="{compact}">
+    <f:variable name="cardSize" value="small" />
+    <f:variable name="cardLevel" value="3" />
+</f:if>
 <k:molecule.card
     title="{newsItem.title}"
-    level="4"
+    level="{cardLevel}"
+    size="{cardSize}"
     link="{detailLink -> f:format.trim()}"
     preline="{preline -> f:format.trim()}"
     text="{teaserText -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"

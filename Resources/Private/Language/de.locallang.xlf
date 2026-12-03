@@ -189,15 +189,63 @@
             </trans-unit>
             <trans-unit id="filter.label">
                 <source>Filter news</source>
-                <target>News filtern</target>
+                <target>Meldungen filtern</target>
             </trans-unit>
             <trans-unit id="filter.all">
-                <source>All</source>
-                <target>Alle</target>
+                <source>All categories</source>
+                <target>Alle Kategorien</target>
             </trans-unit>
             <trans-unit id="filter.allYears">
                 <source>All years</source>
                 <target>Alle Jahre</target>
+            </trans-unit>
+            <trans-unit id="filter.category">
+                <source>Category</source>
+                <target>Kategorie</target>
+            </trans-unit>
+            <trans-unit id="filter.year">
+                <source>Year</source>
+                <target>Jahr</target>
+            </trans-unit>
+            <trans-unit id="filter.month">
+                <source>Month</source>
+                <target>Monat</target>
+            </trans-unit>
+            <trans-unit id="filter.allMonths">
+                <source>All months</source>
+                <target>Alle Monate</target>
+            </trans-unit>
+            <trans-unit id="filter.reset">
+                <source>Reset filters</source>
+                <target>Filter zurücksetzen</target>
+            </trans-unit>
+            <trans-unit id="filter.noResults">
+                <source>No news found.</source>
+                <target>Keine Meldungen gefunden.</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.page">
+                <source>Page %s</source>
+                <target>Seite %s</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.overall">
+                <source>Page %1$s of %2$s</source>
+                <target>Seite %1$s von %2$s</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.previous">
+                <source>Previous</source>
+                <target>Zurück</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.next">
+                <source>Next</source>
+                <target>Weiter</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.related">
+                <source>Related news</source>
+                <target>Weitere Meldungen zum Thema</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.back">
+                <source>Back to the news overview</source>
+                <target>Zurück zur Meldungsübersicht</target>
             </trans-unit>
         </body>
     </file>

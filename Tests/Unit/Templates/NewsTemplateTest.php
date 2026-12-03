@@ -32,6 +32,7 @@ final class NewsTemplateTest extends UnitTestCase
     {
         return [
             'list' => ['Resources/Private/Templates/News/News/List.html'],
+            'selected list' => ['Resources/Private/Templates/News/News/SelectedList.html'],
             'detail' => ['Resources/Private/Templates/News/News/Detail.html'],
             'category' => ['Resources/Private/Templates/News/Category/List.html'],
             'list item partial' => ['Resources/Private/Partials/News/List/Item.html'],

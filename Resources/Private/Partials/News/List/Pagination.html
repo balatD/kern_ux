@@ -1,34 +1,46 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:kux="http://typo3.org/ns/BalatD/KernUx/ViewHelpers"
+      data-namespace-typo3-fluid="true">
 <f:if condition="{pagination.allPageNumbers -> f:count()} > 1">
-    <nav aria-label="{f:translate(key:'paginate_overall', arguments:{0: paginator.currentPageNumber, 1: pagination.lastPageNumber})}">
-        <k:atom.list variant="horizontal">
+    <nav class="kernt3-news-pagination" aria-label="{f:translate(key:'newsPagination.overall', extensionName:'kern_ux', arguments:{0: paginator.currentPageNumber, 1: pagination.lastPageNumber})}">
+        <ul class="kernt3-news-pagination__list" role="list">
             <f:if condition="{pagination.previousPageNumber} && {pagination.previousPageNumber} >= {pagination.firstPageNumber}">
                 <li>
-                    <k:atom.link href="{f:uri.action(action: actionName, arguments:{currentPage: pagination.previousPageNumber}, addQueryString:'untrusted')}" noVisitedState="1">
-                        <f:translate key="paginate_previous" />
-                    </k:atom.link>
+                    <a class="kern-link kern-link--small kern-link--no-visited-state kernt3-news-pagination__control"
+                       rel="prev" href="{kux:news.listUri(arguments: {currentPage: pagination.previousPageNumber, overwriteDemand: overwriteDemand})}">
+                        <k:atom.icon name="chevron-left" />
+                        <f:translate key="newsPagination.previous" extensionName="kern_ux" />
+                    </a>
                 </li>
             </f:if>
             <f:for each="{pagination.allPageNumbers}" as="page">
+                <f:variable name="pageLabel" value="{f:translate(key: 'newsPagination.page', extensionName: 'kern_ux', arguments: {0: page})}" />
                 <f:if condition="{page} == {paginator.currentPageNumber}">
                     <f:then>
-                        <li><span class="kern-link kern-link--no-visited-state" aria-current="page">{page}</span></li>
+                        <li>
+                            <span class="kernt3-news-pagination__control" aria-current="page">
+                                <span class="kern-sr-only">{pageLabel}</span><span aria-hidden="true">{page}</span>
+                            </span>
+                        </li>
                     </f:then>
                     <f:else>
                         <li>
-                            <k:atom.link href="{f:uri.action(action: actionName, arguments:{currentPage: page}, addQueryString:'untrusted')}" noVisitedState="1">{page}</k:atom.link>
+                            <a class="kern-link kern-link--small kern-link--no-visited-state kernt3-news-pagination__control"
+                               aria-label="{pageLabel}" href="{kux:news.listUri(arguments: {currentPage: page, overwriteDemand: overwriteDemand})}">{page}</a>
                         </li>
                     </f:else>
                 </f:if>
             </f:for>
             <f:if condition="{pagination.nextPageNumber} && {pagination.nextPageNumber} <= {pagination.lastPageNumber}">
                 <li>
-                    <k:atom.link href="{f:uri.action(action: actionName, arguments:{currentPage: pagination.nextPageNumber}, addQueryString:'untrusted')}" noVisitedState="1">
-                        <f:translate key="paginate_next" />
-                    </k:atom.link>
+                    <a class="kern-link kern-link--small kern-link--no-visited-state kernt3-news-pagination__control"
+                       rel="next" href="{kux:news.listUri(arguments: {currentPage: pagination.nextPageNumber, overwriteDemand: overwriteDemand})}">
+                        <f:translate key="newsPagination.next" extensionName="kern_ux" />
+                        <k:atom.icon name="chevron-right" />
+                    </a>
                 </li>
             </f:if>
-        </k:atom.list>
+        </ul>
     </nav>
 </f:if>
 </html>

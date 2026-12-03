@@ -339,3 +339,15 @@ plugin.tx_news.view {
 # controller. News defaults this to 1 (ignored), which would make every filter link a
 # no-op with no error to notice it by.
 plugin.tx_news.settings.disableOverrideDemand = 0
+
+# The list works even without the optional news site set. News ignores categories
+# without a conjunction and cannot apply a year/month without a date field.
+# Empty FlexForm fields inherit these defaults; explicitly chosen values still win.
+plugin.tx_news_pi1 {
+    ignoreFlexFormSettingsIfEmpty := addToList(dateField,categoryConjunction)
+    settings {
+        categoryConjunction = or
+        dateField = datetime
+        list.paginate.insertBelow = 1
+    }
+}
