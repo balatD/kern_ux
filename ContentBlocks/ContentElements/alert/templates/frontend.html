@@ -1,6 +1,8 @@
 <f:comment>
     Heading level comes from the core header_layout field, exactly as KERN asks: the
-    alert ships an h2 and the integrator re-levels it to fit the document.
+    alert ships an h2 and the integrator re-levels it to fit the document. The level only
+    applies when a body follows: without bodytext the component renders the title as a
+    paragraph, because KERN 2.9.0 keeps headings for titles that introduce content.
 
     No role=alert. The alert is part of the page when it loads, and an assertive live
     region would interrupt the screen reader for something that was never news.

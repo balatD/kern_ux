@@ -183,6 +183,110 @@
                 <source>m/d/Y</source>
                 <target>d.m.Y</target>
             </trans-unit>
+            <trans-unit id="date.label">
+                <source>Date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="filter.label">
+                <source>Filter news</source>
+                <target>Meldungen filtern</target>
+            </trans-unit>
+            <trans-unit id="filter.all">
+                <source>All categories</source>
+                <target>Alle Kategorien</target>
+            </trans-unit>
+            <trans-unit id="filter.allYears">
+                <source>All years</source>
+                <target>Alle Jahre</target>
+            </trans-unit>
+            <trans-unit id="filter.category">
+                <source>Category</source>
+                <target>Kategorie</target>
+            </trans-unit>
+            <trans-unit id="filter.year">
+                <source>Year</source>
+                <target>Jahr</target>
+            </trans-unit>
+            <trans-unit id="filter.month">
+                <source>Month</source>
+                <target>Monat</target>
+            </trans-unit>
+            <trans-unit id="filter.allMonths">
+                <source>All months</source>
+                <target>Alle Monate</target>
+            </trans-unit>
+            <trans-unit id="filter.reset">
+                <source>Reset filters</source>
+                <target>Filter zurücksetzen</target>
+            </trans-unit>
+            <trans-unit id="filter.noResults">
+                <source>No news found.</source>
+                <target>Keine Meldungen gefunden.</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.page">
+                <source>Page %s</source>
+                <target>Seite %s</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.overall">
+                <source>Page %1$s of %2$s</source>
+                <target>Seite %1$s von %2$s</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.previous">
+                <source>Previous</source>
+                <target>Zurück</target>
+            </trans-unit>
+            <trans-unit id="newsPagination.next">
+                <source>Next</source>
+                <target>Weiter</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.related">
+                <source>Related news</source>
+                <target>Weitere Meldungen zum Thema</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.back">
+                <source>Back to the news overview</source>
+                <target>Zurück zur Meldungsübersicht</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.files">
+                <source>Downloads</source>
+                <target>Downloads</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.links">
+                <source>Further links</source>
+                <target>Weiterführende Links</target>
+            </trans-unit>
+            <trans-unit id="dateMenu.label">
+                <source>News archive</source>
+                <target>Meldungsarchiv</target>
+            </trans-unit>
+            <trans-unit id="search.label">
+                <source>Search news</source>
+                <target>Meldungen durchsuchen</target>
+            </trans-unit>
+            <trans-unit id="search.subject">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
+            <trans-unit id="search.minimumDate">
+                <source>From</source>
+                <target>Von</target>
+            </trans-unit>
+            <trans-unit id="search.maximumDate">
+                <source>To</source>
+                <target>Bis</target>
+            </trans-unit>
+            <trans-unit id="search.submit">
+                <source>Search</source>
+                <target>Suchen</target>
+            </trans-unit>
+            <trans-unit id="search.count">
+                <source>%1$s results for “%2$s”</source>
+                <target>%1$s Treffer für „%2$s“</target>
+            </trans-unit>
+            <trans-unit id="search.noResults">
+                <source>No news match your search.</source>
+                <target>Keine Meldungen passen zu Ihrer Suche.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

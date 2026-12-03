@@ -359,6 +359,62 @@
                 <source>Online service</source>
                 <target>Online-Dienst</target>
             </trans-unit>
+            <trans-unit id="container.column1">
+                <source>Column 1</source>
+                <target>Spalte 1</target>
+            </trans-unit>
+            <trans-unit id="container.column2">
+                <source>Column 2</source>
+                <target>Spalte 2</target>
+            </trans-unit>
+            <trans-unit id="container.column3">
+                <source>Column 3</source>
+                <target>Spalte 3</target>
+            </trans-unit>
+            <trans-unit id="container.column4">
+                <source>Column 4</source>
+                <target>Spalte 4</target>
+            </trans-unit>
+            <trans-unit id="container.2col-50-50.title">
+                <source>Two columns (1:1)</source>
+                <target>Zwei Spalten (1:1)</target>
+            </trans-unit>
+            <trans-unit id="container.2col-50-50.description">
+                <source>Two equal columns side by side from the lg breakpoint up.</source>
+                <target>Zwei gleich breite Spalten nebeneinander ab dem Breakpoint lg.</target>
+            </trans-unit>
+            <trans-unit id="container.2col-66-33.title">
+                <source>Two columns (2:1)</source>
+                <target>Zwei Spalten (2:1)</target>
+            </trans-unit>
+            <trans-unit id="container.2col-66-33.description">
+                <source>A wide main column and a narrow side column.</source>
+                <target>Eine breite Hauptspalte und eine schmale Nebenspalte.</target>
+            </trans-unit>
+            <trans-unit id="container.2col-33-66.title">
+                <source>Two columns (1:2)</source>
+                <target>Zwei Spalten (1:2)</target>
+            </trans-unit>
+            <trans-unit id="container.2col-33-66.description">
+                <source>A narrow side column and a wide main column.</source>
+                <target>Eine schmale Nebenspalte und eine breite Hauptspalte.</target>
+            </trans-unit>
+            <trans-unit id="container.3col.title">
+                <source>Three columns</source>
+                <target>Drei Spalten</target>
+            </trans-unit>
+            <trans-unit id="container.3col.description">
+                <source>Three equal columns.</source>
+                <target>Drei gleich breite Spalten.</target>
+            </trans-unit>
+            <trans-unit id="container.4col.title">
+                <source>Four columns</source>
+                <target>Vier Spalten</target>
+            </trans-unit>
+            <trans-unit id="container.4col.description">
+                <source>Four equal columns; two by two on tablets.</source>
+                <target>Vier gleich breite Spalten; auf Tablets zwei mal zwei.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

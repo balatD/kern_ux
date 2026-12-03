@@ -20,6 +20,15 @@
 </f:comment>
 <f:asset.css identifier="kern-ux-rte" href="EXT:kern_ux/Resources/Public/Css/rte.css" />
 <f:comment>
+    Design-token overrides from the site settings, as a generated file. After kernt3.css
+    and rte.css so equal specificity is enough, before the project stylesheet so a
+    project can still have the last word. Empty - and no link - when nothing is set.
+</f:comment>
+<f:variable name="themeCss">{kux:themeStylesheet(shared: site.settings.kernUx.tokens.shared, light: site.settings.kernUx.tokens.light, dark: site.settings.kernUx.tokens.dark)}</f:variable>
+<f:if condition="{themeCss}">
+    <f:asset.css identifier="kern-ux-theme" href="{themeCss}" />
+</f:if>
+<f:comment>
     The project's own stylesheet, last so it can override without the project having to
     replace the set. One setting rather than a build step: a project that has a build
     already knows where to put its output, and one that does not should not need one to

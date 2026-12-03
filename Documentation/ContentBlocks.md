@@ -71,7 +71,7 @@ einer Kommune zur nächsten wechselt, findet dieselben Wörter in derselben Reih
 
 Die langen Abschnitte sind **offene Abschnitte, keine Akkordeons**. Eine
 Dienstleistungsbeschreibung ist ein Rechtstext, den Menschen mit Strg+F durchsuchen,
-und `details`/`summary` versteckt seinen Inhalt vor der Seitensuche. Das
+und das Find-in-Page-Verhalten in geschlossenen `details`/`summary`-Elementen ist browserabhängig und nicht verlässlich. Das
 Inhaltsverzeichnis kann ohnehin nicht in einen einzelnen Block hineingreifen.
 
 **Gebühren** ist ein Rich-Text-Feld, damit ein Gebührenverzeichnis eine Tabelle sein

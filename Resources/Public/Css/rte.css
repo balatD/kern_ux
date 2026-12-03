@@ -16,11 +16,11 @@
  * around a parsed field. The editing view needs the same rules under a scope that
  * cannot be spelled here, so it has its own file - see rte-editor.css. Values come
  * from KERN's own tokens, so a change to KERN's scale is inherited rather than
- * re-typed.
+ * re-typed. No fallbacks: kern.css is loaded on every page this file reaches.
  */
 .kernt3-rte {
-    font-family: var(--kern-typography-font-family-default, "Fira Sans"), system-ui, sans-serif;
-    color: var(--kern-color-layout-text-default, #1a1a1a);
+    font-family: var(--kern-typography-font-family-default), system-ui, sans-serif;
+    color: var(--kern-color-layout-text-default);
 }
 
 .kernt3-rte > :first-child {
@@ -32,9 +32,9 @@
 }
 
 .kernt3-rte p {
-    margin-block: var(--kern-metric-space-default, 16px);
-    font-size: var(--kern-typography-font-size-medium-static, 18px);
-    line-height: var(--kern-typography-line-height-medium-static, 24px);
+    margin-block: var(--kern-metric-space-default);
+    font-size: var(--kern-typography-font-size-medium-static);
+    line-height: var(--kern-typography-line-height-medium-static);
 }
 
 /* Sizes are KERN's own heading scale, not a second one: an h2 typed in rich text is
@@ -45,49 +45,49 @@
 .kernt3-rte h2,
 .kernt3-rte h3,
 .kernt3-rte h4 {
-    margin-block: var(--kern-metric-space-large, 24px) var(--kern-metric-space-small, 8px);
-    font-family: var(--kern-typography-font-family-default, "Fira Sans"), system-ui, sans-serif;
-    font-weight: var(--kern-typography-font-weight-heading-default, 600);
+    margin-block: var(--kern-metric-space-large) var(--kern-metric-space-small);
+    font-family: var(--kern-typography-font-family-default), system-ui, sans-serif;
+    font-weight: var(--kern-typography-font-weight-heading-default);
 }
 
 /* The fallbacks are each adaptive token's desktop step. They apply only where kern.css
  * is absent, which is the editing view - a text field, never a narrow viewport. */
 .kernt3-rte h2 {
-    font-size: var(--kern-typography-font-size-large-adaptive, 32px);
-    line-height: var(--kern-typography-line-height-large-adaptive, 40px);
+    font-size: var(--kern-typography-font-size-large-adaptive);
+    line-height: var(--kern-typography-line-height-large-adaptive);
 }
 
 .kernt3-rte h3 {
-    font-size: var(--kern-typography-font-size-medium-adaptive, 24px);
-    line-height: var(--kern-typography-line-height-medium-adaptive, 32px);
+    font-size: var(--kern-typography-font-size-medium-adaptive);
+    line-height: var(--kern-typography-line-height-medium-adaptive);
 }
 
 .kernt3-rte h4 {
-    font-size: var(--kern-typography-font-size-medium-static, 18px);
-    line-height: var(--kern-typography-line-height-medium-static, 24px);
+    font-size: var(--kern-typography-font-size-medium-static);
+    line-height: var(--kern-typography-line-height-medium-static);
 }
 
 .kernt3-rte ul,
 .kernt3-rte ol {
-    margin-block: var(--kern-metric-space-default, 16px);
-    padding-left: var(--kern-metric-space-large, 24px);
-    font-size: var(--kern-typography-font-size-medium-static, 18px);
-    line-height: var(--kern-typography-line-height-medium-static, 24px);
+    margin-block: var(--kern-metric-space-default);
+    padding-left: var(--kern-metric-space-large);
+    font-size: var(--kern-typography-font-size-medium-static);
+    line-height: var(--kern-typography-line-height-medium-static);
 }
 
 .kernt3-rte li {
-    margin-block: var(--kern-metric-space-x-small, 4px);
+    margin-block: var(--kern-metric-space-x-small);
 }
 
 .kernt3-rte a {
-    color: var(--kern-color-action-default, #0b4f9e);
+    color: var(--kern-color-action-default);
     text-decoration: underline;
 }
 
 /* Same focus ring KERN applies everywhere, so rich-text links do not become the one
  * place on the page where focus looks different. */
 .kernt3-rte a:focus-visible {
-    outline: 4px solid var(--kern-color-action-focus-default-contextual, #454b6b);
+    outline: var(--kern-metric-border-width-bold) solid var(--kern-color-action-focus-default-contextual);
     outline-offset: 0;
 }
 
@@ -102,26 +102,26 @@
 .kernt3-rte table {
     width: 100%;
     border-collapse: collapse;
-    font-size: var(--kern-typography-font-size-medium-static, 18px);
+    font-size: var(--kern-typography-font-size-medium-static);
 }
 
 .kernt3-rte caption {
     text-align: left;
-    font-weight: var(--kern-typography-font-weight-semi-bold, 600);
-    padding-block-end: var(--kern-metric-space-small, 8px);
+    font-weight: var(--kern-typography-font-weight-semi-bold);
+    padding-block-end: var(--kern-metric-space-small);
 }
 
 .kernt3-rte th,
 .kernt3-rte td {
-    padding: var(--kern-metric-space-small, 8px) var(--kern-metric-space-default, 16px);
-    border-bottom: var(--kern-metric-border-width-light, 1px) solid
-        var(--kern-color-layout-border, #e5e5e5);
+    padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
+    border-bottom: var(--kern-metric-border-width-light) solid
+        var(--kern-color-layout-border);
     text-align: left;
     vertical-align: top;
 }
 
 .kernt3-rte th {
-    font-weight: var(--kern-typography-font-weight-semi-bold, 600);
+    font-weight: var(--kern-typography-font-weight-semi-bold);
 }
 
 @media (forced-colors: active) {

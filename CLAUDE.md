@@ -41,13 +41,20 @@ detects DDEV; it does not, so run it as
 and runs `composer update -W`, so never run two at once.
 
 The KERN distribution is fetched, not committed:
-`ddev exec -d /var/www/kern_ux vendor/bin/typo3 kern-ux:assets:install` (pinned 2.7.2,
+`ddev exec -d /var/www/kern_ux vendor/bin/typo3 kern-ux:assets:install` (pinned 2.9.0,
 SHA-512 verified, no CDN — public-sector sites generally cannot accept external requests).
+
+**Bumping the KERN version** is a deliberate act, in this order: fetch the old and the new
+tarball (`npm pack @kern-ux/native@<version>`) and diff the `--kern-*` tokens and `.kern-*`
+classes of `dist/kern.css`; check every changed story under the new tag's `stories/` against
+the component that mirrors it; change `KernAssetInstaller::PINNED_VERSION`; then update the
+version in `README.md`, `THIRD-PARTY.md`, `Documentation/` and the installer test fixtures.
+`KernTokenContractTest` fails when a token this extension reads is gone from the new build.
 
 ## Components
 
 Live at `Resources/Private/Components/<Group>/<Name>/<Name>.html` and resolve as
-`<k:group.name>`. 42 today: 15 Atom, 18 Molecule, 9 Organism. The `k` and `kux` namespaces
+`<k:group.name>`. 45 today: 15 Atom, 19 Molecule, 11 Organism. The `k` and `kux` namespaces
 are registered globally.
 
 Four authoring conventions. **Only the first two are enforced by tests** — the others are
@@ -73,7 +80,7 @@ gallery doubles as the usage documentation.
 
 **Never invent a `kern-*` class.** KERN documentation, examples and Figma frames are not
 evidence — only a selector in the fetched `Resources/Public/Vendor/KernUx/kern.css` is.
-`Badge.html` records why: KERN's own badge example writes `kern-icon--sm`, which 2.7.2
+`Badge.html` records why: KERN's own badge example writes `kern-icon--sm`, which 2.9.0
 does not define at all. Classes KERN does not ship live in
 `Resources/Public/Css/kernt3.css` under the `kernt3-` prefix, with a comment naming the
 gap.
@@ -135,6 +142,13 @@ English source XLIFF plus a German `de.*.xlf` counterpart, both halves always �
 `<source>` made an English page on TYPO3 13 render German: TYPO3 treats `en` as the
 default key and reads `<source>` directly.
 
+## Styling rule
+
+Stylesheets in `Resources/Public/Css/` use `var(--kern-*)` without a fallback and no hex or
+px literals; `KernFidelityTest` enforces it. The one exception is `rte-editor.css`, because
+kern.css is not loaded into the CKEditor editing view. Never add a `kernt3-*` class for
+something a `kern-*` class already does: grep the dist `kern.css` first.
+
 ## Breaking changes
 
 Renaming any of these breaks integrators silently, because the value lives in their
@@ -142,8 +156,8 @@ database or project config, not here: `k:` tag and argument names (a changed *de
 worst — no error, different output everywhere); the `Group/Name/Name.html` path shape
 (integrator overrides via `EXTCONF.kern_ux.componentRootPaths` resolve by path);
 `lib.kernUx.*` and `lib.contentElement`; **`colPos` 0=main, 1=hero, 2=aside, 3=teaser**;
-backend layout names; the 25 `kernUx.*` setting keys; `tx_kernux_*` columns; the
-`kern-ux/<name>` CTypes; the 58 `kernt3-*` classes (they look private, but projects
+backend layout names; the 28 `kernUx.*` setting keys (`kernUx.tokens.*` included); `tx_kernux_*` columns; the
+`kern-ux/<name>` CTypes; the `kernux_container_*` CTypes and their `colPos` 101 to 104; the 77 `kernt3-*` classes (they look private, but projects
 override them); XLIFF trans-unit ids; the `data-kernt3-*` JS hooks; the
 `kernUxPrefix` / `kernUxSuffix` form-element properties (they live in the integrator's
 form definition); and the `kux:` ViewHelper names, `kux:tableData` included.

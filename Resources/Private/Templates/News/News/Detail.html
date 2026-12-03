@@ -1,0 +1,182 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      xmlns:k="http://typo3.org/ns/BalatD/KernUx/Components"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Detail" />
+<f:section name="content">
+    <f:if condition="{newsItem}">
+        <f:then>
+            <n:excludeDisplayedNews newsItem="{newsItem}" />
+            <f:if condition="{settings.detail.showMetaTags}">
+                <n:format.nothing><f:render partial="Detail/Opengraph" arguments="{newsItem: newsItem, settings: settings}" /></n:format.nothing>
+            </f:if>
+            <article class="kernt3-news-detail">
+                <header class="kernt3-news-detail__header">
+                    <div class="kernt3-news-detail__meta">
+                        <f:if condition="{newsItem.categories}">
+                            <ul class="kernt3-news-detail__categories" role="list">
+                                <f:for each="{newsItem.categories}" as="category">
+                                    <li><k:atom.badge variant="info" small="{true}">{category.title}</k:atom.badge></li>
+                                </f:for>
+                            </ul>
+                        </f:if>
+                        <p class="kern-body kern-body--small kernt3-news-detail__date">
+                            <k:atom.icon name="calendar-today" />
+                            <time datetime="{f:format.date(date:newsItem.datetime, format:'c')}"><f:format.date format="d.m.Y">{newsItem.datetime}</f:format.date></time>
+                        </p>
+                    </div>
+                    <k:atom.heading level="1" appearance="x-large">{newsItem.title}</k:atom.heading>
+                    <f:if condition="{newsItem.teaser}">
+                        <f:comment>The parse function can emit paragraphs and other blocks, so the lead cannot be a paragraph itself.</f:comment>
+                        <div class="kernt3-rte kernt3-news-detail__lead"><f:format.html>{newsItem.teaser}</f:format.html></div>
+                    </f:if>
+                </header>
+
+                <f:variable name="detailMedia" value="{newsItem.mediaNonPreviews}" />
+                <f:variable name="heroMedia" value="" />
+                <f:for each="{detailMedia}" as="media">
+                    <f:if condition="!{heroMedia} && {media.originalResource.type} == 2">
+                        <f:variable name="heroMedia" value="{media}" />
+                    </f:if>
+                </f:for>
+                <f:if condition="{heroMedia}">
+                    <k:molecule.figure
+                        image="{heroMedia}"
+                        longDescription="{heroMedia.originalResource.properties.tx_kernux_longdesc}"
+                        id="{kux:uniqueId(prefix: 'news-figure', uid: newsItem.uid)}"
+                        sizes="(min-width: 62rem) 56rem, 100vw"
+                    />
+                </f:if>
+
+                <f:comment>
+                    Like ext:news, render detail-visible audio and video. Use the native KERN UX
+                    player for supported file formats; do not activate third-party embeds or
+                    send unsupported files through Fluid's image fallback.
+                </f:comment>
+                <f:for each="{detailMedia}" as="media">
+                    <f:variable name="mediaFile" value="{media.originalResource}" />
+                    <f:variable name="extension" value="{mediaFile.extension}" />
+                    <f:if condition="({mediaFile.type} == 3 && ({extension} == 'mp3' || {extension} == 'm4a' || {extension} == 'ogg' || {extension} == 'wav'))
+                        || ({mediaFile.type} == 4 && ({extension} == 'mp4' || {extension} == 'm4v' || {extension} == 'webm' || {extension} == 'ogg'))">
+                        <f:variable name="mediaUrl" value="{mediaFile.publicUrl}" />
+                        <f:if condition="{mediaUrl}">
+                            <figure class="kernt3-figure">
+                                <k:molecule.mediaPlayer src="{mediaUrl}" audio="{f:if(condition: '{mediaFile.type} == 3', then: true, else: false)}" />
+                                <f:if condition="{media.title} || {media.description}">
+                                    <figcaption class="kernt3-figure__caption">
+                                        <f:if condition="{media.title}"><k:atom.body variant="small">{media.title}</k:atom.body></f:if>
+                                        <f:if condition="{media.description}"><k:atom.body variant="small">{media.description}</k:atom.body></f:if>
+                                    </figcaption>
+                                </f:if>
+                            </figure>
+                        </f:if>
+                    </f:if>
+                </f:for>
+
+                <f:if condition="{newsItem.contentElements}">
+                    <f:cObject typoscriptObjectPath="lib.tx_news.contentElementRendering">{newsItem.contentElementIdList}</f:cObject>
+                </f:if>
+
+                <f:if condition="{newsItem.bodytext}">
+                    <div class="kernt3-rte kernt3-news-detail__body"><f:format.html parseFuncTSPath="lib.kernUx.rte">{newsItem.bodytext}</f:format.html></div>
+                </f:if>
+
+                <f:variable name="furtherImages" value="{false}" />
+                <f:for each="{detailMedia}" as="media">
+                    <f:if condition="{media.originalResource.type} == 2 && {media.uid} != {heroMedia.uid}">
+                        <f:variable name="furtherImages" value="{true}" />
+                    </f:if>
+                </f:for>
+                <f:if condition="{furtherImages}">
+                    <k:organism.gallery columns="2">
+                        <f:for each="{detailMedia}" as="media">
+                            <f:if condition="{media.originalResource.type} == 2 && {media.uid} != {heroMedia.uid}">
+                                <li><k:molecule.figure
+                                    image="{media}"
+                                    longDescription="{media.originalResource.properties.tx_kernux_longdesc}"
+                                    id="{kux:uniqueId(prefix: 'news-figure', uid: newsItem.uid, suffix: media.uid)}"
+                                    sizes="(min-width: 62rem) 28rem, (min-width: 48rem) 50vw, 100vw"
+                                /></li>
+                            </f:if>
+                        </f:for>
+                    </k:organism.gallery>
+                </f:if>
+
+                <f:if condition="{newsItem.tags} || {newsItem.author}">
+                    <dl class="kern-description-list kernt3-news-detail__facts">
+                        <f:if condition="{newsItem.tags}">
+                            <div class="kern-description-list-item">
+                                <dt class="kern-description-list-item__key"><f:translate key="tags" /></dt>
+                                <dd class="kern-description-list-item__value">
+                                    <f:for each="{newsItem.tags}" as="tag" iteration="iterator">
+                                        {tag.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
+                                    </f:for>
+                                </dd>
+                            </div>
+                        </f:if>
+                        <f:if condition="{newsItem.author}">
+                            <div class="kern-description-list-item">
+                                <dt class="kern-description-list-item__key"><f:translate key="author_simple" /></dt>
+                                <dd class="kern-description-list-item__value">{newsItem.author}</dd>
+                            </div>
+                        </f:if>
+                    </dl>
+                </f:if>
+
+                <f:if condition="{newsItem.relatedFiles}">
+                    <section class="kernt3-news-detail__files">
+                        <k:atom.heading level="2"><f:translate key="newsDetail.files" extensionName="kern_ux" /></k:atom.heading>
+                        <f:comment>The downloads block's mapping, so a news attachment reads exactly like any other download.</f:comment>
+                        <ul class="kern-list kernt3-download-list">
+                            <f:for each="{newsItem.relatedFiles}" as="relatedFile">
+                                <f:variable name="file" value="{relatedFile.originalResource}" />
+                                <li class="kernt3-download-list__item"><a class="kern-link" href="{file.publicUrl}" download><k:atom.icon name="download" /><span>{f:or(content: file.title, alternative: file.name)} ({file.extension -> f:format.case(mode: 'upper')}, {file.size -> f:format.bytes(decimals: 0)}<f:if condition="!{file.properties.tx_kernux_is_accessible}">, <f:translate key="file.notAccessible" extensionName="KernUx" /></f:if>)</span></a><f:if condition="{file.description}"><k:atom.body variant="small">{file.description}</k:atom.body></f:if></li>
+                            </f:for>
+                        </ul>
+                    </section>
+                </f:if>
+
+                <f:if condition="{newsItem.relatedLinks}">
+                    <section class="kernt3-news-detail__links">
+                        <k:atom.heading level="2"><f:translate key="newsDetail.links" extensionName="kern_ux" /></k:atom.heading>
+                        <ul class="kern-list">
+                            <f:for each="{newsItem.relatedLinks}" as="relatedLink">
+                                <li>
+                                    <k:atom.link href="{f:uri.typolink(parameter: relatedLink.uri)}">{f:if(condition: relatedLink.title, then: relatedLink.title, else: relatedLink.uri)}</k:atom.link>
+                                    <f:if condition="{relatedLink.description}"><k:atom.body variant="small">{relatedLink.description}</k:atom.body></f:if>
+                                </li>
+                            </f:for>
+                        </ul>
+                    </section>
+                </f:if>
+
+                <f:if condition="{newsItem.allRelatedSorted}">
+                    <section class="kernt3-news-detail__related">
+                        <k:atom.heading level="2" appearance="large"><f:translate key="newsDetail.related" extensionName="kern_ux" /></k:atom.heading>
+                        <k:organism.cardGrid columns="3">
+                            <f:for each="{newsItem.allRelatedSorted}" as="related">
+                                <f:variable name="relatedLink"><n:link newsItem="{related}" settings="{settings}" uriOnly="1" /></f:variable>
+                                <k:molecule.card
+                                    title="{related.title}"
+                                    level="3"
+                                    link="{relatedLink -> f:format.trim()}"
+                                    text="{related.teaser -> f:format.stripTags() -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"
+                                />
+                            </f:for>
+                        </k:organism.cardGrid>
+                    </section>
+                </f:if>
+
+                <f:if condition="{settings.backPid}">
+                    <footer class="kernt3-news-detail__return">
+                        <k:atom.link href="{f:uri.page(pageUid: settings.backPid)}" icon="arrow-back" noVisitedState="{true}"><f:translate key="newsDetail.back" extensionName="kern_ux" /></k:atom.link>
+                    </footer>
+                </f:if>
+            </article>
+        </f:then>
+        <f:else>
+            <p class="kern-body"><f:translate key="list_nonewsfound" /></p>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

@@ -9,6 +9,73 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 
 ## [Unreleased]
 
+Upgrade to KERN 2.9.0.
+
+### Added
+- **Theming from the site settings.** `kernUx.tokens.shared`, `.light` and `.dark` take
+  `--kern-color-*`, `--kern-typography-*` and `--kern-metric-*` overrides, one per line.
+  They become one stylesheet, written to `typo3temp/assets/kern-ux/` under a name that
+  carries a content hash, loaded after `kernt3.css` and before the project stylesheet. A
+  file rather than inline CSS, so it needs no CSP nonce on either TYPO3 major. Nothing is
+  written or linked while the settings are empty. Entries that could break the stylesheet
+  are ignored and logged, and a text, link or button colour pair below WCAG contrast is
+  logged as a warning. New ViewHelper `kux:themeStylesheet`.
+- **Container layouts for `b13/container`.** Five CTypes in the "KERN" wizard group:
+  two columns (1:1, 2:1, 1:2), three and four columns. They render on KERN's own
+  12-column grid through the new `k:organism.containerGrid` component; below the `lg`
+  breakpoint the columns stack. `b13/container` stays optional: without it nothing is
+  registered and nothing changes. The container columns use `colPos` 101 to 104, clear of
+  the four page columns.
+- **`molecule.details` and `organism.detailsGroup` components** for KERN 2.9.0
+  disclosures.
+- **KERN templates for `georgringer/news`.** List, detail and category views with
+  German DD.MM.YYYY dates, an accessible pagination rendered as a KERN navigation
+  list, and a filter bar for categories and year/month. Two `kux:` ViewHelpers fetch
+  the category tree and distinct years from news's own repositories. The tag list, the
+  date menu, the search form and the search result have KERN templates too, and search
+  results page without losing the query. The article shows every detail image, the
+  related files as a KERN download list, the related links, and news's description and
+  Open Graph tags. `georgringer/news` is an optional dependency; without it nothing
+  changes.
+- **`KernTokenContractTest`.** Fails when a `--kern-*` custom property that this extension
+  reads is not declared by the fetched KERN stylesheet. KERN renames tokens between
+  minors, and a missing token does not error: the declaration is dropped, or its literal
+  fallback silently wins. Runs in the `coverage` CI job, the only one with the
+  distribution; skipped elsewhere.
+- **Button sizes `small`, `large` and `x-large`** are documented on `k:atom.button` and
+  pinned by a test. The `size` argument already passed any value through.
+
+### Changed
+- **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
+  `var(--kern-*, <literal>)` pairs became plain `var(--kern-*)`. The literals were a
+  second copy of each token's value and had drifted (the default text colour carried two
+  different hex values), and they would have hidden a project's token override. kern.css
+  is loaded first on every page, so nothing changes visually unless a token was missing.
+  `rte-editor.css` keeps its fallbacks: kern.css is not loaded into the CKEditor editing
+  view.
+- **Focus outline width and the navigation flyout shadow use tokens.** The 4px outline is
+  `--kern-metric-border-width-bold`; the flyout's hand-written shadow is
+  `--kern-shadow-elevation-low`, which is slightly softer. Check the flyout visually.
+- **KERN 2.9.0 instead of 2.7.2.** `kern-ux:assets:install` now fetches 2.9.0. Nothing
+  was removed between the two: every `--kern-*` token and `.kern-*` class of 2.7.2 is
+  still defined, and the file layout the installer copies from is unchanged. 2.9.0 adds
+  the `kern-details` component and `kern-details-group`, the `kern-btn--small|large|x-large`
+  sizes, input width modifiers `--width-5|10|20|30`, `kern-label--subtle`, the
+  `kern-reading-width` utilities, and fixes for forced-colors mode.
+- **An alert without a body renders its title as a paragraph, never as a heading.**
+  KERN 2.9.0 reserves the heading for a title that introduces following content
+  (criterion 9.1.3.1a); a heading over nothing put an empty section into the outline.
+  `k:molecule.alert` and the alert content block now ignore `titleAsHeading="{true}"`
+  and `level` in that case. The look is unchanged because `kern-title` carries it. An
+  alert with a body is unaffected. A project that overrides `Alert.html` should apply the
+  same rule.
+
+### Fixed
+- **A news record in "Insert records" renders again.** news registers its record
+  rendering on `tt_content.shortcut.20`, and the set's own definition of that object
+  replaced it whenever news's set loaded first. The set now keeps what an earlier set
+  registered there.
+
 ## [1.0.0-beta.4] - 2026-11-12
 
 The same code as 1.0.0-beta.3. The repository history was rewritten to correct its author

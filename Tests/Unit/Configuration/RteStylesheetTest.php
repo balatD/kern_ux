@@ -159,7 +159,8 @@ final class RteStylesheetTest extends UnitTestCase
     /**
      * The two files carry the same rules under two scopes, so a size or spacing token
      * added to one and forgotten in the other makes the editing view stop matching the
-     * page. Colour tokens are excluded because only the frontend may have them.
+     * page. Colour tokens are excluded because only the frontend may have them, and so
+     * are focus rings: links in the editing view never take keyboard focus.
      */
     #[Test]
     public function bothStylesheetsReadTheSameTypographyAndSpacingTokens(): void
@@ -200,7 +201,8 @@ final class RteStylesheetTest extends UnitTestCase
      */
     private static function layoutTokensOf(string $stylesheet): array
     {
-        preg_match_all('/--kern-(?:typography|metric)-[a-z0-9-]+/', self::rulesOf($stylesheet), $matches);
+        $rules = (string)preg_replace('/[^{}]*:focus-visible[^{]*\{[^}]*\}/', '', self::rulesOf($stylesheet));
+        preg_match_all('/--kern-(?:typography|metric)-[a-z0-9-]+/', $rules, $matches);
         $tokens = array_unique($matches[0]);
         sort($tokens);
 

@@ -46,6 +46,8 @@ final class ExtensionManifestTest extends UnitTestCase
         'php' => 'php',
         'typo3/cms-core' => 'typo3',
         'friendsoftypo3/content-blocks' => 'content_blocks',
+        'b13/container' => 'container',
+        'georgringer/news' => 'news',
     ];
 
     #[Test]

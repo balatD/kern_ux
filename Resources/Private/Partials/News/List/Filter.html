@@ -1,0 +1,72 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:kux="http://typo3.org/ns/BalatD/KernUx/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:if condition="{settings.categoryConjunction}">
+    <f:variable name="categories" value="{kux:news.categories(settings: settings)}" />
+</f:if>
+<f:if condition="{settings.dateField}">
+    <f:variable name="years" value="{kux:news.years(settings: settings)}" />
+</f:if>
+<f:if condition="{categories} || {years} || {overwriteDemand}">
+    <nav class="kernt3-news-filter" aria-label="{f:translate(key:'filter.label', extensionName:'kern_ux')}">
+        <p class="kern-title">{f:translate(key:'filter.label', extensionName:'kern_ux')}</p>
+        <f:if condition="{categories}">
+            <div role="group" aria-label="{f:translate(key:'filter.category', extensionName:'kern_ux')}">
+                <p class="kern-body kern-body--bold">{f:translate(key:'filter.category', extensionName:'kern_ux')}</p>
+                <ul class="kern-list kern-list--horizontal kernt3-news-filter__options" role="list">
+                    <f:variable name="optionArguments" value="{label: '{f:translate(key:\'filter.all\', extensionName:\'kern_ux\')}', current: '{f:if(condition: overwriteDemand.categories, then: 0, else: 1)}', filter: {year: overwriteDemand.year, month: overwriteDemand.month}}" />
+                    <f:render section="option" arguments="{optionArguments}" />
+                    <f:for each="{categories}" as="category">
+                        <f:variable name="current" value="{f:if(condition: '{overwriteDemand.categories} == {category.uid}', then: 1)}" />
+                        <f:variable name="optionArguments" value="{label: category.title, current: current, filter: {categories: category.uid, year: overwriteDemand.year, month: overwriteDemand.month}}" />
+                        <f:render section="option" arguments="{optionArguments}" />
+                    </f:for>
+                </ul>
+            </div>
+        </f:if>
+        <f:if condition="{years}">
+            <div role="group" aria-label="{f:translate(key:'filter.year', extensionName:'kern_ux')}">
+                <p class="kern-body kern-body--bold">{f:translate(key:'filter.year', extensionName:'kern_ux')}</p>
+                <ul class="kern-list kern-list--horizontal kernt3-news-filter__options" role="list">
+                    <f:variable name="optionArguments" value="{label: '{f:translate(key:\'filter.allYears\', extensionName:\'kern_ux\')}', current: '{f:if(condition: overwriteDemand.year, then: 0, else: 1)}', filter: {categories: overwriteDemand.categories}}" />
+                    <f:render section="option" arguments="{optionArguments}" />
+                    <f:for each="{years}" as="year">
+                        <f:variable name="current" value="{f:if(condition: '{overwriteDemand.year} == {year.year}', then: 1)}" />
+                        <f:variable name="optionArguments" value="{label: year.year, current: current, filter: {categories: overwriteDemand.categories, year: year.year}}" />
+                        <f:render section="option" arguments="{optionArguments}" />
+                    </f:for>
+                </ul>
+            </div>
+            <f:for each="{years}" as="year">
+                <f:if condition="{overwriteDemand.year} == {year.year}">
+                    <div role="group" aria-label="{f:translate(key:'filter.month', extensionName:'kern_ux')}">
+                        <p class="kern-body kern-body--bold">{f:translate(key:'filter.month', extensionName:'kern_ux')}</p>
+                        <ul class="kern-list kern-list--horizontal kernt3-news-filter__options" role="list">
+                            <f:variable name="optionArguments" value="{label: '{f:translate(key:\'filter.allMonths\', extensionName:\'kern_ux\')}', current: '{f:if(condition: overwriteDemand.month, then: 0, else: 1)}', filter: {categories: overwriteDemand.categories, year: year.year}}" />
+                            <f:render section="option" arguments="{optionArguments}" />
+                            <f:for each="{year.months}" as="monthCount" key="month">
+                                <f:variable name="monthLabel" value="{f:format.date(date: '{year.year}-{month}-15', pattern: 'LLLL')}" />
+                                <f:variable name="current" value="{f:if(condition: '{overwriteDemand.month} == {month}', then: 1)}" />
+                                <f:variable name="optionArguments" value="{label: monthLabel, current: current, filter: {categories: overwriteDemand.categories, year: year.year, month: month}}" />
+                                <f:render section="option" arguments="{optionArguments}" />
+                            </f:for>
+                        </ul>
+                    </div>
+                </f:if>
+            </f:for>
+        </f:if>
+        <f:if condition="{overwriteDemand}">
+            <k:atom.link href="{kux:news.listUri()}" noVisitedState="1">{f:translate(key:'filter.reset', extensionName:'kern_ux')}</k:atom.link>
+        </f:if>
+    </nav>
+</f:if>
+
+<f:section name="option">
+    <li>
+        <f:if condition="{current}">
+            <f:then><span class="kern-body kern-body--bold" aria-current="true">{label}</span></f:then>
+            <f:else><k:atom.link href="{kux:news.listUri(arguments: {overwriteDemand: filter})}" noVisitedState="1">{label}</k:atom.link></f:else>
+        </f:if>
+    </li>
+</f:section>
+</html>

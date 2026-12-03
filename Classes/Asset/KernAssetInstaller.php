@@ -41,7 +41,7 @@ final readonly class KernAssetInstaller
      * The version this extension's components are written and tested against.
      * Bumping it is a deliberate act: KERN changes component markup between minors.
      */
-    public const PINNED_VERSION = '2.7.2';
+    public const PINNED_VERSION = '2.9.0';
 
     private const REGISTRY_HOST = 'registry.npmjs.org';
 

@@ -1,0 +1,36 @@
+<f:argument name="layout" type="string"
+            description="2col-50-50 | 2col-66-33 | 2col-33-66 | 3col | 4col. Names the column split from the lg breakpoint up."
+/><f:comment>
+    Columns of a b13/container element. KERN has a 12-column grid (kern-grid) but no
+    layout component, so the spans are KERN's own kern-col-N-lg utilities. Below lg every
+    column is full width: the grid is a single stack on a phone, same rule as CardGrid.
+
+    One named slot per column (col1..col4) instead of an array argument, so the caller
+    hands over rendered markup and this component stays agnostic about what a column
+    holds. A layout renders only as many columns as it has; extra slots are ignored.
+    Every column renders even when empty, which keeps the other columns where the
+    editor put them.
+</f:comment><f:spaceless><f:switch expression="{layout}">
+    <f:case value="2col-66-33">
+        <f:variable name="spans" value="{0: 'kern-col-12 kern-col-8-lg', 1: 'kern-col-12 kern-col-4-lg'}" />
+    </f:case>
+    <f:case value="2col-33-66">
+        <f:variable name="spans" value="{0: 'kern-col-12 kern-col-4-lg', 1: 'kern-col-12 kern-col-8-lg'}" />
+    </f:case>
+    <f:case value="3col">
+        <f:variable name="spans" value="{0: 'kern-col-12 kern-col-4-lg', 1: 'kern-col-12 kern-col-4-lg', 2: 'kern-col-12 kern-col-4-lg'}" />
+    </f:case>
+    <f:case value="4col">
+        <f:variable name="spans" value="{0: 'kern-col-12 kern-col-6-md kern-col-3-lg', 1: 'kern-col-12 kern-col-6-md kern-col-3-lg', 2: 'kern-col-12 kern-col-6-md kern-col-3-lg', 3: 'kern-col-12 kern-col-6-md kern-col-3-lg'}" />
+    </f:case>
+    <f:defaultCase>
+        <f:variable name="spans" value="{0: 'kern-col-12 kern-col-6-lg', 1: 'kern-col-12 kern-col-6-lg'}" />
+    </f:defaultCase>
+</f:switch>
+<div class="kern-grid kern-gap-lg">
+    <div class="{spans.0}"><f:slot name="col1" /></div>
+    <div class="{spans.1}"><f:slot name="col2" /></div>
+    <f:if condition="{spans.2}"><div class="{spans.2}"><f:slot name="col3" /></div></f:if>
+    <f:if condition="{spans.3}"><div class="{spans.3}"><f:slot name="col4" /></div></f:if>
+</div>
+</f:spaceless>
