@@ -36,7 +36,8 @@ final class HeadingLevelTest extends AbstractContentBlockTestCase
         return [
             // Default: every block but the hero opens at h2, because a page has exactly
             // one h1 and it belongs to the page, not to a content element.
-            'alert defaults to h2' => ['alert', [], 0, '<h2'],
+            // No alert: its level only applies above a body, and a rich-text body cannot
+            // render in this harness. AlertTest pins both sides of that rule.
             'heading defaults to h2' => ['heading', [], 0, '<h2'],
             'task-list defaults to h2' => ['task-list', $steps, 0, '<h2'],
             'card-grid defaults to h2' => ['card-grid', $cards, 0, '<h2'],
@@ -45,7 +46,6 @@ final class HeadingLevelTest extends AbstractContentBlockTestCase
             // The hero is the page opener, so it is the one block that claims the h1.
             'hero defaults to h1' => ['hero', [], 0, '<h1'],
 
-            'alert forced to h3' => ['alert', [], 3, '<h3'],
             'card-grid forced to h4' => ['card-grid', $cards, 4, '<h4'],
             'hero forced to h3' => ['hero', [], 3, '<h3'],
             'task-list forced to h5' => ['task-list', $steps, 5, '<h5'],
