@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 use B13\Container\Tca\ContainerConfiguration;
 use B13\Container\Tca\Registry;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 defined('TYPO3') or die();
 
 // b13/container is a suggestion, not a requirement: without it the extension behaves
-// exactly as before and registers no container CTypes.
-if (!class_exists(Registry::class)) {
+// exactly as before and registers no container CTypes. Not class_exists(): Registry
+// autoloads from vendor/ even when the extension is not loaded, and then cannot be built.
+if (!ExtensionManagementUtility::isLoaded('container')) {
     return;
 }
 
