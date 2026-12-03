@@ -115,7 +115,7 @@ final class ThemeStylesheetBuilder
 
             $colon = strpos($entry, ':');
             if ($colon === false) {
-                $warnings[] = sprintf('%s: "%s" is not "--kern-token: value" and was ignored.', $scope, $entry);
+                $warnings[] = sprintf('%s: "%s" is not "--kern-<group>-<name>: <value>" and was ignored.', $scope, $entry);
                 continue;
             }
 
