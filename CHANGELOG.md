@@ -20,6 +20,12 @@ Upgrade to KERN 2.9.0.
   written or linked while the settings are empty. Entries that could break the stylesheet
   are ignored and logged, and a text, link or button colour pair below WCAG contrast is
   logged as a warning. New ViewHelper `kux:themeStylesheet`.
+- **Container layouts for `b13/container`.** Five CTypes in the "KERN" wizard group:
+  two columns (1:1, 2:1, 1:2), three and four columns. They render on KERN's own
+  12-column grid through the new `k:organism.containerGrid` component; below the `lg`
+  breakpoint the columns stack. `b13/container` stays optional: without it nothing is
+  registered and nothing changes. The container columns use `colPos` 101 to 104, clear of
+  the four page columns.
 
 ### Changed
 - **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152

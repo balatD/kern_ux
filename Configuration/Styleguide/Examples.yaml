@@ -195,6 +195,13 @@ components:
       source: '<k:organism.taskList><k:molecule.taskListItem title="Nachweise hochladen" number="2" status="Offen" statusId="sg-task-2" /></k:organism.taskList>'
       note: 'Ohne Link als reiner Text - ein Schritt, der noch nicht begonnen werden kann, sollte kein toter Link sein.'
 
+  organism.containerGrid:
+    - label: Zwei Spalten (2:1)
+      source: '<k:organism.containerGrid layout="2col-66-33"><f:fragment name="col1"><k:atom.body>Hauptspalte.</k:atom.body></f:fragment><f:fragment name="col2"><k:atom.body>Nebenspalte.</k:atom.body></f:fragment></k:organism.containerGrid>'
+      note: 'Jede Spalte ist ein benanntes Fragment (col1 bis col4). Unterhalb von lg stehen die Spalten untereinander.'
+    - label: Vier Spalten
+      source: '<k:organism.containerGrid layout="4col"><f:fragment name="col1"><k:atom.body>Eins</k:atom.body></f:fragment><f:fragment name="col2"><k:atom.body>Zwei</k:atom.body></f:fragment><f:fragment name="col3"><k:atom.body>Drei</k:atom.body></f:fragment><f:fragment name="col4"><k:atom.body>Vier</k:atom.body></f:fragment></k:organism.containerGrid>'
+
   organism.taskList:
     - label: Aufgabenübersicht
       source: '<k:organism.taskList title="Antrag auf Personalausweis" level="4"><k:molecule.taskListItem title="Persönliche Daten" number="1" link="#" status="Erledigt" statusVariant="success" statusIcon="success" statusId="sg-tl-1" /><k:molecule.taskListItem title="Nachweise" number="2" link="#" status="In Arbeit" statusVariant="warning" statusId="sg-tl-2" /><k:molecule.taskListItem title="Zusammenfassung" number="3" status="Offen" statusId="sg-tl-3" /></k:organism.taskList>'

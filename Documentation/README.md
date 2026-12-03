@@ -10,6 +10,7 @@ Haupt-README. Hier steht das Detail.
 | [Components](Components.md) | Component-Schicht, Galerie, eigene Components schreiben |
 | [Content Blocks](ContentBlocks.md) | Die 24 Blöcke, die Core-Elemente, Seiten-Templates, Backend-Vorschauen |
 | [Theming](Theming.md) | Farben, Schrift und Rundung per Site-Settings, Kontrastprüfung |
+| [Container-Layouts](Container.md) | Spaltenlayouts für `b13/container`, Registrierung, Rendering |
 | [Formulare](Forms.md) | `ext:form`-Theme, Fehlerbehandlung, mitgelieferte Vorlagen, `KernDate` |
 | [Barrierefreiheit](Accessibility.md) | axe-Läufe, Prüfumfang, redaktionelle Felder, was von Hand bleibt |
 | [Entwicklung](Development.md) | DDEV-Harness für beide Majors, Tests, Sprachen |
@@ -20,9 +21,10 @@ Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
 
 ## Was die Extension mitbringt
 
-- **42 Fluid Components** — 15 Atome, 18 Moleküle, 9 Organismen: Header mit
+- **43 Fluid Components** — 15 Atome, 18 Moleküle, 10 Organismen: Header mit
   Flyout-Navigation, Footer, Kopfzeile, Bühne, Dialog, Galerie, Kartengitter,
   Aufgabenliste, Akkordeon, Breadcrumb, Medienplayer, Zusammenfassung.
+- **5 Container-Layouts** für `b13/container` (optional), auf KERNs 12-Spalten-Raster.
 - **24 Content Blocks** für Redakteure, jeder mit Backend-Vorschau.
 - **`ext:form`-Theme** — 30 Element-Partials, Fehlerübersicht mit Sprungmarken,
   Fortschrittsanzeige für mehrseitige Formulare, `KernDate` (Datum als drei Felder

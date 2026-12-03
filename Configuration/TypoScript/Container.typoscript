@@ -1,0 +1,35 @@
+# Rendering for the b13/container CTypes registered in
+# Configuration/TCA/Overrides/tt_content_container.php.
+#
+# Defined whether or not b13/container is installed: without it no such CType can exist
+# on a record, so these objects are never reached and cost nothing.
+#
+# One shared template; the layout name is the only thing that differs, and it is handed
+# in as a variable rather than derived from the CType so the template stays dumb.
+# ContainerProcessor sets children_101 .. children_104, each child carrying its
+# renderedContent. The list of layouts lives in Configuration/Container/Layouts.php.
+lib.kernUx.container < lib.contentElement
+lib.kernUx.container {
+    templateName = Container
+    dataProcessing.100 = B13\Container\DataProcessing\ContainerProcessor
+}
+
+tt_content.kernux_container_2col_50_50 < lib.kernUx.container
+tt_content.kernux_container_2col_50_50.variables.layout = TEXT
+tt_content.kernux_container_2col_50_50.variables.layout.value = 2col-50-50
+
+tt_content.kernux_container_2col_66_33 < lib.kernUx.container
+tt_content.kernux_container_2col_66_33.variables.layout = TEXT
+tt_content.kernux_container_2col_66_33.variables.layout.value = 2col-66-33
+
+tt_content.kernux_container_2col_33_66 < lib.kernUx.container
+tt_content.kernux_container_2col_33_66.variables.layout = TEXT
+tt_content.kernux_container_2col_33_66.variables.layout.value = 2col-33-66
+
+tt_content.kernux_container_3col < lib.kernUx.container
+tt_content.kernux_container_3col.variables.layout = TEXT
+tt_content.kernux_container_3col.variables.layout.value = 3col
+
+tt_content.kernux_container_4col < lib.kernUx.container
+tt_content.kernux_container_4col.variables.layout = TEXT
+tt_content.kernux_container_4col.variables.layout.value = 4col

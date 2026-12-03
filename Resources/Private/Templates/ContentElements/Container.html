@@ -1,0 +1,23 @@
+<f:comment>
+    Rendering shell for the b13/container CTypes.
+
+    ContainerProcessor (see Configuration/TypoScript/Container.typoscript) hands in
+    children_101 .. children_104, each child carrying its renderedContent. The layout
+    name is the CType's last part, so one template serves every container.
+
+    Wrapped in the same section and heading components as every content block. Child
+    elements bring their own section, so their vertical rhythm is untouched.
+</f:comment><k:molecule.section
+    spaceBefore="{data.space_before_class}"
+    spaceAfter="{data.space_after_class}"
+    id="{kux:uniqueId(prefix: 'content', uid: data.uid)}"
+><k:molecule.contentHeader
+    header="{data.header}"
+    layout="{data.header_layout}"
+    appearance="{data.tx_kernux_heading_appearance}"
+/><k:organism.containerGrid layout="{layout}"
+><f:fragment name="col1"><f:for each="{children_101}" as="child"><f:format.raw>{child.renderedContent}</f:format.raw></f:for></f:fragment
+><f:fragment name="col2"><f:for each="{children_102}" as="child"><f:format.raw>{child.renderedContent}</f:format.raw></f:for></f:fragment
+><f:fragment name="col3"><f:for each="{children_103}" as="child"><f:format.raw>{child.renderedContent}</f:format.raw></f:for></f:fragment
+><f:fragment name="col4"><f:for each="{children_104}" as="child"><f:format.raw>{child.renderedContent}</f:format.raw></f:for></f:fragment
+></k:organism.containerGrid></k:molecule.section>
