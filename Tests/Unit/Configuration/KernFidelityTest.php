@@ -35,7 +35,7 @@ final class KernFidelityTest extends UnitTestCase
     {
         self::assertSame(
             [],
-            self::matches('/var\(\s*--kern-[a-z0-9-]+\s*,/', self::stripComments($file)),
+            self::matchAll('/var\(\s*--kern-[a-z0-9-]+\s*,/', self::stripComments($file)),
             "{$file} gives a token a fallback value.",
         );
     }
@@ -46,11 +46,11 @@ final class KernFidelityTest extends UnitTestCase
     {
         $css = self::stripComments($file);
 
-        $hex = array_values(array_diff(self::matches('/#[0-9a-fA-F]{3,8}\b/', $css), ['#000']));
+        $hex = array_values(array_diff(self::matchAll('/#[0-9a-fA-F]{3,8}\b/', $css), ['#000']));
         self::assertSame([], $hex, "{$file} hard-codes a colour.");
 
         // 1px CanvasText is the forced-colors rule, which has to use system colours.
-        $px = array_values(array_diff(self::matches('/\b\d+(?:\.\d+)?px\b/', $css), ['1px']));
+        $px = array_values(array_diff(self::matchAll('/\b\d+(?:\.\d+)?px\b/', $css), ['1px']));
         self::assertSame([], $px, "{$file} hard-codes a pixel size. Use a --kern-metric-* token.");
     }
 
@@ -59,7 +59,7 @@ final class KernFidelityTest extends UnitTestCase
     {
         self::assertNotSame(
             [],
-            self::matches('/var\(\s*--kern-[a-z0-9-]+\s*,/', self::stripComments('rte-editor.css')),
+            self::matchAll('/var\(\s*--kern-[a-z0-9-]+\s*,/', self::stripComments('rte-editor.css')),
             'kern.css is not loaded into the editing view, so rte-editor.css needs its fallbacks.',
         );
     }
@@ -74,7 +74,7 @@ final class KernFidelityTest extends UnitTestCase
     /**
      * @return list<string>
      */
-    private static function matches(string $pattern, string $subject): array
+    private static function matchAll(string $pattern, string $subject): array
     {
         preg_match_all($pattern, $subject, $found);
 
