@@ -54,7 +54,7 @@ version in `README.md`, `THIRD-PARTY.md`, `Documentation/` and the installer tes
 ## Components
 
 Live at `Resources/Private/Components/<Group>/<Name>/<Name>.html` and resolve as
-`<k:group.name>`. 44 today: 15 Atom, 19 Molecule, 10 Organism. The `k` and `kux` namespaces
+`<k:group.name>`. 45 today: 15 Atom, 19 Molecule, 11 Organism. The `k` and `kux` namespaces
 are registered globally.
 
 Four authoring conventions. **Only the first two are enforced by tests** — the others are
@@ -157,7 +157,7 @@ worst — no error, different output everywhere); the `Group/Name/Name.html` pat
 (integrator overrides via `EXTCONF.kern_ux.componentRootPaths` resolve by path);
 `lib.kernUx.*` and `lib.contentElement`; **`colPos` 0=main, 1=hero, 2=aside, 3=teaser**;
 backend layout names; the 28 `kernUx.*` setting keys (`kernUx.tokens.*` included); `tx_kernux_*` columns; the
-`kern-ux/<name>` CTypes; the `kernux_container_*` CTypes and their `colPos` 101 to 104; the 58 `kernt3-*` classes (they look private, but projects
+`kern-ux/<name>` CTypes; the `kernux_container_*` CTypes and their `colPos` 101 to 104; the 77 `kernt3-*` classes (they look private, but projects
 override them); XLIFF trans-unit ids; the `data-kernt3-*` JS hooks; the
 `kernUxPrefix` / `kernUxSuffix` form-element properties (they live in the integrator's
 form definition); and the `kux:` ViewHelper names, `kux:tableData` included.

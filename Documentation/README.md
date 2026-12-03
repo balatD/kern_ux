@@ -44,7 +44,8 @@ Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
 - **KERN-Templates für `felogin`** — Anmeldung, Abmeldung und Passwort-Zurücksetzen.
 - **KERN-Templates für `georgringer/news`** — Listen-, Detail- und Kategorieansicht
   mit deutschem Datumsformat, barrierefreier Pagination als KERN-Navigationsliste
-  und Filterleiste für Kategorien sowie Jahre/Monate.
+  und Filterleiste für Kategorien sowie Jahre/Monate; dazu Tag-Liste, Datumsmenü,
+  Suchformular und Suchergebnis. Die Meldung zeigt alle Bilder, Downloads und Links.
 - **Zwei Formularvorlagen** — Barriere melden und Kontakt.
 - **Component-Galerie** unter `/kern-ux-styleguide` — lebende Doku und Prüfziel für
   axe, standardmäßig aus.

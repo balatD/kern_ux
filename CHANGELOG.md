@@ -31,8 +31,19 @@ Upgrade to KERN 2.9.0.
 - **KERN templates for `georgringer/news`.** List, detail and category views with
   German DD.MM.YYYY dates, an accessible pagination rendered as a KERN navigation
   list, and a filter bar for categories and year/month. Two `kux:` ViewHelpers fetch
-  the category tree and distinct years from news's own repositories. `georgringer/news`
-  is an optional dependency and a set dependency; without it nothing changes.
+  the category tree and distinct years from news's own repositories. The tag list, the
+  date menu, the search form and the search result have KERN templates too, and search
+  results page without losing the query. The article shows every detail image, the
+  related files as a KERN download list, the related links, and news's description and
+  Open Graph tags. `georgringer/news` is an optional dependency; without it nothing
+  changes.
+- **`KernTokenContractTest`.** Fails when a `--kern-*` custom property that this extension
+  reads is not declared by the fetched KERN stylesheet. KERN renames tokens between
+  minors, and a missing token does not error: the declaration is dropped, or its literal
+  fallback silently wins. Runs in the `coverage` CI job, the only one with the
+  distribution; skipped elsewhere.
+- **Button sizes `small`, `large` and `x-large`** are documented on `k:atom.button` and
+  pinned by a test. The `size` argument already passed any value through.
 
 ### Changed
 - **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
@@ -59,14 +70,11 @@ Upgrade to KERN 2.9.0.
   alert with a body is unaffected. A project that overrides `Alert.html` should apply the
   same rule.
 
-### Added
-- **`KernTokenContractTest`.** Fails when a `--kern-*` custom property that this extension
-  reads is not declared by the fetched KERN stylesheet. KERN renames tokens between
-  minors, and a missing token does not error: the declaration is dropped, or its literal
-  fallback silently wins. Runs in the `coverage` CI job, the only one with the
-  distribution; skipped elsewhere.
-- **Button sizes `small`, `large` and `x-large`** are documented on `k:atom.button` and
-  pinned by a test. The `size` argument already passed any value through.
+### Fixed
+- **A news record in "Insert records" renders again.** news registers its record
+  rendering on `tt_content.shortcut.20`, and the set's own definition of that object
+  replaced it whenever news's set loaded first. The set now keeps what an earlier set
+  registered there.
 
 ## [1.0.0-beta.4] - 2026-11-12
 
