@@ -186,6 +186,12 @@
             <trans-unit id="newsDetail.back">
                 <source>Back to the news overview</source>
             </trans-unit>
+            <trans-unit id="newsDetail.files">
+                <source>Downloads</source>
+            </trans-unit>
+            <trans-unit id="newsDetail.links">
+                <source>Further links</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

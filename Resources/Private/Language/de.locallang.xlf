@@ -247,6 +247,14 @@
                 <source>Back to the news overview</source>
                 <target>Zurück zur Meldungsübersicht</target>
             </trans-unit>
+            <trans-unit id="newsDetail.files">
+                <source>Downloads</source>
+                <target>Downloads</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.links">
+                <source>Further links</source>
+                <target>Weiterführende Links</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

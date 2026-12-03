@@ -1039,7 +1039,9 @@ body {
 
 .kernt3-news-detail__lead,
 .kernt3-news-detail__body,
-.kernt3-news-detail__facts {
+.kernt3-news-detail__facts,
+.kernt3-news-detail__files,
+.kernt3-news-detail__links {
     max-inline-size: 68ch;
 }
 
