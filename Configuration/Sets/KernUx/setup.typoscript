@@ -298,11 +298,17 @@ tt_content.menu_sitemap_pages.20 {
 # Insert records. The referenced elements render through their own definitions, so this
 # has no KERN markup of its own - only the section and heading wrapper every content
 # element gets, which is exactly what lib.contentElement already is.
+#
+# A set loaded before this one may already have registered its records on .20 (news
+# does), so .20 survives the copy and tt_content is added to the tables, not assigned.
+tmp.kernUxShortcutRecords < tt_content.shortcut.20
 tt_content.shortcut < lib.contentElement
+tt_content.shortcut.20 < tmp.kernUxShortcutRecords
+tmp.kernUxShortcutRecords >
 tt_content.shortcut.20 = RECORDS
 tt_content.shortcut.20 {
     source.field = records
-    tables = tt_content
+    tables := addToList(tt_content)
     conf.tt_content =< tt_content
 }
 
