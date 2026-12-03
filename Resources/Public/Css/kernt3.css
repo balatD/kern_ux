@@ -4,6 +4,15 @@
  * Everything here is built from KERN's own design tokens so it stays consistent
  * with the rest of the system, and everything carries the kernt3- prefix so it can
  * never collide with a future KERN component of the same name.
+ *
+ * Tokens carry no fallback value. kern.css is a hard dependency and loads first, so a
+ * literal here could only ever be a second, silently diverging copy of the token's
+ * value - and it would defeat a theme, because the token is what a project overrides.
+ * Literals that remain are deliberate and listed in KernFidelityTest: media-query
+ * breakpoints (custom properties are not allowed there), the forced-colors rule,
+ * the video letterbox and em/rem sizes that scale with text.
+ * rte-editor.css is the exception that proves the rule: kern.css is not loaded into the
+ * editing view, so it keeps its fallbacks.
  */
 
 /* --- Baseline ------------------------------------------------------------
@@ -29,7 +38,7 @@
 
 body {
     margin: 0;
-    color: var(--kern-color-layout-text-default, #131525);
+    color: var(--kern-color-layout-text-default);
 }
 
 /* An explicit choice overrides the system preference for native widgets too.
@@ -62,20 +71,20 @@ body {
  */
 .kern-container.kernt3-content-area,
 .kern-container-fluid.kernt3-content-area {
-    padding-inline: var(--kern-metric-space-default, 16px);
-    padding-block: var(--kern-metric-space-x-large, 32px);
+    padding-inline: var(--kern-metric-space-default);
+    padding-block: var(--kern-metric-space-x-large);
 }
 
 /* The stage opens a page, so it needs room above but not below: the block that follows
  * brings its own. */
 .kern-container.kernt3-content-area--top,
 .kern-container-fluid.kernt3-content-area--top {
-    padding-block: var(--kern-metric-space-x-large, 32px) 0;
+    padding-block: var(--kern-metric-space-x-large) 0;
 }
 
 .kern-container.kernt3-content-area--bottom,
 .kern-container-fluid.kernt3-content-area--bottom {
-    padding-block: 0 var(--kern-metric-space-x-large, 32px);
+    padding-block: 0 var(--kern-metric-space-x-large);
 }
 
 /* --- Content rhythm -----------------------------------------------------
@@ -94,7 +103,7 @@ body {
  * instead of being pushed down twice.
  */
 :where(.kernt3-content + .kernt3-content) {
-    margin-top: var(--kern-metric-space-2x-large, 40px);
+    margin-top: var(--kern-metric-space-2x-large);
 }
 
 /* --- Heading to content -------------------------------------------------
@@ -105,7 +114,7 @@ body {
  * whose heading is its only content then gets no trailing margin it does not need.
  */
 :where(.kernt3-content > :is(h1, h2, h3, h4, h5, h6) + *) {
-    margin-top: var(--kern-metric-space-default, 16px);
+    margin-top: var(--kern-metric-space-default);
 }
 
 /* --- Forms --------------------------------------------------------------
@@ -117,7 +126,7 @@ body {
  * it, which already has its own spacing.
  */
 .kernt3-form__page > * + * {
-    margin-top: var(--kern-metric-space-x-large, 32px);
+    margin-top: var(--kern-metric-space-x-large);
 }
 
 /* A checkbox or radio group is one field, so its options stay tighter than the gap
@@ -130,29 +139,29 @@ body {
  * The horizontal row keeps KERN's own 16px: those are the parts of one date, and the
  * distance between them is KERN's to decide. */
 .kernt3-form__options:not(.kern-fieldset__body--horizontal) {
-    gap: var(--kern-metric-space-small, 8px);
+    gap: var(--kern-metric-space-small);
 }
 
 /* A section fieldset holds whole fields rather than the options of one, so it keeps the
  * distance the form uses between two fields. */
 .kernt3-form__section {
-    gap: var(--kern-metric-space-large, 24px);
+    gap: var(--kern-metric-space-large);
 }
 
 .kernt3-form__navigation {
-    margin-top: var(--kern-metric-space-3x-large, 48px);
+    margin-top: var(--kern-metric-space-3x-large);
 }
 
 /* The progress indicator introduces the step, so it belongs to the heading below it
  * rather than floating at the same distance as a field. */
 .kernt3-form > .kern-progress {
-    margin-bottom: var(--kern-metric-space-x-large, 32px);
+    margin-bottom: var(--kern-metric-space-x-large);
 }
 
 /* The error summary appears only after a failed submit, and it has to read as belonging
  * to the form rather than to whatever precedes it. */
 .kernt3-form__page > .kern-alert:first-child {
-    margin-bottom: var(--kern-metric-space-2x-large, 40px);
+    margin-bottom: var(--kern-metric-space-2x-large);
 }
 
 /* The summary renders one description list per row, so that the section headers can be
@@ -162,15 +171,15 @@ body {
  * reset cannot serve here: it matches the first div child, which is a header only when no
  * row precedes it. */
 .kern-summary__body {
-    gap: var(--kern-metric-space-default, 16px);
+    gap: var(--kern-metric-space-default);
 }
 
 .kern-summary__body > .kern-summary-group__header {
-    margin-top: var(--kern-metric-space-default, 16px);
+    margin-top: var(--kern-metric-space-default);
 }
 
 .kern-summary__body > .kern-summary-group__header:first-child {
-    margin-top: var(--kern-metric-space-none, 0px);
+    margin-top: var(--kern-metric-space-none);
 }
 
 /* --- Skip link -----------------------------------------------------------
@@ -184,16 +193,16 @@ body {
     left: -100vw;
     z-index: 1000;
     padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
-    background: var(--kern-color-layout-layer-surface-contextual, #f7f7f9);
-    color: var(--kern-color-layout-text-default, #1a1a1a);
-    border-radius: var(--kern-metric-border-radius-default, 4px);
+    background: var(--kern-color-layout-layer-surface-contextual);
+    color: var(--kern-color-layout-text-default);
+    border-radius: var(--kern-metric-border-radius-default);
     text-decoration: underline;
 }
 
 .kernt3-skip-link:focus {
     left: var(--kern-metric-space-default);
     top: var(--kern-metric-space-default);
-    outline: 4px solid var(--kern-color-action-focus-default-contextual, #454b6b);
+    outline: var(--kern-metric-border-width-bold) solid var(--kern-color-action-focus-default-contextual);
     outline-offset: 0;
 }
 
@@ -220,8 +229,8 @@ body {
  * start hidden and navigation.js only flips a class.
  */
 .kernt3-header {
-    border-bottom: var(--kern-metric-border-width-default, 2px) solid
-        var(--kern-color-decorative-border-contextual, #e5e5e5);
+    border-bottom: var(--kern-metric-border-width-default) solid
+        var(--kern-color-decorative-border-contextual);
 }
 
 /* The header band carries its own vertical padding.
@@ -237,40 +246,40 @@ body {
  * it ties KERN's `.kern-container:has(.kern-grid){padding:0}` on specificity and wins on
  * source order - the same shape kernt3-content-area and kernt3-footer__inner use. */
 .kern-container.kernt3-header__inner {
-    padding-block: var(--kern-metric-space-default, 16px);
+    padding-block: var(--kern-metric-space-default);
 }
 
 .kernt3-header__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--kern-metric-space-large, 24px);
+    gap: var(--kern-metric-space-large);
 }
 
 .kernt3-header__brand {
     display: flex;
     align-items: center;
-    gap: var(--kern-metric-space-default, 16px);
+    gap: var(--kern-metric-space-default);
     text-decoration: none;
 }
 
 .kernt3-header__logo {
     display: block;
     width: auto;
-    height: var(--kern-metric-dimension-large, 32px);
+    height: var(--kern-metric-dimension-large);
 }
 
 .kernt3-header__toggles {
     display: flex;
-    gap: var(--kern-metric-space-x-small, 4px);
+    gap: var(--kern-metric-space-x-small);
 }
 
 .kernt3-header__search {
-    padding-bottom: var(--kern-metric-space-default, 16px);
+    padding-bottom: var(--kern-metric-space-default);
 }
 
 .kernt3-header__main {
-    padding-bottom: var(--kern-metric-space-default, 16px);
+    padding-bottom: var(--kern-metric-space-default);
 }
 
 /* --- Service navigation --------------------------------------------------
@@ -285,7 +294,7 @@ body {
 .kernt3-service {
     display: flex;
     flex-direction: column;
-    gap: var(--kern-metric-space-default, 16px);
+    gap: var(--kern-metric-space-default);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -294,8 +303,8 @@ body {
 .kernt3-service__link {
     display: inline-flex;
     align-items: center;
-    gap: var(--kern-metric-space-x-small, 4px);
-    font-size: var(--kern-typography-font-size-small-static, 16px);
+    gap: var(--kern-metric-space-x-small);
+    font-size: var(--kern-typography-font-size-small-static);
     text-decoration: none;
 }
 
@@ -315,7 +324,7 @@ body {
 .kernt3-nav {
     display: flex;
     flex-direction: column;
-    gap: var(--kern-metric-space-large, 24px);
+    gap: var(--kern-metric-space-large);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -323,10 +332,10 @@ body {
 
 .kernt3-nav__link {
     display: inline-block;
-    padding-bottom: var(--kern-metric-space-small, 8px);
-    font-weight: var(--kern-typography-font-weight-medium, 500);
+    padding-bottom: var(--kern-metric-space-small);
+    font-weight: var(--kern-typography-font-weight-medium);
     /* Reserved so switching to the active weight and border does not move the row. */
-    border-bottom: var(--kern-metric-border-width-bold, 4px) solid transparent;
+    border-bottom: var(--kern-metric-border-width-bold) solid transparent;
     text-decoration: none;
 }
 
@@ -337,15 +346,15 @@ body {
 
 /* The branch the visitor is in. */
 .kernt3-nav__link--active {
-    font-weight: var(--kern-typography-font-weight-semi-bold, 600);
-    border-bottom-color: var(--kern-color-action-default-contextual, #0b4f9e);
+    font-weight: var(--kern-typography-font-weight-semi-bold);
+    border-bottom-color: var(--kern-color-action-default-contextual);
 }
 
 .kernt3-nav__sub {
     display: flex;
     flex-direction: column;
-    margin: var(--kern-metric-space-default, 16px) 0 0;
-    padding: var(--kern-metric-space-small, 8px) 0;
+    margin: var(--kern-metric-space-default) 0 0;
+    padding: var(--kern-metric-space-small) 0;
     list-style: none;
 }
 
@@ -353,15 +362,15 @@ body {
  * shifts when it appears. */
 .kernt3-nav__sublink {
     display: block;
-    padding: var(--kern-metric-space-default, 16px) var(--kern-metric-space-large, 24px);
-    border-left: var(--kern-metric-border-width-bold, 4px) solid transparent;
-    font-size: var(--kern-typography-font-size-small-static, 16px);
+    padding: var(--kern-metric-space-default) var(--kern-metric-space-large);
+    border-left: var(--kern-metric-border-width-bold) solid transparent;
+    font-size: var(--kern-typography-font-size-small-static);
     text-decoration: none;
 }
 
 .kernt3-nav__sublink:hover,
 .kernt3-nav__sublink:focus-visible {
-    background: var(--kern-color-layout-background-hued, #f7f7f9);
+    background: var(--kern-color-layout-background-hued);
     text-decoration: underline;
 }
 
@@ -370,21 +379,21 @@ body {
  * current page is often a level deeper and therefore not in the menu at all - so this is
  * the only thing telling a visitor where they are. */
 .kernt3-nav__sublink--active {
-    font-weight: var(--kern-typography-font-weight-semi-bold, 600);
-    border-left-color: var(--kern-color-action-default-contextual, #0b4f9e);
+    font-weight: var(--kern-typography-font-weight-semi-bold);
+    border-left-color: var(--kern-color-action-default-contextual);
 }
 
 /* The page itself. Never colour alone: weight and the border carry it too (WCAG 1.4.1). */
 .kernt3-nav__link[aria-current="page"],
 .kernt3-nav__sublink[aria-current="page"] {
-    font-weight: var(--kern-typography-font-weight-semi-bold, 600);
-    color: var(--kern-color-layout-text-default-contextual, #131525);
+    font-weight: var(--kern-typography-font-weight-semi-bold);
+    color: var(--kern-color-layout-text-default-contextual);
     text-decoration: none;
 }
 
 .kernt3-nav__sublink[aria-current="page"] {
-    border-left-color: var(--kern-color-action-default-contextual, #0b4f9e);
-    background: var(--kern-color-layout-background-hued, #f7f7f9);
+    border-left-color: var(--kern-color-action-default-contextual);
+    background: var(--kern-color-layout-background-hued);
 }
 
 /* Below the flyout breakpoint the sublist is part of the collapsed panel, so the
@@ -392,9 +401,9 @@ body {
  * adding list semantics a screen reader would read out item by item. */
 @media (max-width: 61.999rem) {
     .kernt3-nav__sub {
-        margin-left: var(--kern-metric-space-small, 8px);
-        border-left: var(--kern-metric-border-width-default, 2px) solid
-            var(--kern-color-decorative-border-contextual, #e5e5e5);
+        margin-left: var(--kern-metric-space-small);
+        border-left: var(--kern-metric-border-width-default) solid
+            var(--kern-color-decorative-border-contextual);
     }
 
     /* The collapsed panel holds the whole second level plus the service links now, so it
@@ -413,11 +422,11 @@ body {
     /* Room for the divider under it - 8px reads as a cramped rule rather than a
      * separation between two kinds of link. */
     .kernt3-header__main {
-        padding-bottom: var(--kern-metric-space-default, 16px);
+        padding-bottom: var(--kern-metric-space-default);
     }
 
     .kernt3-header__service {
-        padding-block: var(--kern-metric-space-default, 16px);
+        padding-block: var(--kern-metric-space-default);
     }
 
     /* A border rather than an <hr>: it divides nothing semantically, and an <hr> between
@@ -427,8 +436,8 @@ body {
      * a header configured with service links but no main menu would otherwise open its
      * panel with a rule across the top and nothing above it. */
     .kernt3-header__main + .kernt3-header__service {
-        border-top: var(--kern-metric-border-width-default, 2px) solid
-            var(--kern-color-decorative-border-contextual, #e5e5e5);
+        border-top: var(--kern-metric-border-width-default) solid
+            var(--kern-color-decorative-border-contextual);
     }
 }
 
@@ -446,7 +455,7 @@ body {
         align-items: center;
         /* Without a row gap the three bands touch: the service links ended up directly
          * above the main navigation with nothing between them. */
-        row-gap: var(--kern-metric-space-default, 16px);
+        row-gap: var(--kern-metric-space-default);
     }
 
     .kernt3-header__panel {
@@ -472,7 +481,7 @@ body {
 
     .kernt3-service {
         flex-direction: row;
-        gap: var(--kern-metric-space-2x-large, 40px);
+        gap: var(--kern-metric-space-2x-large);
     }
 
     .kernt3-header__toggles {
@@ -482,7 +491,7 @@ body {
     .kernt3-nav {
         flex-direction: row;
         align-items: center;
-        gap: var(--kern-metric-space-2x-large, 40px);
+        gap: var(--kern-metric-space-2x-large);
     }
 
     /* --- Flyout ---------------------------------------------------------
@@ -507,7 +516,7 @@ body {
         display: none;
         position: absolute;
         top: 100%;
-        left: calc(-1 * var(--kern-metric-space-default, 16px));
+        left: calc(-1 * var(--kern-metric-space-default));
         z-index: 30;
         min-width: 16rem;
         max-width: 24rem;
@@ -518,12 +527,11 @@ body {
         overflow-y: auto;
         overscroll-behavior: contain;
         margin: 0;
-        padding-block: var(--kern-metric-space-x-small, 4px);
-        border: var(--kern-metric-border-width-default, 2px) solid
-            var(--kern-color-decorative-border-contextual, #e5e5e5);
-        background: var(--kern-color-layout-background-default-contextual, #fff);
-        box-shadow: 0 var(--kern-metric-space-x-small, 4px) var(--kern-metric-space-default, 16px)
-            rgb(0 0 0 / 12%);
+        padding-block: var(--kern-metric-space-x-small);
+        border: var(--kern-metric-border-width-default) solid
+            var(--kern-color-decorative-border-contextual);
+        background: var(--kern-color-layout-background-default-contextual);
+        box-shadow: var(--kern-shadow-elevation-low);
     }
 
     .kernt3-nav__item:hover > .kernt3-nav__sub,
@@ -564,23 +572,23 @@ body {
  */
 .kernt3-hero {
     display: grid;
-    gap: var(--kern-metric-space-x-large, 32px);
+    gap: var(--kern-metric-space-x-large);
 }
 
 .kernt3-hero__text > * + * {
-    margin-top: var(--kern-metric-space-default, 16px);
+    margin-top: var(--kern-metric-space-default);
 }
 
 /* The note is a separate statement, not the next paragraph of the lead. */
 .kernt3-hero__note {
-    margin-top: var(--kern-metric-space-large, 24px);
+    margin-top: var(--kern-metric-space-large);
 }
 
 .kernt3-hero__media img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--kern-metric-border-radius-default, 4px);
+    border-radius: var(--kern-metric-border-radius-default);
 }
 
 @media (min-width: 62rem) {
@@ -620,12 +628,12 @@ body {
  * change to either side of KERN's scale is still inherited. */
 .kern-alert__body:not(:has(> .kern-body)) {
     padding-top: calc(
-        var(--kern-metric-space-small, 8px) +
-        var(--kern-metric-baseline-body-default-padding-top, 6px)
+        var(--kern-metric-space-small) +
+        var(--kern-metric-baseline-body-default-padding-top)
     );
     padding-bottom: calc(
-        var(--kern-metric-space-default, 16px) +
-        var(--kern-metric-baseline-body-default-padding-bottom, 2px)
+        var(--kern-metric-space-default) +
+        var(--kern-metric-baseline-body-default-padding-bottom)
     );
 }
 
@@ -633,7 +641,7 @@ body {
  * coloured header always supplies the top two. An alert without a title is a shape KERN
  * allows, and there the body is the whole box. */
 .kern-alert__body:first-child {
-    border-radius: var(--kern-metric-border-radius-default, 4px);
+    border-radius: var(--kern-metric-border-radius-default);
 }
 
 /* --- Figure -------------------------------------------------------------
@@ -648,12 +656,12 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--kern-metric-border-radius-default, 4px);
+    border-radius: var(--kern-metric-border-radius-default);
 }
 
 .kernt3-figure__caption {
-    margin-top: var(--kern-metric-space-small, 8px);
-    color: var(--kern-color-layout-text-muted-contextual, #595959);
+    margin-top: var(--kern-metric-space-small);
+    color: var(--kern-color-layout-text-muted-contextual);
 }
 
 /* The long description of a complex image. KERN has no pattern for one, so this is
@@ -661,7 +669,7 @@ body {
  * content itself, and hiding it would leave the information only to screen readers -
  * the people who need a diagram described are not only the people who cannot see it. */
 .kernt3-figure__description {
-    margin-top: var(--kern-metric-space-default, 16px);
+    margin-top: var(--kern-metric-space-default);
 }
 
 /* --- Breadcrumb ---------------------------------------------------------
@@ -675,7 +683,7 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--kern-metric-space-x-small, 4px) var(--kern-metric-space-small, 8px);
+    gap: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
     padding: 0;
     margin: 0;
     list-style: none;
@@ -684,7 +692,7 @@ body {
 .kernt3-breadcrumb__item {
     display: flex;
     align-items: center;
-    gap: var(--kern-metric-space-small, 8px);
+    gap: var(--kern-metric-space-small);
 }
 
 /* KERN's baseline padding on .kern-link--small is 7px above the text and 1px below, so
@@ -697,7 +705,7 @@ body {
  * target stays clear of the 24px minimum in WCAG 2.2 SC 2.5.8. Scoped to our own
  * breadcrumb, because KERN's baseline grid is right everywhere else it applies. */
 .kernt3-breadcrumb .kern-link--small {
-    padding-block: var(--kern-metric-space-x-small, 4px);
+    padding-block: var(--kern-metric-space-x-small);
 }
 
 .kernt3-breadcrumb__item + .kernt3-breadcrumb__item::before {
@@ -705,23 +713,23 @@ body {
     flex: none;
     width: 0.4em;
     height: 0.4em;
-    border-top: var(--kern-metric-border-width-default, 2px) solid currentcolor;
-    border-right: var(--kern-metric-border-width-default, 2px) solid currentcolor;
+    border-top: var(--kern-metric-border-width-default) solid currentcolor;
+    border-right: var(--kern-metric-border-width-default) solid currentcolor;
     transform: rotate(45deg);
     opacity: 0.6;
 }
 
 .kernt3-breadcrumb__current {
-    font-size: var(--kern-typography-font-size-small-static, 16px);
-    color: var(--kern-color-layout-text-muted-contextual, #595959);
+    font-size: var(--kern-typography-font-size-small-static);
+    color: var(--kern-color-layout-text-muted-contextual);
 }
 
 /* --- Footer ------------------------------------------------------------- */
 .kernt3-footer {
-    margin-top: var(--kern-metric-space-4x-large, 48px);
-    border-top: var(--kern-metric-border-width-default, 2px) solid
-        var(--kern-color-layout-border, #e5e5e5);
-    background: var(--kern-color-layout-layer-surface-contextual, #f7f7f9);
+    margin-top: var(--kern-metric-space-4x-large);
+    border-top: var(--kern-metric-border-width-default) solid
+        var(--kern-color-layout-border);
+    background: var(--kern-color-layout-layer-surface-contextual);
 }
 
 /* KERN drops a kern-container's inline padding as soon as the container holds a
@@ -732,11 +740,11 @@ body {
  * Two classes, so it ties KERN's :has() rule on specificity and wins on source order -
  * the same shape kernt3-content-area uses for the same reason. */
 .kern-container.kernt3-footer__inner {
-    padding-inline: var(--kern-metric-space-default, 16px);
+    padding-inline: var(--kern-metric-space-default);
 }
 
 .kernt3-footer__meta > .kern-list {
-    padding-block: var(--kern-metric-space-default, 16px);
+    padding-block: var(--kern-metric-space-default);
 }
 
 /* The Dachmarke note row: statement on the left, funding mark on the right, stacked on
@@ -744,8 +752,8 @@ body {
 .kernt3-footer__note {
     display: flex;
     flex-direction: column;
-    gap: var(--kern-metric-space-large, 24px);
-    padding-block: var(--kern-metric-space-x-large, 32px);
+    gap: var(--kern-metric-space-large);
+    padding-block: var(--kern-metric-space-x-large);
 }
 
 @media (min-width: 48rem) {
@@ -753,14 +761,14 @@ body {
         flex-direction: row;
         align-items: flex-start;
         justify-content: space-between;
-        gap: var(--kern-metric-space-3x-large, 48px);
+        gap: var(--kern-metric-space-3x-large);
     }
 }
 
 .kernt3-footer__note-body {
     display: flex;
     align-items: flex-start;
-    gap: var(--kern-metric-space-large, 24px);
+    gap: var(--kern-metric-space-large);
     /* The note is prose, so it keeps a readable measure instead of running the full
      * width of a wide footer. */
     max-width: 68ch;
@@ -771,13 +779,13 @@ body {
     /* alt="" on the image: the note beside it already says what the mark says, and a
      * screen reader announcing both would repeat itself. */
     width: auto;
-    height: var(--kern-metric-dimension-large, 32px);
+    height: var(--kern-metric-dimension-large);
 }
 
 .kernt3-footer__funding-logo {
     flex: none;
     width: auto;
-    height: var(--kern-metric-dimension-x-large, 48px);
+    height: var(--kern-metric-dimension-x-large);
 }
 
 @media (forced-colors: active) {
@@ -790,29 +798,29 @@ body {
  * Only ever loaded by the opt-in component gallery, never by site pages.
  */
 .kernt3-styleguide__toc {
-    margin-block: var(--kern-metric-space-x-large, 32px);
+    margin-block: var(--kern-metric-space-x-large);
 }
 
 .kernt3-styleguide__section {
-    margin-block: var(--kern-metric-space-3x-large, 40px);
-    padding-top: var(--kern-metric-space-large, 24px);
-    border-top: var(--kern-metric-border-width-default, 2px) solid
-        var(--kern-color-layout-border, #e5e5e5);
+    margin-block: var(--kern-metric-space-3x-large);
+    padding-top: var(--kern-metric-space-large);
+    border-top: var(--kern-metric-border-width-default) solid
+        var(--kern-color-layout-border);
 }
 
 .kernt3-styleguide__example {
-    margin-block: var(--kern-metric-space-large, 24px);
+    margin-block: var(--kern-metric-space-large);
 }
 
 .kernt3-styleguide__render {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--kern-metric-space-default, 16px);
-    padding: var(--kern-metric-space-default, 16px);
-    border: var(--kern-metric-border-width-light, 1px) dashed
-        var(--kern-color-layout-border, #e5e5e5);
-    border-radius: var(--kern-metric-border-radius-default, 4px);
+    gap: var(--kern-metric-space-default);
+    padding: var(--kern-metric-space-default);
+    border: var(--kern-metric-border-width-light) dashed
+        var(--kern-color-layout-border);
+    border-radius: var(--kern-metric-border-radius-default);
 }
 
 /* Wide snippets scroll inside their own box, and tabindex makes that reachable
@@ -820,10 +828,10 @@ body {
 .kernt3-styleguide__source {
     overflow-x: auto;
     margin: 0;
-    padding: var(--kern-metric-space-small, 8px) var(--kern-metric-space-default, 16px);
-    background: var(--kern-color-layout-layer-surface-contextual, #f7f7f9);
-    border-radius: var(--kern-metric-border-radius-default, 4px);
-    font-size: var(--kern-typography-font-size-small-static, 16px);
+    padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
+    background: var(--kern-color-layout-layer-surface-contextual);
+    border-radius: var(--kern-metric-border-radius-default);
+    font-size: var(--kern-typography-font-size-small-static);
 }
 
 /* --- Media ---------------------------------------------------------------
@@ -833,7 +841,7 @@ body {
 .kernt3-media__player {
     display: block;
     width: 100%;
-    border-radius: var(--kern-metric-border-radius-default, 4px);
+    border-radius: var(--kern-metric-border-radius-default);
 }
 
 /* Video only: <audio> has no intrinsic height, so `height: auto` collapses it to 0,
@@ -845,19 +853,19 @@ body {
 }
 
 .kernt3-media > .kern-accordion {
-    margin-top: var(--kern-metric-space-default, 16px);
+    margin-top: var(--kern-metric-space-default);
 }
 
 /* --- Download list ------------------------------------------------------ */
 .kernt3-download-list {
     display: flex;
     flex-direction: column;
-    gap: var(--kern-metric-space-small, 8px);
+    gap: var(--kern-metric-space-small);
     padding: 0;
     list-style: none;
 }
 
 .kernt3-download-list__item > .kern-body {
-    margin-top: var(--kern-metric-space-x-small, 4px);
-    color: var(--kern-color-layout-text-muted-contextual, #595959);
+    margin-top: var(--kern-metric-space-x-small);
+    color: var(--kern-color-layout-text-muted-contextual);
 }

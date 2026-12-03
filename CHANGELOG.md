@@ -12,6 +12,16 @@ syntax, so `state` in `ext_emconf.php` carries it instead.
 Upgrade to KERN 2.9.0.
 
 ### Changed
+- **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
+  `var(--kern-*, <literal>)` pairs became plain `var(--kern-*)`. The literals were a
+  second copy of each token's value and had drifted (the default text colour carried two
+  different hex values), and they would have hidden a project's token override. kern.css
+  is loaded first on every page, so nothing changes visually unless a token was missing.
+  `rte-editor.css` keeps its fallbacks: kern.css is not loaded into the CKEditor editing
+  view.
+- **Focus outline width and the navigation flyout shadow use tokens.** The 4px outline is
+  `--kern-metric-border-width-bold`; the flyout's hand-written shadow is
+  `--kern-shadow-elevation-low`, which is slightly softer. Check the flyout visually.
 - **KERN 2.9.0 instead of 2.7.2.** `kern-ux:assets:install` now fetches 2.9.0. Nothing
   was removed between the two: every `--kern-*` token and `.kern-*` class of 2.7.2 is
   still defined, and the file layout the installer copies from is unchanged. 2.9.0 adds
