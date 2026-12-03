@@ -14,7 +14,7 @@ Haupt-README. Hier steht das Detail.
 | [Entwicklung](Development.md) | DDEV-Harness für beide Majors, Tests, Sprachen |
 | [Screenshots](Screenshots.md) | Der Demo-Seitenbaum in Bildern |
 
-Alles gegen KERN **2.7.2** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
+Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
 [THIRD-PARTY.md](../THIRD-PARTY.md).
 
 ## Was die Extension mitbringt

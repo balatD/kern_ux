@@ -6,7 +6,7 @@ auf und bilden nur Daten darauf ab. Die Barrierefreiheits-Zusagen von KERN häng
 konkreten Klassen und ARIA-Attributen — deshalb existiert dieses Markup genau einmal
 und wird durch Tests festgenagelt, die unter *beiden* TYPO3-Majors laufen.
 
-42 Components, gebaut gegen KERN 2.7.2:
+42 Components, gebaut gegen KERN 2.9.0:
 
 | Ebene | |
 |---|---|
@@ -67,9 +67,9 @@ vendor/bin/typo3 kern-ux:styleguide:dump --target=var/styleguide
 Diese Schicht erfindet keine `kern-*`-Klasse. Als Beleg gilt allein ein Selektor in der
 geladenen `Resources/Public/Vendor/KernUx/kern.css` — nicht die KERN-Dokumentation, nicht
 ein Beispiel, nicht ein Figma-Frame. KERNs eigenes Badge-Beispiel schreibt
-`kern-icon--sm`, eine Klasse, die 2.7.2 überhaupt nicht definiert.
+`kern-icon--sm`, eine Klasse, die 2.9.0 überhaupt nicht definiert.
 
-Für diese Muster liefert KERN 2.7.2 **null** Klassen. Sie zu bauen hieße, öffentliche
+Für diese Muster liefert KERN 2.9.0 **null** Klassen. Sie zu bauen hieße, öffentliche
 Gestaltungsfläche zu erfinden, und das tut diese Extension nicht:
 
 Pagination · Tabs · Tag · Tooltip · Toggle · Stepper · Seitennavigation ·

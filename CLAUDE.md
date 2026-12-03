@@ -41,8 +41,15 @@ detects DDEV; it does not, so run it as
 and runs `composer update -W`, so never run two at once.
 
 The KERN distribution is fetched, not committed:
-`ddev exec -d /var/www/kern_ux vendor/bin/typo3 kern-ux:assets:install` (pinned 2.7.2,
+`ddev exec -d /var/www/kern_ux vendor/bin/typo3 kern-ux:assets:install` (pinned 2.9.0,
 SHA-512 verified, no CDN — public-sector sites generally cannot accept external requests).
+
+**Bumping the KERN version** is a deliberate act, in this order: fetch the old and the new
+tarball (`npm pack @kern-ux/native@<version>`) and diff the `--kern-*` tokens and `.kern-*`
+classes of `dist/kern.css`; check every changed story under the new tag's `stories/` against
+the component that mirrors it; change `KernAssetInstaller::PINNED_VERSION`; then update the
+version in `README.md`, `THIRD-PARTY.md`, `Documentation/` and the installer test fixtures.
+`KernTokenContractTest` fails when a token this extension reads is gone from the new build.
 
 ## Components
 
@@ -73,7 +80,7 @@ gallery doubles as the usage documentation.
 
 **Never invent a `kern-*` class.** KERN documentation, examples and Figma frames are not
 evidence — only a selector in the fetched `Resources/Public/Vendor/KernUx/kern.css` is.
-`Badge.html` records why: KERN's own badge example writes `kern-icon--sm`, which 2.7.2
+`Badge.html` records why: KERN's own badge example writes `kern-icon--sm`, which 2.9.0
 does not define at all. Classes KERN does not ship live in
 `Resources/Public/Css/kernt3.css` under the `kernt3-` prefix, with a comment naming the
 gap.

@@ -97,6 +97,20 @@ final class ButtonTest extends AbstractComponentTestCase
     }
 
     #[Test]
+    public function appliesTheSizesKernAddedIn280(): void
+    {
+        // small | large | x-large exist in the stylesheet since 2.8.0. The component
+        // passes the value through, so this pins that none of them is filtered out.
+        foreach (['small', 'large', 'x-large'] as $size) {
+            $rendered = $this->renderSource(
+                '<k:atom.button size="' . $size . '">X</k:atom.button>',
+            );
+
+            self::assertStringContainsString('kern-btn--' . $size . '"', $rendered);
+        }
+    }
+
+    #[Test]
     public function omitsOptionalAttributesWhenUnset(): void
     {
         $rendered = $this->renderSource('<k:atom.button>X</k:atom.button>');

@@ -9,7 +9,7 @@
   <a href="https://github.com/balatD/kern_ux/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/balatD/kern_ux/ci.yml?branch=main&label=CI" alt="CI-Status"></a>
   <img src="https://img.shields.io/badge/TYPO3-13.4%20%7C%2014.3-ff8700?logo=typo3&logoColor=white" alt="TYPO3 13.4 und 14.3">
   <img src="https://img.shields.io/badge/PHP-8.2%20%E2%80%93%208.5-777bb4?logo=php&logoColor=white" alt="PHP 8.2 bis 8.5">
-  <img src="https://img.shields.io/badge/KERN%20UX-2.7.2-1a3a6b" alt="Gebaut gegen KERN UX 2.7.2">
+  <img src="https://img.shields.io/badge/KERN%20UX-2.9.0-1a3a6b" alt="Gebaut gegen KERN UX 2.9.0">
   <img src="https://img.shields.io/badge/BITV%202.0%20AA-axe%20gepr%C3%BCft-2e7d32" alt="Gegen BITV 2.0 AA mit axe geprüft">
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-blue" alt="Lizenz GPL-2.0-or-later"></a>
 </p>
