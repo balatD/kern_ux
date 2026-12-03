@@ -320,6 +320,37 @@ plugin.tx_felogin_login.view {
     partialRootPaths.20 = EXT:kern_ux/Resources/Private/Partials/Felogin/
 }
 
+# KERN rendering for the ext:news plugin.
+#
+# News controllers live in News/ and Category/ subfolders, so the template root points
+# to the parent Templates/News/ directory; the partial and layout roots are namespaced
+# under News/ to avoid collisions with other plugins.
+#
+# Index 20, with news's own paths at 0 and 1: Fluid resolves the highest index first
+# and falls back, so anything not overridden here keeps rendering, and a project can
+# override in turn without replacing the set.
+plugin.tx_news.view {
+    templateRootPaths.20 = EXT:kern_ux/Resources/Private/Templates/News/
+    partialRootPaths.20 = EXT:kern_ux/Resources/Private/Partials/News/
+    layoutRootPaths.20 = EXT:kern_ux/Resources/Private/Layouts/News/
+}
+
+# Enable overwriteDemand so the category and year/month filters actually reach the
+# controller. News defaults this to 1 (ignored), which would make every filter link a
+# no-op with no error to notice it by.
+plugin.tx_news.settings.disableOverrideDemand = 0
+
+# The list works even without the optional news site set. News ignores categories
+# without a conjunction and cannot apply a year/month without a date field.
+# Empty FlexForm fields inherit these defaults; explicitly chosen values still win.
+plugin.tx_news_pi1 {
+    ignoreFlexFormSettingsIfEmpty := addToList(dateField,categoryConjunction)
+    settings {
+        categoryConjunction = or
+        dateField = datetime
+        list.paginate.insertBelow = 1
+    }
+}
 
 # Container layouts for b13/container. Imported last: they extend lib.contentElement,
 # which is defined above.

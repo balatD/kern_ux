@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:variable name="detailLink"><n:link newsItem="{newsItem}" settings="{settings}" uriOnly="1" /></f:variable>
+<f:comment>
+    kern_ux targets German public-sector sites, so the public date format is hardcoded
+    to DD.MM.YYYY. The machine-readable datetime attribute stays on the <time> element.
+</f:comment>
+<f:variable name="date"><f:format.date format="%d.%m.%Y">{newsItem.datetime}</f:format.date></f:variable>
+<f:variable name="preline"><f:if condition="{newsItem.firstCategory}">{newsItem.firstCategory.title} · </f:if>{date}</f:variable>
+<f:variable name="teaserText">
+    <f:if condition="{newsItem.teaser}">
+        <f:then><f:format.stripTags>{newsItem.teaser}</f:format.stripTags></f:then>
+        <f:else><f:format.stripTags>{newsItem.bodytext}</f:format.stripTags></f:else>
+    </f:if>
+</f:variable>
+<f:variable name="cardMedia" value="" />
+<f:if condition="{newsItem.mediaPreviews.0.originalResource.type} == 2">
+    <f:variable name="cardMedia" value="{newsItem.mediaPreviews.0}" />
+</f:if>
+<f:variable name="cardSize" value="" />
+<f:variable name="cardLevel" value="4" />
+<f:if condition="{compact}">
+    <f:variable name="cardSize" value="small" />
+    <f:variable name="cardLevel" value="3" />
+</f:if>
+<k:molecule.card
+    title="{newsItem.title}"
+    level="{cardLevel}"
+    size="{cardSize}"
+    link="{detailLink -> f:format.trim()}"
+    preline="{preline -> f:format.trim()}"
+    text="{teaserText -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"
+    media="{cardMedia}"
+/>
+</html>

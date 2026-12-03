@@ -138,6 +138,54 @@
             <trans-unit id="date.format">
                 <source>m/d/Y</source>
             </trans-unit>
+            <trans-unit id="date.label">
+                <source>Date</source>
+            </trans-unit>
+            <trans-unit id="filter.label">
+                <source>Filter news</source>
+            </trans-unit>
+            <trans-unit id="filter.all">
+                <source>All categories</source>
+            </trans-unit>
+            <trans-unit id="filter.allYears">
+                <source>All years</source>
+            </trans-unit>
+            <trans-unit id="filter.category">
+                <source>Category</source>
+            </trans-unit>
+            <trans-unit id="filter.year">
+                <source>Year</source>
+            </trans-unit>
+            <trans-unit id="filter.month">
+                <source>Month</source>
+            </trans-unit>
+            <trans-unit id="filter.allMonths">
+                <source>All months</source>
+            </trans-unit>
+            <trans-unit id="filter.reset">
+                <source>Reset filters</source>
+            </trans-unit>
+            <trans-unit id="filter.noResults">
+                <source>No news found.</source>
+            </trans-unit>
+            <trans-unit id="newsPagination.page">
+                <source>Page %s</source>
+            </trans-unit>
+            <trans-unit id="newsPagination.overall">
+                <source>Page %1$s of %2$s</source>
+            </trans-unit>
+            <trans-unit id="newsPagination.previous">
+                <source>Previous</source>
+            </trans-unit>
+            <trans-unit id="newsPagination.next">
+                <source>Next</source>
+            </trans-unit>
+            <trans-unit id="newsDetail.related">
+                <source>Related news</source>
+            </trans-unit>
+            <trans-unit id="newsDetail.back">
+                <source>Back to the news overview</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

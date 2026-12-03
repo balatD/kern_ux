@@ -54,7 +54,7 @@ version in `README.md`, `THIRD-PARTY.md`, `Documentation/` and the installer tes
 ## Components
 
 Live at `Resources/Private/Components/<Group>/<Name>/<Name>.html` and resolve as
-`<k:group.name>`. 42 today: 15 Atom, 18 Molecule, 9 Organism. The `k` and `kux` namespaces
+`<k:group.name>`. 44 today: 15 Atom, 19 Molecule, 10 Organism. The `k` and `kux` namespaces
 are registered globally.
 
 Four authoring conventions. **Only the first two are enforced by tests** — the others are

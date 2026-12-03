@@ -869,3 +869,194 @@ body {
     margin-top: var(--kern-metric-space-x-small);
     color: var(--kern-color-layout-text-muted-contextual);
 }
+
+/* KERN links keep their native focus style. KERN has no filter bar, so group
+ * the independent facets in a panel and space the rows of the wrapping lists. */
+.kernt3-news-filter {
+    display: grid;
+    justify-items: start;
+    gap: var(--kern-metric-space-default, 16px);
+    margin-block-end: var(--kern-metric-space-large, 24px);
+    padding: var(--kern-metric-space-default, 16px);
+    border: var(--kern-metric-border-width-light, 1px) solid var(--kern-color-layout-border, #e5e5e5);
+    border-radius: var(--kern-metric-border-radius-default, 4px);
+    background: var(--kern-color-layout-layer-surface-contextual, #f7f7f9);
+}
+
+.kernt3-news-filter__options {
+    align-items: baseline;
+    row-gap: var(--kern-metric-space-small, 8px);
+}
+
+/* KERN has no pagination component. Use its link focus and interaction
+ * tokens for wrapping, touch-sized controls and a non-interactive current page. */
+.kernt3-news-pagination {
+    margin-block: var(--kern-metric-space-large, 24px);
+}
+
+.kernt3-news-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--kern-metric-space-small, 8px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kernt3-news-pagination .kernt3-news-pagination__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: var(--kern-metric-space-x-small, 4px) var(--kern-metric-space-small, 8px);
+    border: var(--kern-metric-border-width-light, 1px) solid var(--kern-color-layout-border, #e5e5e5);
+    border-radius: var(--kern-metric-border-radius-default, 4px);
+    font: 600 var(--kern-typography-font-size-small-static, 16px)/1.5 var(--kern-typography-font-family-default, "Fira Sans"), sans-serif;
+}
+
+.kernt3-news-pagination__control .kern-icon {
+    align-self: center;
+    margin-block-start: 0;
+}
+
+/* Match KERN's icon-link hover specificity without dropping its focus outline. */
+.kernt3-news-pagination a.kern-link.kernt3-news-pagination__control {
+    text-decoration: none;
+}
+
+.kernt3-news-pagination a.kernt3-news-pagination__control:hover {
+    border-color: currentColor;
+    background: var(--kern-color-action-state-indicator-tint-hover-opacity);
+}
+
+.kernt3-news-pagination .kernt3-news-pagination__control[aria-current="page"] {
+    border-color: transparent;
+    color: var(--kern-color-action-on-default-contextual, #fff);
+    background: var(--kern-color-action-default-contextual, #2044aa);
+}
+
+@media (forced-colors: active) {
+    .kernt3-news-pagination .kernt3-news-pagination__control[aria-current="page"] {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+    }
+}
+
+/* News card captions need room before the card copy. The regular list has
+ * edge-to-edge media; selected cards already inset the media itself. */
+:is(.kernt3-news-list, .kernt3-news-selected) .kern-card__media .kernt3-figure__caption {
+    padding-block: var(--kern-metric-space-x-small, 4px) var(--kern-metric-space-small, 8px);
+}
+
+.kernt3-news-list .kern-card__media .kernt3-figure__caption {
+    padding-inline: var(--kern-metric-space-default, 16px);
+}
+
+/* Selected lists use the standard small Card. Limit only their media footprint;
+ * preserve the whole image (which may contain text) and its caption. */
+.kernt3-news-selected .kern-card {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.kernt3-news-selected .kern-card__media {
+    padding: var(--kern-metric-space-default, 16px) var(--kern-metric-space-default, 16px) 0;
+}
+
+.kernt3-news-selected .kern-card__media img {
+    inline-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 8rem;
+    object-fit: contain;
+    border-radius: var(--kern-metric-border-radius-default, 4px);
+}
+
+@media (min-width: 62rem) {
+    .kernt3-news-selected .kern-card:has(> .kern-card__media) {
+        display: grid;
+        grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    }
+
+    .kernt3-news-selected .kern-card__media {
+        align-items: flex-start;
+        padding: var(--kern-metric-space-default, 16px) 0 var(--kern-metric-space-default, 16px) var(--kern-metric-space-default, 16px);
+    }
+}
+
+/* --- News detail --------------------------------------------------------
+ * KERN has no article layout. Keep prose narrower than media and cards, and
+ * leave their internal styling to the RTE rules, Figure and Card components.
+ */
+.kernt3-news-detail {
+    overflow-wrap: anywhere;
+}
+
+.kernt3-news-detail > * + * {
+    margin-block-start: var(--kern-metric-space-x-large, 32px);
+}
+
+.kernt3-news-detail__header {
+    display: grid;
+    gap: var(--kern-metric-space-default, 16px);
+    max-inline-size: 56rem;
+    padding-block-end: var(--kern-metric-space-large, 24px);
+    border-block-end: var(--kern-metric-border-width-light, 1px) solid var(--kern-color-layout-border, #e5e5e5);
+}
+
+.kernt3-news-detail__header > h1 {
+    text-wrap: balance;
+}
+
+.kernt3-news-detail__meta,
+.kernt3-news-detail__categories,
+.kernt3-news-detail__date {
+    display: flex;
+    align-items: center;
+    gap: var(--kern-metric-space-small, 8px);
+}
+
+.kernt3-news-detail__meta,
+.kernt3-news-detail__categories {
+    flex-wrap: wrap;
+}
+
+.kernt3-news-detail__meta {
+    column-gap: var(--kern-metric-space-default, 16px);
+}
+
+.kernt3-news-detail__categories {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kernt3-news-detail__date {
+    color: var(--kern-color-layout-text-muted-contextual, #595959);
+}
+
+.kernt3-news-detail__lead,
+.kernt3-news-detail__body,
+.kernt3-news-detail__facts {
+    max-inline-size: 68ch;
+}
+
+.kernt3-rte.kernt3-news-detail__lead > p {
+    font-size: var(--kern-typography-font-size-large-static, 20px);
+    line-height: var(--kern-typography-line-height-large-static, 28px);
+}
+
+.kernt3-news-detail > .kernt3-figure {
+    max-inline-size: 56rem;
+}
+
+.kernt3-news-detail__related {
+    display: grid;
+    gap: var(--kern-metric-space-default, 16px);
+    padding: var(--kern-metric-space-default, 16px);
+    border: var(--kern-metric-border-width-light, 1px) solid var(--kern-color-layout-border, #e5e5e5);
+    border-radius: var(--kern-metric-border-radius-default, 4px);
+    background: var(--kern-color-layout-layer-surface-contextual, #f7f7f9);
+}

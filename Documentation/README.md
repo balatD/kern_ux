@@ -21,9 +21,9 @@ Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
 
 ## Was die Extension mitbringt
 
-- **43 Fluid Components** — 15 Atome, 18 Moleküle, 10 Organismen: Header mit
+- **45 Fluid Components** — 15 Atome, 19 Moleküle, 11 Organismen: Header mit
   Flyout-Navigation, Footer, Kopfzeile, Bühne, Dialog, Galerie, Kartengitter,
-  Aufgabenliste, Akkordeon, Breadcrumb, Medienplayer, Zusammenfassung.
+  Aufgabenliste, Akkordeon, Details, Breadcrumb, Medienplayer, Zusammenfassung.
 - **5 Container-Layouts** für `b13/container` (optional), auf KERNs 12-Spalten-Raster.
 - **24 Content Blocks** für Redakteure, jeder mit Backend-Vorschau.
 - **`ext:form`-Theme** — 30 Element-Partials, Fehlerübersicht mit Sprungmarken,
@@ -42,6 +42,9 @@ Alles gegen KERN **2.9.0** gebaut. Zu den Lizenzen der Fremdkomponenten siehe
   nötig — und die Core-Elemente, die eine KERN-Entsprechung haben, rendert das Set
   gleich mit.
 - **KERN-Templates für `felogin`** — Anmeldung, Abmeldung und Passwort-Zurücksetzen.
+- **KERN-Templates für `georgringer/news`** — Listen-, Detail- und Kategorieansicht
+  mit deutschem Datumsformat, barrierefreier Pagination als KERN-Navigationsliste
+  und Filterleiste für Kategorien sowie Jahre/Monate.
 - **Zwei Formularvorlagen** — Barriere melden und Kontakt.
 - **Component-Galerie** unter `/kern-ux-styleguide` — lebende Doku und Prüfziel für
   axe, standardmäßig aus.

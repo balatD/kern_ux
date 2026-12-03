@@ -1,0 +1,9 @@
+<f:comment>
+    KERN 2.9.0 groups multiple kern-details blocks with a kern-details-group wrapper.
+    The wrapper only provides vertical spacing; each details element keeps its own
+    disclosure behaviour.
+</f:comment><f:spaceless>
+<div class="kern-details-group">
+    <f:slot />
+</div>
+</f:spaceless>

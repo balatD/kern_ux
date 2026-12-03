@@ -1,0 +1,18 @@
+<f:argument name="title" type="string"
+/><f:argument name="open" type="bool" optional="{true}" default="{false}"
+            description="Start expanded. Use sparingly - a details block whose panels are all open is just a document with extra clicks."
+/><f:argument name="id" type="string" optional="{true}" default=""
+/><f:comment>
+    Native details/summary, which is what KERN prescribes: the disclosure behaviour,
+    keyboard operation and screen-reader announcement all come from the browser, so
+    there is no JavaScript to get wrong.
+
+    KERN 2.9.0 introduced kern-details alongside the older kern-accordion family.
+    The two look different (details has no borders and the icon before the title),
+    so this is a separate component rather than a rename.
+</f:comment><f:spaceless>
+<details class="kern-details"<f:if condition="{id}"> id="{id}"</f:if><f:if condition="{open}"> open</f:if>>
+    <summary class="kern-details__header"><span class="kern-title">{title}</span></summary>
+    <section class="kern-details__body"><f:slot /></section>
+</details>
+</f:spaceless>

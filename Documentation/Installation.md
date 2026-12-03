@@ -109,10 +109,10 @@ Datensatzes setzt `page.10` selbst und überschreibt das Set damit weiterhin.
 
 ## Optionale Extensions
 
-`typo3/cms-form` und `typo3/cms-felogin` sind optionale Abhängigkeiten und zugleich
-optionale Set-Abhängigkeiten: ist eine installiert, bringt das Set ihre KERN-Templates
-mit; ist sie es nicht, passiert nichts. Für `typo3/cms-rte-ckeditor` gilt dasselbe,
-dort geht es um das RTE-Preset.
+`typo3/cms-form`, `typo3/cms-felogin` und `georgringer/news` sind optionale
+Abhängigkeiten und zugleich optionale Set-Abhängigkeiten: ist eine installiert, bringt
+das Set ihre KERN-Templates mit; ist sie es nicht, passiert nichts. Für
+`typo3/cms-rte-ckeditor` gilt dasselbe, dort geht es um das RTE-Preset.
 
 > [!NOTE]
 > Die Beschriftungen von `felogin` — „Benutzername", „Passwort", „Anmelden" — gehören

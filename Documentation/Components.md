@@ -6,13 +6,13 @@ auf und bilden nur Daten darauf ab. Die Barrierefreiheits-Zusagen von KERN häng
 konkreten Klassen und ARIA-Attributen — deshalb existiert dieses Markup genau einmal
 und wird durch Tests festgenagelt, die unter *beiden* TYPO3-Majors laufen.
 
-43 Components, gebaut gegen KERN 2.9.0:
+45 Components, gebaut gegen KERN 2.9.0:
 
 | Ebene | |
 |---|---|
 | **Atome** (15) | Badge, Body, Button, Divider, Error, Heading, Hint, Icon, Label, Link, List, Loader, Preline, Progress, Subline |
-| **Moleküle** (18) | AccordionItem, Alert, Breadcrumb, ButtonGroup, Card, ContentHeader, DescriptionList, DownloadList, Figure, Hgroup, MediaPlayer, NavigationList, OpeningHours, Section, SkipLink, SummaryItem, Table, TaskListItem |
-| **Organismen** (10) | CardGrid, ContainerGrid, Dialog, Footer, Gallery, Header, Hero, Kopfzeile, TaskList, TaskListGroup |
+| **Moleküle** (19) | AccordionItem, Alert, Breadcrumb, ButtonGroup, Card, ContentHeader, DescriptionList, Details, DownloadList, Figure, Hgroup, MediaPlayer, NavigationList, OpeningHours, Section, SkipLink, SummaryItem, Table, TaskListItem |
+| **Organismen** (11) | CardGrid, ContainerGrid, DetailsGroup, Dialog, Footer, Gallery, Header, Hero, Kopfzeile, TaskList, TaskListGroup |
 
 Components liegen unter `Resources/Private/Components/` mit einem Ordner pro
 Component, `<k:atom.button>` löst also auf `Atom/Button/Button.html` auf. Der

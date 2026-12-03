@@ -26,6 +26,13 @@ Upgrade to KERN 2.9.0.
   breakpoint the columns stack. `b13/container` stays optional: without it nothing is
   registered and nothing changes. The container columns use `colPos` 101 to 104, clear of
   the four page columns.
+- **`molecule.details` and `organism.detailsGroup` components** for KERN 2.9.0
+  disclosures.
+- **KERN templates for `georgringer/news`.** List, detail and category views with
+  German DD.MM.YYYY dates, an accessible pagination rendered as a KERN navigation
+  list, and a filter bar for categories and year/month. Two `kux:` ViewHelpers fetch
+  the category tree and distinct years from news's own repositories. `georgringer/news`
+  is an optional dependency and a set dependency; without it nothing changes.
 
 ### Changed
 - **`kernt3.css` and `rte.css` no longer give KERN tokens a fallback value.** 152
