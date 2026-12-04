@@ -955,7 +955,7 @@ body {
 
 /* News card captions need room before the card copy. The regular list has
  * edge-to-edge media; selected cards already inset the media itself. */
-:is(.kernt3-news-list, .kernt3-news-selected) .kern-card__media .kernt3-figure__caption {
+:is(.kernt3-news-list, .kernt3-news-selected, .kernt3-news-detail__related) .kern-card__media .kernt3-figure__caption {
     padding-block: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
 }
 
@@ -965,16 +965,16 @@ body {
 
 /* Selected lists use the standard small Card. Limit only their media footprint;
  * preserve the whole image (which may contain text) and its caption. */
-.kernt3-news-selected .kern-card {
+:is(.kernt3-news-selected, .kernt3-news-detail__related) .kern-card {
     min-inline-size: 0;
     overflow-wrap: anywhere;
 }
 
-.kernt3-news-selected .kern-card__media {
+:is(.kernt3-news-selected, .kernt3-news-detail__related) .kern-card__media {
     padding: var(--kern-metric-space-default) var(--kern-metric-space-default) 0;
 }
 
-.kernt3-news-selected .kern-card__media img {
+:is(.kernt3-news-selected, .kernt3-news-detail__related) .kern-card__media img {
     inline-size: auto;
     max-inline-size: 100%;
     max-block-size: 8rem;
@@ -983,12 +983,12 @@ body {
 }
 
 @media (min-width: 62rem) {
-    .kernt3-news-selected .kern-card:has(> .kern-card__media) {
+    :is(.kernt3-news-selected, .kernt3-news-detail__related) .kern-card:has(> .kern-card__media) {
         display: grid;
         grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
     }
 
-    .kernt3-news-selected .kern-card__media {
+    :is(.kernt3-news-selected, .kernt3-news-detail__related) .kern-card__media {
         align-items: flex-start;
         padding: var(--kern-metric-space-default) 0 var(--kern-metric-space-default) var(--kern-metric-space-default);
     }
@@ -1062,11 +1062,10 @@ body {
     max-inline-size: 56rem;
 }
 
+/* No panel of its own: the cards carry the borders, and a box around boxes outweighed
+ * the article. As wide as the header and the lead image. */
 .kernt3-news-detail__related {
     display: grid;
     gap: var(--kern-metric-space-default);
-    padding: var(--kern-metric-space-default);
-    border: var(--kern-metric-border-width-light) solid var(--kern-color-layout-border);
-    border-radius: var(--kern-metric-border-radius-default);
-    background: var(--kern-color-layout-layer-surface-contextual);
+    max-inline-size: 56rem;
 }

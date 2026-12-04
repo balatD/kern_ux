@@ -88,6 +88,14 @@ final class DemoNewsContentTest extends FunctionalTestCase
         self::assertSame(1.0, $detail->evaluate('count(//main//article//li/figure/img)'), 'The second image goes into the gallery.');
         self::assertSame('/rathaus/aktuelles', $detail->evaluate('string(//main//article/footer/a/@href)'));
 
+        $roadworksUrl = $list->evaluate('string(//main//article//a[normalize-space(.)="Sanierung der Ringstraße beginnt im Mai"]/@href)');
+        self::assertIsString($roadworksUrl);
+        $roadworks = $this->render($roadworksUrl);
+        $related = '//main//article/section[h2[@class="kern-heading-medium"]="Weitere Meldungen zum Thema"]';
+        self::assertSame('Verwaltung · 10.09.2026', $roadworks->evaluate('normalize-space(' . $related . '//p[@class="kern-preline"])'), 'Topic and date, as on the list.');
+        self::assertSame('Stadtrat beschließt den Haushalt 2027', $roadworks->evaluate('normalize-space(' . $related . '//h3/a)'));
+        self::assertSame(1.0, $roadworks->evaluate('count(' . $related . '//div[contains(@class, "kern-grid-cols-2-lg")])'));
+
         self::assertSame(1.0, $this->render('/rathaus/aktuelles/suche')->evaluate('count(//main//form[@role="search"])'));
 
         $teaser = '//main//div[@class="kernt3-news-list"]';

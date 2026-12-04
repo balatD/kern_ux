@@ -152,16 +152,11 @@
 
                 <f:if condition="{newsItem.allRelatedSorted}">
                     <section class="kernt3-news-detail__related">
-                        <k:atom.heading level="2" appearance="large"><f:translate key="newsDetail.related" extensionName="kern_ux" /></k:atom.heading>
-                        <k:organism.cardGrid columns="3">
+                        <k:atom.heading level="2"><f:translate key="newsDetail.related" extensionName="kern_ux" /></k:atom.heading>
+                        <f:comment>The list's compact card, so topic and date say how current a related article is.</f:comment>
+                        <k:organism.cardGrid columns="2">
                             <f:for each="{newsItem.allRelatedSorted}" as="related">
-                                <f:variable name="relatedLink"><n:link newsItem="{related}" settings="{settings}" uriOnly="1" /></f:variable>
-                                <k:molecule.card
-                                    title="{related.title}"
-                                    level="3"
-                                    link="{relatedLink -> f:format.trim()}"
-                                    text="{related.teaser -> f:format.stripTags() -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries:'1') -> f:format.trim()}"
-                                />
+                                <f:render partial="List/Item" arguments="{newsItem: related, settings: settings, compact: 1, level: 3}" />
                             </f:for>
                         </k:organism.cardGrid>
                     </section>
