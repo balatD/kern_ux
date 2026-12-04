@@ -8,13 +8,15 @@
                     <f:variable name="matches" value="{news -> f:count()}" />
                     <p class="kern-body"><f:translate key="search.count" extensionName="kern_ux" arguments="{0: matches, 1: search.subject}" /></p>
                     <f:comment>The search is a non-persisted entity, so it travels as plain fields: as an object, Extbase would reduce it to a uid it does not have.</f:comment>
-                    <f:variable name="paginationArguments" value="{pagination: pagination.pagination, paginator: pagination.paginator, action: 'searchResult', search: {subject: search.subject, minimumDate: search.minimumDate, maximumDate: search.maximumDate}}" />
+                    <f:variable name="searchArguments" value="{subject: search.subject, minimumDate: search.minimumDate, maximumDate: search.maximumDate}" />
+                    <f:variable name="paginationArguments" value="{pagination: pagination.pagination, paginator: pagination.paginator, action: 'searchResult', search: searchArguments}" />
                     <f:if condition="{settings.search.paginate.insertAbove}">
-                        <f:render partial="List/Pagination" arguments="{paginationArguments}" />
+                        <f:variable name="paginationAbove" value="{pagination: pagination.pagination, paginator: pagination.paginator, action: 'searchResult', search: searchArguments, position: 'above'}" />
+                        <f:render partial="List/Pagination" arguments="{paginationAbove}" />
                     </f:if>
                     <k:organism.cardGrid columns="3">
                         <f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
-                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" />
+                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator, contentObjectData: contentObjectData}" />
                         </f:for>
                     </k:organism.cardGrid>
                     <f:if condition="{settings.search.paginate.insertBelow}">

@@ -1,10 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:kux="http://typo3.org/ns/BalatD/KernUx/ViewHelpers"
       data-namespace-typo3-fluid="true">
-<f:comment>Search results pass action and search; the list passes neither.</f:comment>
+<f:comment>Search results pass action and search; the list passes neither. position="above" names the copy above the list differently, since two navigation landmarks with one name read as the same one twice.</f:comment>
 <f:if condition="!{action}"><f:variable name="action" value="list" /></f:if>
+<f:variable name="labelKey" value="newsPagination.overall" />
+<f:if condition="{position} == 'above'"><f:variable name="labelKey" value="newsPagination.overallAbove" /></f:if>
 <f:if condition="{pagination.allPageNumbers -> f:count()} > 1">
-    <nav class="kernt3-news-pagination" aria-label="{f:translate(key:'newsPagination.overall', extensionName:'kern_ux', arguments:{0: paginator.currentPageNumber, 1: pagination.lastPageNumber})}">
+    <nav class="kernt3-news-pagination" aria-label="{f:translate(key: labelKey, extensionName:'kern_ux', arguments:{0: paginator.currentPageNumber, 1: pagination.lastPageNumber})}">
         <ul class="kernt3-news-pagination__list" role="list">
             <f:if condition="{pagination.previousPageNumber} && {pagination.previousPageNumber} >= {pagination.firstPageNumber}">
                 <li>
