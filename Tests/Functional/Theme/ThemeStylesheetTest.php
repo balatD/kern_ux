@@ -19,9 +19,8 @@ final class ThemeStylesheetTest extends AbstractComponentTestCase
 
         $path = $writer->write($css);
 
-        // getAbsoluteWebPath() only prefixes the site path in a web request, not on the CLI.
-        self::assertMatchesRegularExpression('#(^|/)typo3temp/assets/kern-ux/theme-[0-9a-f]{16}\.css$#', $path);
-        $file = Environment::getPublicPath() . '/typo3temp/assets/kern-ux/' . basename($path);
+        self::assertMatchesRegularExpression('#^typo3temp/assets/kern-ux/theme-[0-9a-f]{16}\.css$#', $path);
+        $file = Environment::getPublicPath() . '/' . $path;
         self::assertSame($css, file_get_contents($file));
         self::assertSame($path, $writer->write($css), 'The same content is the same URL.');
         self::assertNotSame($path, $writer->write($css . ' '), 'Changed content is a new URL, so no cache needs telling.');

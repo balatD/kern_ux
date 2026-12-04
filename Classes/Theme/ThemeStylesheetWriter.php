@@ -6,10 +6,9 @@ namespace BalatD\KernUx\Theme;
 
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\PathUtility;
 
 /**
- * Stores a built theme as a file and returns its public path.
+ * Stores a built theme as a file and returns its path relative to the public directory.
  *
  * A file rather than an inline <style>: inline CSS needs a nonce or hash under a strict
  * Content Security Policy, and the f:asset.css argument that asks for one is called
@@ -23,20 +22,22 @@ use TYPO3\CMS\Core\Utility\PathUtility;
  */
 final class ThemeStylesheetWriter
 {
-    private const DIRECTORY = '/typo3temp/assets/kern-ux/';
+    private const DIRECTORY = 'typo3temp/assets/kern-ux/';
 
     public function write(string $css): string
     {
-        $directory = Environment::getPublicPath() . self::DIRECTORY;
-        $file = $directory . 'theme-' . substr(hash('sha256', $css), 0, 16) . '.css';
+        $path = self::DIRECTORY . 'theme-' . substr(hash('sha256', $css), 0, 16) . '.css';
+        $file = Environment::getPublicPath() . '/' . $path;
 
         if (!is_file($file)) {
-            GeneralUtility::mkdir_deep($directory);
+            GeneralUtility::mkdir_deep(dirname($file));
             if (!GeneralUtility::writeFile($file, $css)) {
                 throw new \RuntimeException('The KERN theme stylesheet could not be written to ' . $file . '.', 1763660000);
             }
         }
 
-        return PathUtility::getAbsoluteWebPath($file);
+        // The one href form f:asset.css resolves on both majors: TYPO3 13 turns the
+        // root-relative path a web request would get into a link to the site root.
+        return $path;
     }
 }
