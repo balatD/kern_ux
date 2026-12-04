@@ -157,7 +157,8 @@ final class NewsDetailTest extends FunctionalTestCase
         self::assertStringStartsWith('/meldung?', $relatedUrl);
         $related = $this->render($relatedUrl);
         self::assertSame('Termin buchen', $related->evaluate('string(//main//h1)'));
-        self::assertSame(0.0, $related->evaluate('count(//main//figure | //main//article/dl)'));
+        // The article's own media and facts; the related card may bring a preview image.
+        self::assertSame(0.0, $related->evaluate('count(//main//article/figure | //main//article/dl)'));
         self::assertSame('Rathaus öffnet wieder', $related->evaluate('string(//article/section//h3/a)'));
 
         $videoOnlyUrl = self::xpathString($overview, 'string(//main//a[normalize-space(.)="Rundgang im Video"]/@href)');
