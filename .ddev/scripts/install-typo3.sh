@@ -30,6 +30,7 @@ composer require -d "$DIR" --no-progress -n \
     "typo3/cms-lowlevel:$CONSTRAINT" \
     "typo3/cms-extensionmanager:$CONSTRAINT" \
     "georgringer/news:^14.1" \
+    "b13/container:^4.0" \
     "balatd/kern-ux:*@dev"
 
 composer require -d "$DIR" --dev --no-progress -n "typo3/cms-styleguide" || \
@@ -73,6 +74,15 @@ if ! grep -q 'kern-ux/kern-ux' config/sites/main/config.yaml; then
     sed -i '/^dependencies: {  }$/d' config/sites/main/config.yaml
     printf 'dependencies:\n  - georgringer/news\n  - kern-ux/kern-ux\n' >> config/sites/main/config.yaml
 fi
+
+echo "==> Making German the default language"
+# `typo3 setup` always creates the site in English; the extension targets German sites.
+sed -i \
+    -e 's/^    title: English$/    title: Deutsch/' \
+    -e 's/^    locale: en_US.UTF-8$/    locale: de_DE.UTF-8/' \
+    -e 's/^    navigationTitle: English$/    navigationTitle: Deutsch/' \
+    -e 's/^    flag: us$/    flag: de/' \
+    config/sites/main/config.yaml
 
 echo "==> Fetching the KERN distribution"
 vendor/bin/typo3 kern-ux:assets:install
