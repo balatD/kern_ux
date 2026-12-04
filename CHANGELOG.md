@@ -40,8 +40,15 @@ Upgrade to KERN 2.9.0.
 - **News in the demo.** With `georgringer/news` installed, `kern-ux:demo:install` adds
   an "Aktuelles" area under "Rathaus und Politik": seven articles with categories, tags,
   images, attachments and links, a list page with filter, category list, tag list and
-  date menu, and a detail and a search page. Entries marked `requires: <extension>` in
-  the demo fixture are skipped when that extension is not loaded.
+  date menu, and a detail and a search page. "Meldungen einbinden" under "Beispielseiten"
+  shows the plugins inside an ordinary content page. Entries marked
+  `requires: <extension>` in the demo fixture are skipped when that extension is not
+  loaded.
+- **Column layouts, a table and a bodiless alert in the demo.** With `b13/container`
+  installed, "Elemente" gains a "Spaltenlayouts" page with all five layouts and their
+  child elements. "Tabelle" shows the table block, and "Hinweis" an alert without body,
+  whose title renders as a paragraph. The component gallery shows the button sizes
+  `small`, `large` and `x-large` and the bodiless alert as well.
 - **`KernTokenContractTest`.** Fails when a `--kern-*` custom property that this extension
   reads is not declared by the fetched KERN stylesheet. KERN renames tokens between
   minors, and a missing token does not error: the declaration is dropped, or its literal

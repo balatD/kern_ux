@@ -21,6 +21,9 @@ components:
       note: 'KERN verlangt aria-disabled statt des nativen Attributs, damit das Element fokussierbar und für Screenreader wahrnehmbar bleibt.'
     - label: Größe und Breite
       source: '<k:atom.button size="x-small">Klein</k:atom.button> <k:atom.button block="{true}">Volle Breite</k:atom.button>'
+    - label: Größen
+      source: '<k:atom.button size="small">Small</k:atom.button> <k:atom.button>Standard</k:atom.button> <k:atom.button size="large">Large</k:atom.button> <k:atom.button size="x-large">X-Large</k:atom.button>'
+      note: 'small, large und x-large kamen mit KERN 2.9.0 dazu, neben x-small.'
 
   atom.icon:
     - label: Dekorativ
@@ -160,6 +163,9 @@ components:
       note: 'Ohne role=alert. Ein redaktionell platzierter Hinweis existiert beim Laden der Seite - eine assertive Live-Region würde den Screenreader für etwas unterbrechen, das keine Neuigkeit ist.'
     - label: Ohne Titel
       source: '<k:molecule.alert variant="info">Nur Text, ohne Kopfzeile.</k:molecule.alert>'
+    - label: Titel ohne Text
+      source: '<k:molecule.alert variant="warning" title="Das Bürgerbüro ist am 24. Dezember geschlossen." />'
+      note: 'Ohne Text wird der Titel ein Absatz statt einer Überschrift: KERN 2.9.0 lässt eine Überschrift nur Inhalt einleiten (9.1.3.1a), über nichts gäbe sie einen leeren Abschnitt in der Gliederung.'
 
   molecule.accordionItem:
     - label: Aufklappbare Abschnitte

@@ -90,6 +90,14 @@ final class DemoNewsContentTest extends FunctionalTestCase
 
         self::assertSame(1.0, $this->render('/rathaus/aktuelles/suche')->evaluate('count(//main//form[@role="search"])'));
 
+        $teaser = '//main//div[@class="kernt3-news-list"]';
+        $example = $this->render('/kern-ux-demo/beispiele/meldungen-einbinden');
+        self::assertSame(3.0, $example->evaluate('count(' . $teaser . '//article[contains(@class, "kern-card")])'), 'The three newest.');
+        self::assertSame('Bürgerbüro mit neuen Öffnungszeiten', $example->evaluate('normalize-space((' . $teaser . '//article//h3)[1])'));
+        self::assertSame(0.0, $example->evaluate('count(//main//nav[contains(@class, "kernt3-news-filter") or contains(@class, "kernt3-news-pagination")])'), 'A teaser has no filter and no pager.');
+        self::assertSame(2.0, $example->evaluate('count(//main//div[contains(@class, "kernt3-news-selected")]//article)'));
+        self::assertSame(1.0, $example->evaluate('count(//main//form[@role="search"])'));
+
         $installer->remove(self::ROOT_PAGE);
         self::assertSame(0, self::countRows('tx_news_domain_model_news'), 'The articles live in the demo tree and go with it.');
         self::assertSame(0, self::countRows('sys_category'));
