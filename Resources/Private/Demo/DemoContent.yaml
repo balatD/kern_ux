@@ -63,7 +63,7 @@ pages:
                         tx_kernux_heading_appearance: x-large
                         bodytext: |
                             <p>Diese Seiten zeigen den KERN UX-Standard in TYPO3. Unter
-                            <strong>Beispielseiten</strong> stehen vier vollständige Seiten, wie sie in
+                            <strong>Beispielseiten</strong> stehen vollständige Seiten, wie sie in
                             einer Verwaltung vorkommen. Unter <strong>Elemente</strong> liegt für jeden
                             Inhaltstyp eine eigene Seite, damit sich jedes Element einzeln prüfen
                             lässt.</p>
@@ -75,11 +75,11 @@ pages:
                     collections:
                         tx_kernux_cardgrid_cards:
                             -   title: 'Beispielseiten'
-                                preline: '4 Seiten'
+                                preline: 'Ganze Seiten'
                                 text: 'Startseite, Dienstleistung, Antragsstrecke und eine Meldung.'
                                 link: '{page:examples}'
                             -   title: 'Elemente'
-                                preline: '24 Seiten'
+                                preline: 'Ein Element je Seite'
                                 text: 'Jeder Inhaltstyp einzeln, zum Prüfen von Markup und Bedienung.'
                                 link: '{page:elements}'
 
@@ -96,7 +96,7 @@ pages:
                             header_layout: 1
                             fields:
                                 tx_kernux_heading_appearance: x-large
-                                bodytext: '<p>Vier Seiten, wie sie in einer Verwaltung tatsächlich gebraucht werden.</p>'
+                                bodytext: '<p>Seiten, wie sie in einer Verwaltung tatsächlich gebraucht werden.</p>'
                         -   type: kernux_sitemap
                             header: 'Übersicht'
                             header_layout: 2
@@ -383,6 +383,67 @@ pages:
                                     header_layout: 2
                                     fields:
                                         bodytext: '<p>Das Tiefbauamt ist montags bis freitags von 9 bis 15 Uhr erreichbar.</p>'
+
+                    # The news plugins inside an ordinary content page, as a start page or a
+                    # topic page would use them. Only with georgringer/news.
+                    -   key: exampleNewsPlugins
+                        title: 'Meldungen einbinden'
+                        slug: meldungen-einbinden
+                        layout: subject
+                        requires: news
+                        content:
+                            main:
+                                -   type: kernux_text
+                                    header: 'Meldungen einbinden'
+                                    header_layout: 1
+                                    fields:
+                                        tx_kernux_heading_appearance: x-large
+                                        bodytext: '<p>Die News-Plugins mitten in einer Inhaltsseite: die neuesten Meldungen als Teaser, darunter eine redaktionelle Auswahl, in der Seitenspalte Themen, Archiv und Suche. Alle Meldungen stehen unter <a href="{page:newsList}">Aktuelles</a>.</p>'
+                                -   type: news_pi1
+                                    header: 'Neueste Meldungen'
+                                    header_layout: 2
+                                    flexform:
+                                        sDEF:
+                                            settings.startingpoint: '{uid:newsStorage}'
+                                            settings.orderBy: datetime
+                                            settings.orderDirection: desc
+                                        additional:
+                                            settings.detailPid: '{uid:newsDetail}'
+                                            settings.limit: '3'
+                                            settings.hidePagination: '1'
+                                            settings.disableOverrideDemand: '1'
+                                -   type: news_newsselectedlist
+                                    header: 'Ausgewählte Meldungen'
+                                    header_layout: 2
+                                    flexform:
+                                        sDEF:
+                                            settings.selectedList: '{uid:newsPassport},{uid:newsMarket}'
+                                        additional:
+                                            settings.detailPid: '{uid:newsDetail}'
+                            aside:
+                                -   type: news_categorylist
+                                    header: 'Themen'
+                                    header_layout: 2
+                                    flexform:
+                                        sDEF:
+                                            settings.startingpoint: '{uid:newsStorage}'
+                                            settings.categories: '{uid:categoryAdministration},{uid:categoryConstruction},{uid:categoryLeisure}'
+                                        additional:
+                                            settings.listPid: '{uid:newsList}'
+                                -   type: news_newsdatemenu
+                                    header: 'Archiv'
+                                    header_layout: 2
+                                    flexform:
+                                        sDEF:
+                                            settings.startingpoint: '{uid:newsStorage}'
+                                        additional:
+                                            settings.listPid: '{uid:newsList}'
+                                -   type: news_newssearchform
+                                    header: 'Suche'
+                                    header_layout: 2
+                                    flexform:
+                                        additional:
+                                            settings.listPid: '{uid:newsSearch}'
 
             # --------------------------------------------------------------- elements
             # One page per content block. Where a block has variants, all of them appear
@@ -776,7 +837,7 @@ pages:
                                     header_layout: 1
                                     fields:
                                         tx_kernux_heading_appearance: x-large
-                                        bodytext: '<p>Alle vier Arten. Die Art bestimmt Farbe und Symbol und ist nach der Bedeutung zu wählen, nicht nach der gewünschten Aufmerksamkeit.</p>'
+                                        bodytext: '<p>Alle vier Arten. Die Art bestimmt Farbe und Symbol und ist nach der Bedeutung zu wählen, nicht nach der gewünschten Aufmerksamkeit. Ein Hinweis ohne Text zeigt seinen Titel als Absatz: eine Überschrift über nichts gäbe einen leeren Abschnitt in der Gliederung.</p>'
                                 -   type: kernux_alert
                                     header: 'Information'
                                     header_layout: 2
@@ -801,6 +862,11 @@ pages:
                                     fields:
                                         tx_kernux_alert_variant: danger
                                         bodytext: '<p>Die Online-Terminbuchung ist derzeit nicht erreichbar. Bitte rufen Sie an.</p>'
+                                -   type: kernux_alert
+                                    header: 'Das Rathaus schließt am Rosenmontag um 12 Uhr.'
+                                    header_layout: 2
+                                    fields:
+                                        tx_kernux_alert_variant: info
 
                     -   title: 'Karten'
                         slug: karten
@@ -1090,6 +1156,141 @@ pages:
                                                 description: 'Zum Ausfüllen am Rechner vorbereitet.'
                                             -   key: merkblatt
                                                 description: 'Anforderungen an das Passbild, mit Beispielen.'
+
+                    -   title: 'Tabelle'
+                        slug: tabelle
+                        layout: default
+                        content:
+                            main:
+                                -   type: kernux_text
+                                    header: 'Tabelle'
+                                    header_layout: 1
+                                    fields:
+                                        tx_kernux_heading_appearance: x-large
+                                        bodytext: '<p>Eine Tabelle mit Kopfzeile und Kopfspalte. Ist sie breiter als der Inhaltsbereich, scrollt sie in ihrem eigenen Bereich, den auch die Tastatur erreicht.</p>'
+                                -   type: kernux_table
+                                    header: 'Gebühren im Bürgerbüro'
+                                    header_layout: 2
+                                    fields:
+                                        tx_kernux_table_rows: |-
+                                            Leistung|Gebühr|Bearbeitungszeit
+                                            Personalausweis|37,00 Euro|etwa drei Wochen
+                                            Reisepass|70,00 Euro|etwa vier Wochen
+                                            Meldebescheinigung|10,00 Euro|sofort
+                                        tx_kernux_table_headerRow: 1
+                                        tx_kernux_table_headerColumn: 1
+
+                    # Only with b13/container: without it these content types do not exist.
+                    -   title: 'Spaltenlayouts'
+                        slug: spaltenlayouts
+                        layout: default
+                        requires: container
+                        content:
+                            main:
+                                -   type: kernux_text
+                                    header: 'Spaltenlayouts'
+                                    header_layout: 1
+                                    fields:
+                                        tx_kernux_heading_appearance: x-large
+                                        bodytext: '<p>Die fünf Spaltenlayouts für b13/container auf dem 12-Spalten-Raster von KERN. Unterhalb der Breite lg stehen die Spalten untereinander.</p>'
+                                -   type: kernux_container_2col_50_50
+                                    header: 'Zwei Spalten (1:1)'
+                                    header_layout: 2
+                                    columns:
+                                        col1:
+                                            -   type: kernux_text
+                                                header: 'Bürgerbüro'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Ausweise, Meldewesen und Beglaubigungen im Rathaus am Markt.</p>'
+                                        col2:
+                                            -   type: kernux_text
+                                                header: 'Standesamt'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Geburten, Eheschließungen und Sterbefälle, nur mit Termin.</p>'
+                                -   type: kernux_container_2col_66_33
+                                    header: 'Zwei Spalten (2:1)'
+                                    header_layout: 2
+                                    columns:
+                                        col1:
+                                            -   type: kernux_text
+                                                header: 'Unterlagen für den Personalausweis'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Bringen Sie Ihren bisherigen Ausweis oder Reisepass mit. Das Passbild wird digital übermittelt, ein ausgedrucktes Foto nehmen wir nicht mehr an.</p>'
+                                        col2:
+                                            -   type: kernux_text
+                                                header: 'Gebühr'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>37,00 Euro, unter 24 Jahren 22,80 Euro.</p>'
+                                -   type: kernux_container_2col_33_66
+                                    header: 'Zwei Spalten (1:2)'
+                                    header_layout: 2
+                                    columns:
+                                        col1:
+                                            -   type: kernux_text
+                                                header: 'Kontakt'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Telefon 0123 456-0<br>buergerbuero@musterstadt.example</p>'
+                                        col2:
+                                            -   type: kernux_text
+                                                header: 'So erreichen Sie uns'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Das Rathaus liegt am Marktplatz. Die Buslinien 3 und 7 halten direkt vor dem Eingang, ein barrierefreier Zugang ist auf der Rückseite.</p>'
+                                -   type: kernux_container_3col
+                                    header: 'Drei Spalten'
+                                    header_layout: 2
+                                    columns:
+                                        col1:
+                                            -   type: kernux_text
+                                                header: 'Online'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Viele Anträge lassen sich rund um die Uhr online stellen.</p>'
+                                        col2:
+                                            -   type: kernux_text
+                                                header: 'Telefonisch'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Werktags von 8 bis 16 Uhr unter 0123 456-0.</p>'
+                                        col3:
+                                            -   type: kernux_text
+                                                header: 'Vor Ort'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>Im Bürgerbüro, mit oder ohne Termin.</p>'
+                                -   type: kernux_container_4col
+                                    header: 'Vier Spalten'
+                                    header_layout: 2
+                                    columns:
+                                        col1:
+                                            -   type: kernux_text
+                                                header: 'Montag'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>8 bis 16 Uhr</p>'
+                                        col2:
+                                            -   type: kernux_text
+                                                header: 'Dienstag'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>8 bis 16 Uhr</p>'
+                                        col3:
+                                            -   type: kernux_text
+                                                header: 'Donnerstag'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>8 bis 19 Uhr</p>'
+                                        col4:
+                                            -   type: kernux_text
+                                                header: 'Freitag'
+                                                header_layout: 3
+                                                fields:
+                                                    bodytext: '<p>8 bis 12 Uhr</p>'
 
                     -   title: 'Core-Elemente'
                         slug: core-elemente

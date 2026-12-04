@@ -309,8 +309,19 @@ final class DemoContentInstaller
         $this->addFileReferences($data, $record, $item, 'tt_content', $pageUid);
 
         $data['tt_content'] = [$newId => $record];
+        $uid = $this->persist($data, $newId, 'tt_content');
 
-        return $this->persist($data, $newId, 'tt_content');
+        // A b13/container element names its children per column, col1 to col4, and
+        // b13/container keeps them in the colPos 101 to 104 the layouts register.
+        foreach ($this->definitions($item, 'columns') as $column => $children) {
+            $previousChild = 0;
+            foreach ($this->listOfMaps($children) as $child) {
+                $child['fields'] = ['tx_container_parent' => $uid] + $this->definitions($child, 'fields');
+                $previousChild = $this->createContentElement($child, $pageUid, 100 + (int)substr((string)$column, 3), $previousChild);
+            }
+        }
+
+        return $uid;
     }
 
     /**

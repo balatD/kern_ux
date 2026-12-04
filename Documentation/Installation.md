@@ -63,7 +63,7 @@ Zum Ansehen und Prüfen gibt es einen Seitenbaum auf Kommando:
 vendor/bin/typo3 kern-ux:demo:install --configure-navigation
 ```
 
-Das legt 93 Seiten und 127 Inhaltselemente an: vier Beispielseiten, wie sie in einer
+Das legt 94 Seiten und 130 Inhaltselemente an: vier Beispielseiten, wie sie in einer
 Verwaltung vorkommen, und **eine Seite je Inhaltstyp**, damit sich jedes Element
 einzeln prüfen lässt. Dazu die drei Navigationsbäume für Hilfs-, Fußbereichs- und
 Rechtsnavigation — ohne die bleiben diese Menüs abgeschaltet und der Seitenrahmen ist
@@ -74,7 +74,9 @@ die ein Menü speist, gehört nicht selbst in eines. So sieht der Baum aus in de
 Ist `georgringer/news` installiert, kommt unter „Rathaus und Politik" der Bereich
 „Aktuelles" dazu: sieben Meldungen mit Kategorien, Schlagworten, Bildern, Downloads und
 Links, eine Listenseite mit Filter, Themen, Schlagworten und Archiv sowie Detail- und
-Suchseite. Ohne news bleibt der Baum, wie er ist.
+Suchseite. Unter „Beispielseiten" zeigt „Meldungen einbinden" die Plugins mitten in einer
+Inhaltsseite. Ist `b13/container` installiert, zeigt „Elemente" → „Spaltenlayouts" alle
+fünf Spaltenlayouts. Ohne die beiden Pakete bleibt der Baum, wie er ist.
 
 | Option | Wirkung |
 |---|---|
