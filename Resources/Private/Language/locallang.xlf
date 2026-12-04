@@ -195,6 +195,18 @@
             <trans-unit id="newsDetail.links">
                 <source>Further links</source>
             </trans-unit>
+            <trans-unit id="newsDetail.tags">
+                <source>Tags</source>
+            </trans-unit>
+            <trans-unit id="newsDetail.author">
+                <source>Written by</source>
+            </trans-unit>
+            <trans-unit id="newsDetail.notFound">
+                <source>This news item is not available.</source>
+            </trans-unit>
+            <trans-unit id="categoryList.empty">
+                <source>No categories found.</source>
+            </trans-unit>
             <trans-unit id="dateMenu.label">
                 <source>News archive</source>
             </trans-unit>

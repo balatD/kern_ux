@@ -145,7 +145,10 @@ final class NewsDetailTest extends FunctionalTestCase
         self::assertSame('Der Eingang liegt links neben der Uhr.', $detail->evaluate('normalize-space(//div[@id="' . $descriptionId . '"])'));
         self::assertVideoPlayer($detail);
         self::assertSame('/', $detail->evaluate('string(//article//a[normalize-space(.)="Alle Meldungen"]/@href)'));
+        // kern_ux's own labels: news ships no German, so its keys stay English without a language pack.
+        self::assertSame('Schlagworte', $detail->evaluate('normalize-space((//article/dl//dt)[1])'));
         self::assertSame('Rathaus', $detail->evaluate('normalize-space((//article/dl//dd)[1])'));
+        self::assertSame('Verfasst von', $detail->evaluate('normalize-space((//article/dl//dt)[2])'));
         self::assertSame('Stadtverwaltung', $detail->evaluate('normalize-space((//article/dl//dd)[2])'));
         self::assertSame('Weitere Meldungen zum Thema', $detail->evaluate('string(//article/section/h2)'));
         self::assertSame('/', $detail->evaluate('string(//article/footer/a[normalize-space(.)="Zurück zur Meldungsübersicht"]/@href)'));

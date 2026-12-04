@@ -106,7 +106,7 @@
                     <dl class="kern-description-list kernt3-news-detail__facts">
                         <f:if condition="{newsItem.tags}">
                             <div class="kern-description-list-item">
-                                <dt class="kern-description-list-item__key"><f:translate key="tags" /></dt>
+                                <dt class="kern-description-list-item__key"><f:translate key="newsDetail.tags" extensionName="kern_ux" /></dt>
                                 <dd class="kern-description-list-item__value">
                                     <f:for each="{newsItem.tags}" as="tag" iteration="iterator">
                                         {tag.title}{f:if(condition: iterator.isLast, then: '', else: ', ')}
@@ -116,7 +116,7 @@
                         </f:if>
                         <f:if condition="{newsItem.author}">
                             <div class="kern-description-list-item">
-                                <dt class="kern-description-list-item__key"><f:translate key="author_simple" /></dt>
+                                <dt class="kern-description-list-item__key"><f:translate key="newsDetail.author" extensionName="kern_ux" /></dt>
                                 <dd class="kern-description-list-item__value">{newsItem.author}</dd>
                             </div>
                         </f:if>
@@ -175,7 +175,7 @@
             </article>
         </f:then>
         <f:else>
-            <p class="kern-body"><f:translate key="list_nonewsfound" /></p>
+            <p class="kern-body"><f:translate key="newsDetail.notFound" extensionName="kern_ux" /></p>
         </f:else>
     </f:if>
 </f:section>
