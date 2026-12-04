@@ -259,6 +259,22 @@
                 <source>Further links</source>
                 <target>Weiterführende Links</target>
             </trans-unit>
+            <trans-unit id="newsDetail.tags">
+                <source>Tags</source>
+                <target>Schlagworte</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.author">
+                <source>Written by</source>
+                <target>Verfasst von</target>
+            </trans-unit>
+            <trans-unit id="newsDetail.notFound">
+                <source>This news item is not available.</source>
+                <target>Diese Meldung ist nicht verfügbar.</target>
+            </trans-unit>
+            <trans-unit id="categoryList.empty">
+                <source>No categories found.</source>
+                <target>Keine Kategorien gefunden.</target>
+            </trans-unit>
             <trans-unit id="dateMenu.label">
                 <source>News archive</source>
                 <target>Meldungsarchiv</target>
