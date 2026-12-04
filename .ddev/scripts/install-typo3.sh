@@ -74,6 +74,15 @@ if ! grep -q 'kern-ux/kern-ux' config/sites/main/config.yaml; then
     printf 'dependencies:\n  - georgringer/news\n  - kern-ux/kern-ux\n' >> config/sites/main/config.yaml
 fi
 
+echo "==> Making German the default language"
+# `typo3 setup` always creates the site in English; the extension targets German sites.
+sed -i \
+    -e 's/^    title: English$/    title: Deutsch/' \
+    -e 's/^    locale: en_US.UTF-8$/    locale: de_DE.UTF-8/' \
+    -e 's/^    navigationTitle: English$/    navigationTitle: Deutsch/' \
+    -e 's/^    flag: us$/    flag: de/' \
+    config/sites/main/config.yaml
+
 echo "==> Fetching the KERN distribution"
 vendor/bin/typo3 kern-ux:assets:install
 
