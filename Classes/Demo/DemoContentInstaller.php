@@ -9,6 +9,7 @@ use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Authentication\CommandLineUserAuthentication;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -21,8 +22,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * also means the demo is a genuine test of the content blocks - a field the TCA rejects
  * fails here instead of looking fine until an editor opens the form.
  *
- * Two passes, because content needs page uids that only exist once the pages are saved:
- * pages first, then content with {page:<key>} placeholders resolved.
+ * Three passes, because each needs uids that only exist once the one before is saved:
+ * pages first, then records such as news that live on them, then content with {page:<key>}
+ * and {uid:<key>} placeholders resolved.
  */
 final class DemoContentInstaller
 {
@@ -39,6 +41,13 @@ final class DemoContentInstaller
 
     /** @var array<string, int> */
     private array $pageUids = [];
+
+    /**
+     * Records outside pages and tt_content, such as news, by their fixture key.
+     *
+     * @var array<string, int>
+     */
+    private array $recordUids = [];
 
     /** @var array<string, int> */
     private array $fileUids = [];
@@ -93,6 +102,7 @@ final class DemoContentInstaller
     public function install(int $rootPageId): array
     {
         $this->pageUids = [];
+        $this->recordUids = [];
         $this->fileUids = [];
         $this->created = [];
         $this->newIdCounter = 0;
@@ -108,6 +118,7 @@ final class DemoContentInstaller
         try {
             $this->fileUids = $this->assetFactory->create($this->mapOfMaps($this->definitions($fixture, 'files')));
             $pages = $this->createPages($this->pageList($fixture), $rootPageId);
+            $this->createRecords($this->listOfMaps($fixture['records'] ?? null));
             $records = $this->createContent();
         } finally {
             $this->restoreBackendUser($previousBackendUser);
@@ -137,6 +148,9 @@ final class DemoContentInstaller
         $previousSibling = 0;
 
         foreach ($pages as $page) {
+            if (!$this->isAvailable($page)) {
+                continue;
+            }
             $newId = $this->newId('page');
             // Composed from the parent's slug rather than taken verbatim: an explicit
             // slug is used as given, so without this every demo page would end up
@@ -146,7 +160,7 @@ final class DemoContentInstaller
                 'pid' => $previousSibling > 0 ? -$previousSibling : $parentId,
                 'title' => $this->string($page, 'title'),
                 'slug' => $slug,
-                'doktype' => 1,
+                'doktype' => is_int($page['doktype'] ?? null) ? $page['doktype'] : 1,
                 'hidden' => 0,
             ];
 
@@ -280,7 +294,98 @@ final class DemoContentInstaller
             $record[(string)$field] = implode(',', $childIds);
         }
 
-        foreach ($this->definitions($item, 'files') as $field => $references) {
+        // Given as sheet => field => value. DataHandler takes the array form an editor's
+        // form submits and validates it against the plugin's data structure.
+        $flexForm = [];
+        foreach ($this->definitions($item, 'flexform') as $sheet => $fields) {
+            foreach (is_array($fields) ? $fields : [] as $field => $value) {
+                $flexForm[(string)$sheet]['lDEF'][(string)$field]['vDEF'] = is_string($value) ? $this->resolvePlaceholders($value) : $value;
+            }
+        }
+        if ($flexForm !== []) {
+            $record['pi_flexform'] = ['data' => $flexForm];
+        }
+
+        $this->addFileReferences($data, $record, $item, 'tt_content', $pageUid);
+
+        $data['tt_content'] = [$newId => $record];
+
+        return $this->persist($data, $newId, 'tt_content');
+    }
+
+    /**
+     * Records outside tt_content, such as news and their categories, in fixture order,
+     * so a record can relate to any record written before it.
+     *
+     * @param list<array<string, mixed>> $records
+     */
+    private function createRecords(array $records): void
+    {
+        foreach ($records as $definition) {
+            $pageUid = $this->pageUids[$this->string($definition, 'page')] ?? null;
+            if (!$this->isAvailable($definition) || !is_int($pageUid)) {
+                continue;
+            }
+            $table = $this->string($definition, 'table');
+            $newId = $this->newId('record');
+            // Parent table first, for the reason given in createContentElement().
+            $data = [$table => []];
+            $record = ['pid' => $pageUid];
+
+            foreach ($this->definitions($definition, 'fields') as $field => $value) {
+                $record[(string)$field] = is_string($value) ? $this->resolvePlaceholders($value) : $value;
+            }
+
+            foreach ($this->definitions($definition, 'relations') as $field => $keys) {
+                $uids = [];
+                foreach (is_array($keys) ? $keys : [] as $key) {
+                    $uid = is_string($key) ? ($this->recordUids[$key] ?? null) : null;
+                    if (is_int($uid)) {
+                        $uids[] = $uid;
+                    }
+                }
+                $record[(string)$field] = implode(',', $uids);
+            }
+
+            foreach ($this->definitions($definition, 'inline') as $field => $inline) {
+                if (!is_array($inline)) {
+                    continue;
+                }
+                /** @var array<string, mixed> $inline */
+                $childTable = $this->string($inline, 'table');
+                $childIds = [];
+                foreach ($this->listOfMaps($inline['rows'] ?? null) as $row) {
+                    $childId = $this->newId('child');
+                    $childIds[] = $childId;
+                    $data[$childTable][$childId] = $this->collectionRow($row, $pageUid);
+                }
+                $record[(string)$field] = implode(',', $childIds);
+            }
+
+            $this->addFileReferences($data, $record, $definition, $table, $pageUid);
+
+            $data[$table] = [$newId => $record];
+            $uid = $this->persist($data, $newId, $table);
+
+            $key = $this->string($definition, 'key');
+            if ($key !== '') {
+                $this->recordUids[$key] = $uid;
+            }
+        }
+    }
+
+    /**
+     * Turns the `files` of a fixture entry into sys_file_reference rows. Every property
+     * besides the file key, such as description or news's showinpreview, goes onto the
+     * reference as given.
+     *
+     * @param array<string, array<string, mixed>> $data
+     * @param array<string, mixed> $record
+     * @param array<string, mixed> $definition
+     */
+    private function addFileReferences(array &$data, array &$record, array $definition, string $table, int $pageUid): void
+    {
+        foreach ($this->definitions($definition, 'files') as $field => $references) {
             if (!is_array($references)) {
                 continue;
             }
@@ -296,23 +401,32 @@ final class DemoContentInstaller
                 }
                 $referenceId = $this->newId('reference');
                 $referenceIds[] = $referenceId;
+                unset($reference['key']);
                 // No uid_foreign and no sorting_foreign: both are passthrough fields, so a
                 // NEW id written there is not substituted and would be stored as 0.
                 // DataHandler fills them itself from the parent's relation list.
                 $data['sys_file_reference'][$referenceId] = [
                     'pid' => $pageUid,
                     'uid_local' => $fileUid,
-                    'tablenames' => 'tt_content',
+                    'tablenames' => $table,
                     'fieldname' => (string)$field,
-                    'description' => $this->string($reference, 'description'),
-                ];
+                ] + $reference;
             }
             $record[(string)$field] = implode(',', $referenceIds);
         }
+    }
 
-        $data['tt_content'] = [$newId => $record];
+    /**
+     * An entry with `requires: <extension key>` is only installed when that extension
+     * is loaded, so the demo of an optional integration does not break a site without it.
+     *
+     * @param array<string, mixed> $entry
+     */
+    private function isAvailable(array $entry): bool
+    {
+        $extension = $this->string($entry, 'requires');
 
-        return $this->persist($data, $newId, 'tt_content');
+        return $extension === '' || ExtensionManagementUtility::isLoaded($extension);
     }
 
     /**
@@ -339,17 +453,23 @@ final class DemoContentInstaller
     }
 
     /**
-     * {page:<key>} becomes a typolink to that page. Written as a placeholder because a
+     * {page:<key>} becomes a typolink to that page, {uid:<key>} the bare uid of a page or
+     * record, which is what plugin settings store. Written as placeholders because a
      * fixture cannot know uids, and hard-coding them would break on every reinstall.
      */
     private function resolvePlaceholders(string $value): string
     {
         return (string)preg_replace_callback(
-            '/\{page:([A-Za-z0-9_-]+)\}/',
+            '/\{(page|uid):([A-Za-z0-9_-]+)\}/',
             function (array $matches): string {
-                $uid = $this->pageUids[$matches[1]] ?? null;
+                if ($matches[1] === 'page') {
+                    $uid = $this->pageUids[$matches[2]] ?? null;
 
-                return is_int($uid) ? 't3://page?uid=' . $uid : '';
+                    return is_int($uid) ? 't3://page?uid=' . $uid : '';
+                }
+                $uid = $this->pageUids[$matches[2]] ?? $this->recordUids[$matches[2]] ?? null;
+
+                return is_int($uid) ? (string)$uid : '';
             },
             $value,
         );

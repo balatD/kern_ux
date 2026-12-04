@@ -114,25 +114,27 @@ final class NewsPresentationTest extends FunctionalTestCase
     {
         $pager = '//main//nav[@class="kernt3-news-pagination"]';
         $first = $this->render('/news');
-        self::assertSame(2.0, $first->evaluate('count(' . $pager . '[@aria-label="Page 1 of 3"])'));
+        // Two navigation landmarks need two names, or a screen reader lists the same entry twice.
+        self::assertSame('Page 1 of 3, above the list', $first->evaluate('string((' . $pager . ')[1]/@aria-label)'));
+        self::assertSame('Page 1 of 3', $first->evaluate('string((' . $pager . ')[2]/@aria-label)'));
         self::assertSame(2.0, $first->evaluate('count(' . $pager . '//span[@aria-current="page"][span[@aria-hidden="true"]="1"])'));
         self::assertSame(0.0, $first->evaluate('count(' . $pager . '//a[@rel="prev" or @aria-current])'));
         self::assertSame(0.0, $first->evaluate('count(//main//article[contains(@class, "kern-card--small")])'));
-        self::assertSame('Park restoration', $first->evaluate('string(//main//article//h4/a)'));
+        self::assertSame('Park restoration', $first->evaluate('string(//main//article//h2/a)'));
 
         $next = $first->evaluate('string(' . $pager . '//a[@rel="next"]/@href)');
         self::assertIsString($next);
         self::assertNotSame('', $next);
         self::assertSame($next, $first->evaluate('string(' . $pager . '//a[@aria-label="Page 2"]/@href)'));
         $second = $this->render($next);
-        self::assertSame('Library opening', $second->evaluate('string(//main//article//h4/a)'));
+        self::assertSame('Library opening', $second->evaluate('string(//main//article//h2/a)'));
         self::assertSame(2.0, $second->evaluate('count(' . $pager . '//a[@rel="prev" and normalize-space(.)="Previous"])'));
 
         $lastLink = $second->evaluate('string(' . $pager . '//a[@rel="next"]/@href)');
         self::assertIsString($lastLink);
         self::assertNotSame('', $lastLink);
         $last = $this->render($lastLink);
-        self::assertSame('Unselected story', $last->evaluate('string(//main//article//h4/a)'));
+        self::assertSame('Unselected story', $last->evaluate('string(//main//article//h2/a)'));
         self::assertSame(0.0, $last->evaluate('count(' . $pager . '//a[@rel="next"])'));
         self::assertSame($next, $last->evaluate('string(' . $pager . '//a[@rel="prev"]/@href)'));
     }

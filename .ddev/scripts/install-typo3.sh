@@ -29,6 +29,7 @@ composer require -d "$DIR" --no-progress -n \
     "typo3/cms-tstemplate:$CONSTRAINT" \
     "typo3/cms-lowlevel:$CONSTRAINT" \
     "typo3/cms-extensionmanager:$CONSTRAINT" \
+    "georgringer/news:^14.1" \
     "balatd/kern-ux:*@dev"
 
 composer require -d "$DIR" --dev --no-progress -n "typo3/cms-styleguide" || \
@@ -67,10 +68,10 @@ echo "==> Creating the default file storage"
 mysql -h db -u root -proot "$V" -e "INSERT INTO sys_file_storage (uid,pid,name,description,driver,configuration,is_default,is_browsable,is_public,is_writable,is_online,deleted) VALUES (1,0,'fileadmin','Default storage','Local','<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?><T3FlexForms><data><sheet index=\"sDEF\"><language index=\"lDEF\"><field index=\"basePath\"><value index=\"vDEF\">fileadmin/</value></field><field index=\"pathType\"><value index=\"vDEF\">relative</value></field><field index=\"caseSensitive\"><value index=\"vDEF\">1</value></field></language></sheet></data></T3FlexForms>',1,1,1,1,1,0) ON DUPLICATE KEY UPDATE is_online=1;" 2>/dev/null || true
 mkdir -p public/fileadmin/form_definitions
 
-echo "==> Activating the kern-ux/kern-ux site set"
+echo "==> Activating the georgringer/news and kern-ux/kern-ux site sets"
 if ! grep -q 'kern-ux/kern-ux' config/sites/main/config.yaml; then
     sed -i '/^dependencies: {  }$/d' config/sites/main/config.yaml
-    printf 'dependencies:\n  - kern-ux/kern-ux\n' >> config/sites/main/config.yaml
+    printf 'dependencies:\n  - georgringer/news\n  - kern-ux/kern-ux\n' >> config/sites/main/config.yaml
 fi
 
 echo "==> Fetching the KERN distribution"

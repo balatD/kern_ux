@@ -37,6 +37,11 @@ Upgrade to KERN 2.9.0.
   related files as a KERN download list, the related links, and news's description and
   Open Graph tags. `georgringer/news` is an optional dependency; without it nothing
   changes.
+- **News in the demo.** With `georgringer/news` installed, `kern-ux:demo:install` adds
+  an "Aktuelles" area under "Rathaus und Politik": seven articles with categories, tags,
+  images, attachments and links, a list page with filter, category list, tag list and
+  date menu, and a detail and a search page. Entries marked `requires: <extension>` in
+  the demo fixture are skipped when that extension is not loaded.
 - **`KernTokenContractTest`.** Fails when a `--kern-*` custom property that this extension
   reads is not declared by the fetched KERN stylesheet. KERN renames tokens between
   minors, and a missing token does not error: the declaration is dropped, or its literal

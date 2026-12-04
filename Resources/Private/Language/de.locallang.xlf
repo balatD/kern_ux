@@ -231,6 +231,10 @@
                 <source>Page %1$s of %2$s</source>
                 <target>Seite %1$s von %2$s</target>
             </trans-unit>
+            <trans-unit id="newsPagination.overallAbove">
+                <source>Page %1$s of %2$s, above the list</source>
+                <target>Seite %1$s von %2$s, über der Liste</target>
+            </trans-unit>
             <trans-unit id="newsPagination.previous">
                 <source>Previous</source>
                 <target>Zurück</target>

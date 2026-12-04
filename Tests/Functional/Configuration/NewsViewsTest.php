@@ -110,7 +110,7 @@ final class NewsViewsTest extends FunctionalTestCase
         self::assertStringContainsString('tx_news_pi1%5BoverwriteDemand%5D%5Bmonth%5D=03', $link);
 
         $filtered = $this->render($link);
-        self::assertSame('Freibad schließt', $filtered->evaluate('normalize-space(//main//article[contains(@class, "kern-card")]//h4)'));
+        self::assertSame('Freibad schließt', $filtered->evaluate('normalize-space(//main//article[contains(@class, "kern-card")]//h2)'));
         self::assertSame('März 2026 (1)', $filtered->evaluate('normalize-space(' . $menu . '//li/*[@aria-current="page"])'));
     }
 
@@ -143,13 +143,13 @@ final class NewsViewsTest extends FunctionalTestCase
         $first = $this->render('/?tx_news_pi1%5Bsearch%5D%5Bsubject%5D=Freibad');
         self::assertSame('2 Treffer für „Freibad“', $first->evaluate('normalize-space(//main//div[contains(@class, "kernt3-news-list")]/p[1])'));
         self::assertSame(1.0, $first->evaluate('count(//main//article[contains(@class, "kern-card")])'));
-        $firstTitle = $first->evaluate('normalize-space(//main//article//h4)');
+        $firstTitle = $first->evaluate('normalize-space(//main//article//h2)');
 
         $second = $this->render(self::xpathString($first, 'string(' . $pager . '//a[@rel="next"]/@href)'));
         self::assertSame('2 Treffer für „Freibad“', $second->evaluate('normalize-space(//main//div[contains(@class, "kernt3-news-list")]/p[1])'));
         self::assertSame(1.0, $second->evaluate('count(//main//article[contains(@class, "kern-card")])'));
-        self::assertNotSame($firstTitle, $second->evaluate('normalize-space(//main//article//h4)'));
-        self::assertStringStartsWith('Freibad', self::xpathString($second, 'normalize-space(//main//article//h4)'));
+        self::assertNotSame($firstTitle, $second->evaluate('normalize-space(//main//article//h2)'));
+        self::assertStringStartsWith('Freibad', self::xpathString($second, 'normalize-space(//main//article//h2)'));
     }
 
     #[Test]

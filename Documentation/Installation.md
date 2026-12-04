@@ -71,6 +71,11 @@ nie vollständig zu sehen. Deren Wurzelseiten stehen auf „nicht im Menü": ein
 die ein Menü speist, gehört nicht selbst in eines. So sieht der Baum aus in den
 [Screenshots](Screenshots.md).
 
+Ist `georgringer/news` installiert, kommt unter „Rathaus und Politik" der Bereich
+„Aktuelles" dazu: sieben Meldungen mit Kategorien, Schlagworten, Bildern, Downloads und
+Links, eine Listenseite mit Filter, Themen, Schlagworten und Archiv sowie Detail- und
+Suchseite. Ohne news bleibt der Baum, wie er ist.
+
 | Option | Wirkung |
 |---|---|
 | `--force` | löscht einen früher installierten Demo-Baum vorher, statt einen zweiten daneben zu legen |

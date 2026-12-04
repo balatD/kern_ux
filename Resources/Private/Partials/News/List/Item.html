@@ -18,11 +18,14 @@
 <f:if condition="{newsItem.mediaPreviews.0.originalResource.type} == 2">
     <f:variable name="cardMedia" value="{newsItem.mediaPreviews.0}" />
 </f:if>
+<f:comment>One level below the plugin's heading, or in its place when it has none, as in the card grid block.</f:comment>
+<f:variable name="cardLevel" value="3" />
+<f:if condition="!{contentObjectData.header} || {contentObjectData.header_layout} == 100">
+    <f:variable name="cardLevel" value="2" />
+</f:if>
 <f:variable name="cardSize" value="" />
-<f:variable name="cardLevel" value="4" />
 <f:if condition="{compact}">
     <f:variable name="cardSize" value="small" />
-    <f:variable name="cardLevel" value="3" />
 </f:if>
 <k:molecule.card
     title="{newsItem.title}"
