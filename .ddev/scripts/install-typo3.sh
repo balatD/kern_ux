@@ -30,6 +30,7 @@ composer require -d "$DIR" --no-progress -n \
     "typo3/cms-lowlevel:$CONSTRAINT" \
     "typo3/cms-extensionmanager:$CONSTRAINT" \
     "georgringer/news:^14.1" \
+    "b13/container:^4.0" \
     "balatd/kern-ux:*@dev"
 
 composer require -d "$DIR" --dev --no-progress -n "typo3/cms-styleguide" || \
