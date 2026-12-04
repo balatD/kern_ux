@@ -1442,6 +1442,101 @@ pages:
                     header: 'Seiten in diesem Bereich'
                     header_layout: 2
         children:
+            # The news integration, installed only with georgringer/news. The articles
+            # are under `records` at the end of this file.
+            -   key: newsList
+                title: 'Aktuelles'
+                slug: aktuelles
+                layout: subject
+                requires: news
+                content:
+                    main:
+                        -   type: kernux_text
+                            header: 'Aktuelles'
+                            header_layout: 1
+                            fields:
+                                tx_kernux_heading_appearance: x-large
+                                bodytext: '<p>Meldungen aus Rathaus und Verwaltung, nach Thema und Monat filterbar.</p>'
+                        -   type: news_pi1
+                            flexform:
+                                sDEF:
+                                    settings.startingpoint: '{uid:newsStorage}'
+                                    settings.orderBy: datetime
+                                    settings.orderDirection: desc
+                                additional:
+                                    settings.detailPid: '{uid:newsDetail}'
+                                    settings.list.paginate.itemsPerPage: '4'
+                    aside:
+                        -   type: news_categorylist
+                            header: 'Themen'
+                            header_layout: 2
+                            flexform:
+                                sDEF:
+                                    settings.startingpoint: '{uid:newsStorage}'
+                                    settings.categories: '{uid:categoryAdministration},{uid:categoryConstruction},{uid:categoryLeisure}'
+                                additional:
+                                    settings.listPid: '{uid:newsList}'
+                        -   type: news_taglist
+                            header: 'Schlagworte'
+                            header_layout: 2
+                            flexform:
+                                sDEF:
+                                    settings.startingpoint: '{uid:newsStorage}'
+                                additional:
+                                    settings.listPid: '{uid:newsList}'
+                        -   type: news_newsdatemenu
+                            header: 'Archiv'
+                            header_layout: 2
+                            flexform:
+                                sDEF:
+                                    settings.startingpoint: '{uid:newsStorage}'
+                                additional:
+                                    settings.listPid: '{uid:newsList}'
+                children:
+                    -   key: newsDetail
+                        title: 'Meldung'
+                        slug: meldung
+                        layout: default
+                        navHide: true
+                        requires: news
+                        content:
+                            main:
+                                -   type: news_newsdetail
+                                    flexform:
+                                        additional:
+                                            settings.backPid: '{uid:newsList}'
+                    -   key: newsSearch
+                        title: 'Meldungen durchsuchen'
+                        slug: suche
+                        layout: default
+                        requires: news
+                        content:
+                            main:
+                                -   type: kernux_text
+                                    header: 'Meldungen durchsuchen'
+                                    header_layout: 1
+                                    fields:
+                                        tx_kernux_heading_appearance: x-large
+                                        bodytext: '<p>Suchen Sie nach einem Begriff, auf Wunsch nur in einem Zeitraum.</p>'
+                                -   type: news_newssearchform
+                                    flexform:
+                                        additional:
+                                            settings.listPid: '{uid:newsSearch}'
+                                -   type: news_newssearchresult
+                                    flexform:
+                                        sDEF:
+                                            settings.startingpoint: '{uid:newsStorage}'
+                                            settings.orderBy: datetime
+                                            settings.orderDirection: desc
+                                        additional:
+                                            settings.detailPid: '{uid:newsDetail}'
+                    # A folder, so editors find the articles in one place and no menu
+                    # links to a page without content.
+                    -   key: newsStorage
+                        title: 'Meldungen'
+                        slug: meldungen
+                        doktype: 254
+                        requires: news
             -   title: 'Oberbürgermeisterin'
                 slug: oberbuergermeisterin
             -   title: 'Stadtrat'
@@ -1552,3 +1647,228 @@ pages:
                 slug: veranstaltungskalender
             -   title: 'Vereine'
                 slug: vereine
+
+# Records that live outside pages and tt_content, written after the pages and before the
+# content, in this order, so a record can relate to any record above it. `page` names the
+# page the record is stored on, `relations` lists other records by key, and `inline`
+# creates child records such as a news article's links.
+records:
+    -   table: sys_category
+        key: categoryAdministration
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Verwaltung'
+    -   table: sys_category
+        key: categoryConstruction
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Bauen und Verkehr'
+    -   table: sys_category
+        key: categoryLeisure
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Freizeit und Kultur'
+
+    -   table: tx_news_domain_model_tag
+        key: tagCitizenService
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Bürgerservice'
+    -   table: tx_news_domain_model_tag
+        key: tagRoadworks
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Baustellen'
+    -   table: tx_news_domain_model_tag
+        key: tagEvents
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Veranstaltungen'
+    -   table: tx_news_domain_model_tag
+        key: tagClimate
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Klimaschutz'
+
+    # Spread over two years and three categories, so the filter, the date menu and the
+    # pagination (four per page) all have something to do. One article has no image,
+    # because a card without media is a case the list has to handle too.
+    -   table: tx_news_domain_model_news
+        key: newsClimate
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Klimaschutzkonzept: Beteiligung beginnt'
+            datetime: '2025-12-02T10:00:00'
+            author: 'Pressestelle'
+            description: 'Bis Ende Januar können alle Einwohnerinnen und Einwohner Vorschläge zum Klimaschutzkonzept einreichen.'
+            teaser: '<p>Bis Ende Januar können alle Einwohnerinnen und Einwohner Vorschläge zum Klimaschutzkonzept einreichen.</p>'
+            bodytext: |
+                <p>Die Stadt erarbeitet ein Klimaschutzkonzept für die kommenden zehn Jahre. Bevor der
+                Stadtrat darüber berät, sind Vorschläge aus der Bevölkerung gefragt.</p>
+                <h2>So beteiligen Sie sich</h2>
+                <ul>
+                    <li>online über das Beteiligungsportal</li>
+                    <li>schriftlich an das Umweltamt</li>
+                    <li>persönlich in der Bürgersprechstunde am ersten Dienstag im Monat</li>
+                </ul>
+        relations:
+            categories: [categoryAdministration]
+            tags: [tagClimate]
+    -   table: tx_news_domain_model_news
+        key: newsBudget
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Stadtrat beschließt den Haushalt 2027'
+            datetime: '2026-09-10T18:30:00'
+            author: 'Pressestelle'
+            teaser: '<p>Der Stadtrat hat den Haushalt für das kommende Jahr mit großer Mehrheit beschlossen.</p>'
+            bodytext: |
+                <p>Der Haushalt umfasst Ausgaben von 412 Millionen Euro. Schwerpunkte sind die Sanierung
+                von Schulen, der Ausbau der Kinderbetreuung und die Erneuerung der Ringstraße.</p>
+                <p>Der Haushaltsplan liegt ab Montag zwei Wochen lang im Bürgerbüro zur Einsicht aus.</p>
+        relations:
+            categories: [categoryAdministration]
+    -   table: tx_news_domain_model_news
+        key: newsMarket
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Programm für den Adventsmarkt steht fest'
+            datetime: '2026-09-30T12:00:00'
+            author: 'Kulturamt'
+            teaser: '<p>Vom ersten Advent an verwandelt sich der Platz vor dem Rathaus wieder in einen Adventsmarkt.</p>'
+            bodytext: |
+                <p>Mehr als 60 Stände, ein Kinderkarussell und jeden Abend Musik von Chören und Vereinen
+                aus der Stadt. Der Markt ist barrierefrei zugänglich, eine Rampe führt auf die Bühne.</p>
+                <h2>Öffnungszeiten</h2>
+                <p>Montag bis Donnerstag von 11 bis 20 Uhr, Freitag bis Sonntag von 11 bis 22 Uhr.</p>
+        relations:
+            categories: [categoryLeisure]
+            tags: [tagEvents]
+        files:
+            fal_media:
+                -   key: rathaus
+                    showinpreview: 1
+    -   table: tx_news_domain_model_news
+        key: newsPassport
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Passbilder für den Personalausweis nur noch digital'
+            datetime: '2026-10-05T08:00:00'
+            author: 'Bürgerbüro'
+            description: 'Seit Mai nimmt das Bürgerbüro für Ausweise nur noch digital übermittelte Passbilder an.'
+            teaser: '<p>Seit Mai nimmt das Bürgerbüro für Ausweise nur noch digital übermittelte Passbilder an.</p>'
+            bodytext: |
+                <p>Das Passbild kann bei einem zertifizierten Fotostudio aufgenommen werden, das es
+                verschlüsselt übermittelt, oder direkt im Bürgerbüro an einem Selbstbedienungsterminal.</p>
+                <p>Ein ausgedrucktes Foto wird nicht mehr angenommen.</p>
+        relations:
+            categories: [categoryAdministration]
+            tags: [tagCitizenService]
+        files:
+            fal_media:
+                -   key: ausweis
+                    showinpreview: 1
+            fal_related_files:
+                -   key: merkblatt
+                -   key: antrag
+        inline:
+            related_links:
+                table: tx_news_domain_model_link
+                rows:
+                    -   title: 'Personalausweis beantragen'
+                        uri: '{page:exampleService}'
+                        description: 'Unterlagen, Gebühren und Termin auf einen Blick.'
+    -   table: tx_news_domain_model_news
+        key: newsPark
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Lindenallee im Stadtpark wird nachgepflanzt'
+            datetime: '2026-10-28T09:30:00'
+            author: 'Grünflächenamt'
+            teaser: '<p>Für 24 kranke Linden pflanzt das Grünflächenamt im November junge Bäume nach.</p>'
+            bodytext: |
+                <p>Die Linden an der Hauptallee sind über 120 Jahre alt. Ein Gutachten hat gezeigt, dass
+                24 von ihnen nicht mehr standsicher sind. Sie werden gefällt und durch junge Linden
+                derselben Art ersetzt, damit die Allee ihr Gesicht behält.</p>
+                <p>Während der Arbeiten ist die Hauptallee gesperrt, die Wege am Teich bleiben offen.</p>
+        relations:
+            categories: [categoryLeisure]
+            tags: [tagClimate]
+        files:
+            fal_media:
+                -   key: stadtpark
+                    showinpreview: 1
+                -   key: rathaus
+    -   table: tx_news_domain_model_news
+        key: newsRoadworks
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Sanierung der Ringstraße beginnt im Mai'
+            datetime: '2026-11-12T11:00:00'
+            author: 'Tiefbauamt'
+            teaser: '<p>Die Fahrbahn zwischen Marktplatz und Bahnhof wird erneuert, der Verkehr wird umgeleitet.</p>'
+            bodytext: |
+                <p>Die Fahrbahndecke stammt aus dem Jahr 1987. Gleichzeitig werden die Leitungen für
+                Wasser und Fernwärme erneuert, damit die Straße nicht zweimal aufgegraben werden muss.</p>
+                <h2>Umleitung</h2>
+                <p>Der Verkehr wird über die Parkstraße und den Nordring geleitet. Die Buslinien 3 und 7
+                halten ersatzweise am Marktplatz.</p>
+        relations:
+            categories: [categoryConstruction]
+            tags: [tagRoadworks]
+            related: [newsBudget]
+        files:
+            fal_media:
+                -   key: baustelle
+                    showinpreview: 1
+        inline:
+            related_links:
+                table: tx_news_domain_model_link
+                rows:
+                    -   title: 'Ausführliche Meldung zur Baustelle'
+                        uri: '{page:exampleNews}'
+    -   table: tx_news_domain_model_news
+        key: newsOffice
+        page: newsStorage
+        requires: news
+        fields:
+            title: 'Bürgerbüro mit neuen Öffnungszeiten'
+            datetime: '2026-11-24T09:00:00'
+            author: 'Bürgerbüro'
+            teaser: '<p>Ab Dezember ist das Bürgerbüro donnerstags bis 19 Uhr geöffnet, samstags nach Vereinbarung.</p>'
+            bodytext: |
+                <p>Damit reagiert die Stadt auf die Nachfrage nach Terminen außerhalb der Arbeitszeit.
+                Termine lassen sich online oder telefonisch vereinbaren.</p>
+                <h2>Neue Öffnungszeiten</h2>
+                <ul>
+                    <li>Montag bis Mittwoch: 8 bis 16 Uhr</li>
+                    <li>Donnerstag: 8 bis 19 Uhr</li>
+                    <li>Freitag: 8 bis 12 Uhr</li>
+                </ul>
+        relations:
+            categories: [categoryAdministration]
+            tags: [tagCitizenService]
+            related: [newsPassport]
+        files:
+            fal_media:
+                -   key: buergerbuero
+                    showinpreview: 1
+        inline:
+            related_links:
+                table: tx_news_domain_model_link
+                rows:
+                    -   title: 'Termin vereinbaren'
+                        uri: '{page:exampleApplication}'
