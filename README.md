@@ -49,7 +49,7 @@ aus dem mitgelieferten Demo-Seitenbaum.
 | PHP | 8.2 – 8.5 |
 | Content Blocks | `friendsoftypo3/content-blocks` (1.x unter v13, 2.x unter v14) |
 | `ext:form` | optional, nur für die Formular-Templates |
-| `georgringer/news` | optional, nur für die News-Templates |
+| `georgringer/news` | optional, ab 14.1, nur für die News-Templates |
 
 ## Installation
 

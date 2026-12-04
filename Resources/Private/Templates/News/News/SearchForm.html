@@ -3,7 +3,8 @@
       data-namespace-typo3-fluid="true">
 <f:layout name="General" />
 <f:section name="content">
-    <n:searchForm object="{search}" name="search" pageUid="{settings.listPid}" method="get" class="kernt3-news-search" role="search" aria-label="{f:translate(key: 'search.label', extensionName: 'kern_ux')}">
+    <f:comment>objectName, not only name: news 14.1.0 reads name as a registered argument, which it is not on TYPO3 14, and the fields then render without a name.</f:comment>
+    <n:searchForm object="{search}" objectName="search" name="search" pageUid="{settings.listPid}" method="get" class="kernt3-news-search" role="search" aria-label="{f:translate(key: 'search.label', extensionName: 'kern_ux')}">
         <f:variable name="field" value="{property: 'subject', type: 'search', id: 'news-search-subject-{contentObjectData.uid}', label: '{f:translate(key: \'search.subject\', extensionName: \'kern_ux\')}'}" />
         <f:render section="field" arguments="{field}" />
         <f:variable name="field" value="{property: 'minimumDate', type: 'date', id: 'news-search-from-{contentObjectData.uid}', label: '{f:translate(key: \'search.minimumDate\', extensionName: \'kern_ux\')}'}" />
